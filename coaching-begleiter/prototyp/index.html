@@ -280,6 +280,55 @@ linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) var(--w),linear-gradient(v
 @media(max-width:900px){.kw .sucher{max-width:464px;margin:auto;width:100%}}
 @media(max-width:480px){.kw .sucher{padding:0}.kw .sucher::before{display:none}}
 .tabs .dot{position:absolute;top:5px;right:8%;margin:0;min-width:16px;height:16px;line-height:16px;font-size:10px}
+
+/* Ruhe: japanisch inspiriert. Viel Raum, wenige Linien, eine Schriftgröße je Ebene, Rot nur als Punkt und für die eine Handlung */
+main{padding-top:clamp(32px,6vw,88px);padding-bottom:clamp(48px,8vw,120px)}
+.kw{gap:clamp(40px,7vw,112px)}
+.expl{padding-top:8px}
+.expl h2{font-size:clamp(32px,3.6vw,44px);line-height:1.15;margin:4px 0 22px}
+.expl .lead{font-size:17px;line-height:1.7;max-width:30em}
+.who{margin:32px 0 8px;padding:20px 0;border-bottom:0}
+.steps{gap:0}
+.steps li{padding:18px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.sucher{padding:28px}
+.phone{border:1px solid var(--line);border-radius:22px;box-shadow:none;background:var(--bg)}
+.pbar,.tabs{background:var(--bg)}
+.pbar{border-bottom-color:var(--line)}
+.scr{padding:28px 22px 36px}
+.hi{font-size:26px;margin-bottom:22px;line-height:1.2}
+.card{padding:18px 20px;margin-bottom:14px;box-shadow:none}
+.card,.card.link,.gi{background:var(--paper);border:1px solid var(--line)}
+.card.link:hover,.card:hover{background:var(--paper);border-color:#b9b2a7}
+.card.hl,.gi.wait{border-top:1px solid var(--line)}
+.card.hl small::before,.gi.wait .gh::before{content:none}
+.card.dark{background:transparent;border:1px solid var(--line);color:var(--text)}
+.card.dark .eb{color:var(--ink)}
+.card.dark h3{font-size:21px;line-height:1.3;color:var(--ink);margin-bottom:16px}
+.card.dark button{background:var(--red);border-color:var(--red);color:#fff}
+.card.dark button.plain{background:transparent;border-color:transparent;color:var(--ink)}
+.big2 b{font-size:40px;color:var(--ink)}
+.big2 b.g{color:var(--mute)}
+.glance,.fw .top{background:var(--band);color:var(--text);border:0}
+.glance .eb,.fw .top .eb{color:var(--ink)}
+.glance b,.fw .top b,.fw .top h2{color:var(--ink)}
+.glance p{color:var(--text)}
+.glance .figs b,.figs b{font-size:clamp(34px,4vw,48px)}
+.figs{border-top-color:var(--line)}
+.fw .top .mute{color:var(--mute)}
+.fw h2{font-size:clamp(28px,3.4vw,40px)}
+.top .bar{background:var(--line)}.top .bar i{background:var(--red)}
+.b.me{background:var(--sand);border-color:var(--sand);color:var(--ink)}
+.b.me small{color:var(--mute)}
+.trend i{background:var(--line)}
+.flash{border-left:0;border-radius:6px;background:var(--band)}
+.grp h3{font-size:22px}
+.cd h2{font-size:clamp(28px,3vw,38px)}
+.cd,.cl{border-color:var(--line);background:var(--paper)}
+.box{background:var(--bg);border-color:var(--line)}
+.dot{background:var(--red)}
+.phone{height:min(760px,calc(100dvh - 230px));min-height:540px}
+@media(max-width:480px){.phone{height:auto;min-height:0}}
 </style>
 </head>
 <body>
@@ -635,7 +684,7 @@ function expl(){const j=S.kid==='jana';
   ['Coach','Oben auf „Coach“ wechseln. Unter „Nach der Sitzung“ schließt Sascha eine Sitzung ab, Jana hält sie danach in eigenen Worten fest. Private Inhalte sieht Sascha nicht.','']]
  :[['Anfragen','Kevin ist im Außendienst und hat keinen festen Rhythmus. Unter „Heute“ fragt er ein Sparring an.',''],['Coach','Wechsle zu „Coach“: Die Anfrage steht oben bei Kevin. Schlag dort einen Termin vor.',''],['Bestätigen','Zurück zu Kevin: Der Terminvorschlag ist da, ein Tipp auf „Passt“ genügt.',''],['Firma','Unter „Firma“ siehst Du, was Nordlicht davon erfährt: nur Zahlen.','']];
  return `<section class="expl"><span class="eb">Prototyp · ${j?'So erlebt es Jana':'So erlebt es Kevin'}</span>
- <h2>${j?'Coaching endet nicht mit der Sitzung<b class="pt">.</b><br><em class="r">Es trägt im Alltag</em><b class="pt">.</b>':'Ein Gegenüber<b class="pt">,</b><br><em class="r">wenn es darauf ankommt</em><b class="pt">.</b>'}</h2>
+ <h2>${j?'Coaching trägt im Alltag<b class="pt">.</b>':'Ein Gegenüber, wenn es darauf ankommt<b class="pt">.</b>'}</h2>
  <p class="lead">${j?'Jana Krüger leitet eine Filiale im Laufsport-Fachhandel und ist mitten in der Prozessbegleitung. Ihr Thema: Verantwortung im Team lassen, statt alles selbst zu retten.':'Kevin Paulsen ist im Vertrieb und nutzt das On-Demand-Sparring seiner Firma, wenn ein schwieriges Kundengespräch ansteht.'}</p>
  <div class="who"><span class="eb">Ansicht als</span><div class="pill" style="margin:0"><button data-act="kid" data-v="jana" ${P(j)}>Jana · Prozessbegleitung</button><button data-act="kid" data-v="kevin" ${P(!j)}>Kevin · On-Demand</button></div></div>
  <ol class="steps">${steps.map((s,n)=>`<li><span>0${n+1}</span><div><b>${s[0]}.</b> ${s[1]}${s[2]}</div></li>`).join('')}</ol></section>`}
@@ -700,12 +749,12 @@ function firma(){const o=S.firm,f=Object.values(S.clients).filter(c=>c.org===o),
  const sel=`<div class="pill fsel">${Object.keys(ORG).map(k=>`<button data-act="firm" data-v="${k}" ${P(o===k)}>${ORG[k]}</button>`).join('')}</div>`;
  const priv=`<div class="box"><h3>Was Sie hier nicht sehen</h3><p>Wer coacht wird, welche Themen besprochen werden, Reflexionen, Nachrichten und Gebrauchsanleitungen. Diese Inhalte gehören den Mitarbeitenden.</p><p class="mute">So ist es im Dreiecksvertrag zwischen Ihnen, Sascha Brink und den Mitarbeitenden festgehalten.</p></div>`;
  if(o==='pilot'){const Kt=18;
-  return `<div class="ahead fhead">${fok('Team')}<small>für Auftraggeber</small></div>${sel}<div class="fw"><section class="top"><span class="eb">Pilot seit November 2026 · Prozessbegleitung für Führungskräfte</span><h2>Drei Führungskräfte testen den Begleiter, <em>${used} von ${Kt} Sitzungen sind genutzt</em><b class="pt">.</b></h2>
+  return `<div class="ahead fhead">${fok('Team')}<small>für Auftraggeber</small></div>${sel}<div class="fw"><section class="top"><span class="eb">Pilot seit November 2026 · Prozessbegleitung für Führungskräfte</span><h2>Drei Führungskräfte testen den Begleiter<b class="pt">.</b></h2><p class="mute">${used} von ${Kt} Sitzungen sind genutzt.</p>
   <div class="figs"><div><b>${used}</b>Sitzungen genutzt</div><div><b>${act} / ${f.length}</b>Führungskräfte dabei</div><div><b>Feb.</b>gemeinsame Auswertung</div></div>
   <div class="bar"><i style="width:${Math.min(100,used/Kt*100)}%"></i></div><p class="mute">Kontingent: ${Kt-used} Sitzungen offen</p></section>
   <div class="two" style="margin-top:20px"><div class="box"><h3>Warum hier keine Monatszahlen stehen</h3><p>Bei weniger als fünf Personen ließe sich aus Monatszahlen ablesen, wer wann im Coaching war. Deshalb zeigen wir im Pilot nur die Summe.</p></div>${priv}</div></div>`}
  const mon=[['Jun',3],['Jul',5],['Aug',2],['Sep',6],['Okt',5],['Nov',5],['Dez',4+used-30]],mx=Math.max(...mon.map(m=>m[1])),Kt=120;
- return `<div class="ahead fhead">${fok('Team')}<small>für Auftraggeber</small></div>${sel}<div class="fw"><section class="top"><span class="eb">On-Demand-Sparring seit Juni 2026</span><h2>${used} von ${Kt} Sitzungen genutzt, <em>nach einem Drittel der Laufzeit</em><b class="pt">.</b></h2>
+ return `<div class="ahead fhead">${fok('Team')}<small>für Auftraggeber</small></div>${sel}<div class="fw"><section class="top"><span class="eb">On-Demand-Sparring seit Juni 2026</span><h2>${used} von ${Kt} Sitzungen genutzt<b class="pt">.</b></h2><p class="mute">Nach einem Drittel der Laufzeit.</p>
  <div class="figs"><div><b>${used}</b>Sitzungen genutzt</div><div><b>${act} / ${f.length}</b>Mitarbeitende nutzen das Angebot</div><div><b>7 / 24</b>Monate Laufzeit</div></div>
  <div class="bar"><i style="width:${Math.min(100,used/Kt*100)}%"></i></div><p class="mute">Kontingent: ${Kt-used} Sitzungen offen</p></section>
  <div class="two" style="margin-top:20px"><div class="box"><h3>Sitzungen pro Monat</h3>${mon.map(([m,v])=>`<div class="mb"><span>${m}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')}</div>${priv}</div></div>`}
