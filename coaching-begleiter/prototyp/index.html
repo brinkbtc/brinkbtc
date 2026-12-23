@@ -6,27 +6,24 @@
 <title>Coaching-Begleiter Prototyp</title>
 <meta name="claude:search" content="Klickbarer Prototyp einer Coaching-Begleit-App im Stil einer warmen, hellen Beraterwebsite mit Rot als Akzent. Drei Ansichten: Klient, Coach und Firma. Klienten pflegen eine wachsende Gebrauchsanleitung in Kapiteln, nutzen interaktive Werkzeuge wie Dramadreieck, Vier Seiten einer Nachricht, TZI, GROW, Inneres Team und Werte- und Entwicklungsquadrat, beantworten Skalierungsfragen und fragen Sparring auf Abruf an. Ähnlich einem Klientenportal oder einer Coaching-Companion-App, mit Beispieldaten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f4f1e9,#1b1917);--paper:light-dark(#ffffff,#24211e);--soft:light-dark(#f8f6f0,#201d1b);--sand:light-dark(#ebe7df,#2c2824);
---ink:light-dark(#242629,#eeeae2);--mute:light-dark(#5f6460,#aaa59c);--line:light-dark(#e2ddd2,#3a3530);
---red:light-dark(#b50000,#ff6a5f);--redbg:light-dark(#f6e6e2,#3a1916);--taupe:light-dark(#5b544d,#3a342f);--rose:#f2c7c2;
---ok:light-dark(#2f5d46,#9fd0b4);--okbg:light-dark(#e5eee6,#1d3027)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#f4f1e9;--paper:#f8f6f0;--soft:#f8f6f0;--sand:#ebe7df;--band:#efeee8;
+--ink:#1b1b19;--text:#454542;--mute:#625f59;--line:#d9d3c9;
+--red:#b50000;--red-dark:#8d0000;--redbg:#f8eeee;--taupe:#413e3a;--rose:#f4f1e9;
+--ok:#1b1b19;--okbg:#ebe7df;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0}
 h4{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px;line-height:1.2}
 p{margin:.4em 0}
 a{color:var(--red)}
-.eb{display:block;color:var(--red);font-family:"Source Serif 4",Georgia,serif;font-size:13px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;line-height:1.4;margin-bottom:8px}
+.eb{display:block;color:var(--red);font-size:13px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;line-height:1.4;margin-bottom:8px}
 button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
-button,label,small,.chip,.tabs,.src,.skl,.sc,.tlab,.trend,.mb,.pbar{font-family:Arial,Helvetica,sans-serif}
-textarea,input[type=text]{font-family:"Source Serif 4",Georgia,serif;font-size:17px}
 button{cursor:pointer;border:1.5px solid var(--red);border-radius:999px;min-height:44px;padding:8px 20px;background:var(--red);color:#fff;font-weight:600;font-size:15px}
-button.ghost{background:transparent;color:var(--ink);border-color:light-dark(#bdb7ab,#5a544c)}
+button.ghost{background:transparent;color:var(--ink);border-color:#b9b2a7}
 button.plain{background:transparent;color:var(--ink);border-color:transparent;padding:8px 10px}
 button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 textarea,input[type=text],select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}
@@ -74,7 +71,7 @@ main{padding:clamp(20px,4vw,56px) max(4vw,16px);max-width:1240px;margin:auto}
 .card.hl{border-top:2px solid var(--red)}
 .flash{background:var(--okbg);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600}
 .pill{display:flex;gap:6px;margin:4px 0 16px;flex-wrap:wrap}
-.pill button{background:transparent;color:var(--ink);border-color:light-dark(#bdb7ab,#5a544c);padding:6px 14px;min-height:40px;font-size:14px}
+.pill button{background:transparent;color:var(--ink);border-color:#b9b2a7;padding:6px 14px;min-height:40px;font-size:14px}
 .pill button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grp{margin:28px 0 4px}
 .grp h3{font-size:26px}
@@ -165,7 +162,7 @@ svg text{font-family:Arial,Helvetica,sans-serif;fill:var(--ink)}
 .expl h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:18px}
 .expl h2 .r{color:var(--red)}
 .expl h2 .r::after{content:".";color:var(--ink)}
-.pt{color:var(--red)}
+.pt{color:var(--red);font-weight:inherit}
 .expl .lead{font-size:18px;color:var(--mute);max-width:36em}
 .who{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:22px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .who .eb{margin:0}
@@ -215,6 +212,56 @@ svg text{font-family:Arial,Helvetica,sans-serif;fill:var(--ink)}
 @media(max-width:900px){.kw,.cw{grid-template-columns:minmax(0,1fr)}.phone{max-width:420px;margin:auto;width:100%}}
 @media(max-width:480px){.phone{border:0;border-radius:16px;height:auto;min-height:0;box-shadow:none}.scr{overflow:visible}.tabs{position:sticky;bottom:0}.logo .sub{display:none}}
 @media(prefers-reduced-motion:no-preference){.card,.row button{transition:background .15s}}
+
+/* Anmutung wie brinkmensch.de, Stand Dezember 2026 */
+body{color:var(--text)}
+h1,h2,h3,h4,b,strong,label{color:var(--ink)}
+.card.dark h3,.card.dark b,.glance b,.fw .top h2,.fw .top b,.b.me b{color:inherit}
+.eb{display:flex;align-items:center;gap:12px;font:600 11px/1.4 var(--sans);letter-spacing:.14em;color:var(--ink);margin-bottom:12px}
+.eb::before{content:"";flex:none;width:22px;height:1px;background:var(--red)}
+.card.dark .eb,.glance .eb,.fw .top .eb{color:#f4f1e9}
+.expl h2 .r{color:var(--ink);font-style:italic}.expl h2 .r::after{content:none}
+em{font-style:italic}
+header{background:var(--bg)}
+.seg button{color:var(--ink);font-weight:400;font-size:14px;border:1px solid transparent}
+.seg button[aria-pressed=true]{background:transparent;color:var(--ink);border-color:var(--ink)}
+button{font-family:var(--sans);font-weight:500;font-size:14.5px;letter-spacing:.01em}
+button:hover{background:var(--red-dark);border-color:var(--red-dark)}
+button.ghost:hover,button.plain:hover,.pill button:hover,.seg button:hover,.tabs button:hover,.ct button:hover,.cl button:hover,.sk button:hover{background:transparent;border-color:var(--ink)}
+button.plain:hover,.tabs button:hover,.ct button:hover,.cl button:hover{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.sk button[aria-pressed=true]:hover,.pill button[aria-pressed=true]:hover{background:var(--ink)}
+.card,.gi,.box,.cl,.cd,.vo,.rolebox,.quad div{border-radius:6px}
+.card,.gi{background:var(--paper);border-color:var(--line)}
+.card.hl,.gi.wait{border-top:1px solid var(--red)}
+.card.dark,.glance,.fw .top{background:var(--taupe);border-color:var(--taupe);color:#f4f1e9;border-radius:6px}
+.card.dark button{color:var(--red)}
+.box{background:var(--band)}
+.cd{background:var(--paper)}
+.flash{background:var(--sand);color:var(--ink);font-weight:500;border-left:2px solid var(--red);border-radius:0 6px 6px 0}
+.chip{font:500 11.5px/1.5 var(--sans);letter-spacing:.02em}
+.chip.ok,.chip.own,.chip.priv{background:var(--sand);color:var(--ink)}
+.chip.frage{background:var(--redbg);color:var(--red-dark)}
+.note{border-left-color:var(--red)}
+.pill button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#f4f1e9}
+.phone{border:8px solid var(--ink);border-radius:34px;background:var(--bg);box-shadow:0 20px 50px rgba(27,27,25,.12)}
+.pbar,.tabs{background:var(--paper)}
+.tabs button{font-family:var(--sans);font-weight:500}
+.b{background:var(--paper)}
+.b.me{background:var(--taupe);border-color:var(--taupe);color:#f4f1e9}
+.b.me small{color:#d9d3c9}
+.steps li{grid-template-columns:40px minmax(0,1fr);border-top:1px solid var(--line);padding-top:14px}
+.steps li span{width:auto;height:auto;border:0;border-radius:0;display:block;font:500 12px/1.9 var(--sans);letter-spacing:.06em}
+.grow span{font-family:var(--sans);font-size:14px;font-weight:600}
+.trend div:last-child i,.tr i.on,.bar i{background:var(--red)}
+.top .bar{background:rgba(244,241,233,.2)}.top .bar i{background:#f4f1e9}
+.figs{border-top-color:rgba(244,241,233,.25)}
+.glance p{color:#e9e5dc}
+.fw .top .mute{color:#d9d3c9}
+.foot{background:var(--bg);color:var(--mute);border-top:1px solid var(--line);font-size:12.5px}
+.lg{color:var(--ink)}.lg::before,.lg::after{border-color:var(--ink)}
+.who{border-color:var(--line)}
+.syn,.note,.fq{color:var(--ink)}
+input[type=range]{accent-color:var(--red)}
 </style>
 </head>
 <body>
@@ -568,7 +615,7 @@ function expl(){const j=S.kid==='jana';
   ['Coach','Oben auf „Coach“ wechseln. Unter „Nach der Sitzung“ schließt Sascha eine Sitzung ab, Jana hält sie danach in eigenen Worten fest. Private Inhalte sieht Sascha nicht.','']]
  :[['Anfragen','Kevin ist im Außendienst und hat keinen festen Rhythmus. Unter „Heute“ fragt er ein Sparring an.',''],['Coach','Wechsle zu „Coach“: Die Anfrage steht oben bei Kevin. Schlag dort einen Termin vor.',''],['Bestätigen','Zurück zu Kevin: Der Terminvorschlag ist da, ein Tipp auf „Passt“ genügt.',''],['Firma','Unter „Firma“ siehst Du, was Nordlicht davon erfährt: nur Zahlen.','']];
  return `<section class="expl"><span class="eb">Prototyp · ${j?'So erlebt es Jana':'So erlebt es Kevin'}</span>
- <h2>${j?'Coaching endet nicht mit der Sitzung<b class="pt">.</b><br><span class="r">Es trägt im Alltag</span>':'Ein Gegenüber<b class="pt">,</b><br><span class="r">wenn es darauf ankommt</span>'}</h2>
+ <h2>${j?'Coaching endet nicht mit der Sitzung<b class="pt">.</b><br><em class="r">Es trägt im Alltag</em><b class="pt">.</b>':'Ein Gegenüber<b class="pt">,</b><br><em class="r">wenn es darauf ankommt</em><b class="pt">.</b>'}</h2>
  <p class="lead">${j?'Jana Krüger leitet eine Filiale im Laufsport-Fachhandel und ist mitten in der Prozessbegleitung. Ihr Thema: Verantwortung im Team lassen, statt alles selbst zu retten.':'Kevin Paulsen ist im Vertrieb und nutzt das On-Demand-Sparring seiner Firma, wenn ein schwieriges Kundengespräch ansteht.'}</p>
  <div class="who"><span class="eb">Ansicht als</span><div class="pill" style="margin:0"><button data-act="kid" data-v="jana" ${P(j)}>Jana · Prozessbegleitung</button><button data-act="kid" data-v="kevin" ${P(!j)}>Kevin · On-Demand</button></div></div>
  <ol class="steps">${steps.map((s,n)=>`<li><span>0${n+1}</span><div><b>${s[0]}.</b> ${s[1]}${s[2]}</div></li>`).join('')}</ol></section>`}
@@ -633,12 +680,12 @@ function firma(){const o=S.firm,f=Object.values(S.clients).filter(c=>c.org===o),
  const sel=`<div class="pill fsel">${Object.keys(ORG).map(k=>`<button data-act="firm" data-v="${k}" ${P(o===k)}>${ORG[k]}</button>`).join('')}</div>`;
  const priv=`<div class="box"><h3>Was Sie hier nicht sehen</h3><p>Wer coacht wird, welche Themen besprochen werden, Reflexionen, Nachrichten und Gebrauchsanleitungen. Diese Inhalte gehören den Mitarbeitenden.</p><p class="mute">So ist es im Dreiecksvertrag zwischen Ihnen, Sascha Brink und den Mitarbeitenden festgehalten.</p></div>`;
  if(o==='pilot'){const Kt=18;
-  return `${sel}<div class="fw"><section class="top"><span class="eb">Pilot seit November 2026 · Prozessbegleitung für Führungskräfte</span><h2>Drei Führungskräfte testen den Begleiter, ${used} von ${Kt} Sitzungen sind genutzt</h2>
+  return `${sel}<div class="fw"><section class="top"><span class="eb">Pilot seit November 2026 · Prozessbegleitung für Führungskräfte</span><h2>Drei Führungskräfte testen den Begleiter, <em>${used} von ${Kt} Sitzungen sind genutzt</em><b class="pt">.</b></h2>
   <div class="figs"><div><b>${used}</b>Sitzungen genutzt</div><div><b>${act} / ${f.length}</b>Führungskräfte dabei</div><div><b>Feb.</b>gemeinsame Auswertung</div></div>
   <div class="bar"><i style="width:${Math.min(100,used/Kt*100)}%"></i></div><p class="mute">Kontingent: ${Kt-used} Sitzungen offen</p></section>
   <div class="two" style="margin-top:20px"><div class="box"><h3>Warum hier keine Monatszahlen stehen</h3><p>Bei weniger als fünf Personen ließe sich aus Monatszahlen ablesen, wer wann im Coaching war. Deshalb zeigen wir im Pilot nur die Summe.</p></div>${priv}</div></div>`}
  const mon=[['Jun',3],['Jul',5],['Aug',2],['Sep',6],['Okt',5],['Nov',5],['Dez',4+used-30]],mx=Math.max(...mon.map(m=>m[1])),Kt=120;
- return `${sel}<div class="fw"><section class="top"><span class="eb">On-Demand-Sparring seit Juni 2026</span><h2>${used} von ${Kt} Sitzungen genutzt, nach einem Drittel der Laufzeit</h2>
+ return `${sel}<div class="fw"><section class="top"><span class="eb">On-Demand-Sparring seit Juni 2026</span><h2>${used} von ${Kt} Sitzungen genutzt, <em>nach einem Drittel der Laufzeit</em><b class="pt">.</b></h2>
  <div class="figs"><div><b>${used}</b>Sitzungen genutzt</div><div><b>${act} / ${f.length}</b>Mitarbeitende nutzen das Angebot</div><div><b>7 / 24</b>Monate Laufzeit</div></div>
  <div class="bar"><i style="width:${Math.min(100,used/Kt*100)}%"></i></div><p class="mute">Kontingent: ${Kt-used} Sitzungen offen</p></section>
  <div class="two" style="margin-top:20px"><div class="box"><h3>Sitzungen pro Monat</h3>${mon.map(([m,v])=>`<div class="mb"><span>${m}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')}</div>${priv}</div></div>`}
