@@ -350,6 +350,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .phg.now .gl{background:var(--red);color:#fff}
 .phn{font-size:13.5px;margin:-4px 0 10px}
 .mb .bar i{background:#9a948a}
+
+.focus{padding:22px 0 24px;margin:0 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.focus h3{font-size:24px;line-height:1.25;margin:2px 0 8px}
+.focus .row{margin-top:16px}
+.quiet{margin-top:8px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;min-height:0;color:var(--text);font-weight:400}
+.li small{grid-column:1;color:var(--mute);font-size:12.5px}
+.li p{grid-column:1;margin:2px 0 0;color:var(--ink);font-size:15.5px;line-height:1.45}
+.li .go{grid-column:2;grid-row:1/span 2;color:var(--red)}
+button.li:hover{background:transparent;border-color:var(--line)}
+button.li:hover p{text-decoration:underline;text-underline-offset:3px}
+.nx{margin-top:18px;font-size:14px}
+.ovs{margin-top:28px}
 </style>
 </head>
 <body>
@@ -414,7 +427,7 @@ const gen=(name,n,org,rolle)=>base({name,first:name.split(' ')[0],org,rolle,them
   sessions:Array.from({length:n},(_,i)=>({d:'',title:'Sitzung '+(i+1),insight:'',step:''}))});
 const G=(id,k,src,title,st,text,chef,team,x={})=>Object.assign({id,k,src,title,st,note:'',text,chef,team,v:null},x);
 
-let S={v:5,sess:null,role:'klient',kid:'jana',ktab:'heute',tool:null,ctab:'vorb',sel:'jana',amode:'blick',aud:'chef',reflOpen:false,ret:false,reqOpen:false,editG:null,flash:'',cflash:'',copied:'',big:false,onb:{jana:0,kevin:3},firm:'pilot',f:{},
+let S={v:6,sess:null,role:'klient',kid:'jana',ktab:'heute',tool:null,ctab:'vorb',sel:'all',amode:'blick',aud:'chef',reflOpen:false,ret:false,reqOpen:false,editG:null,flash:'',cflash:'',copied:'',big:false,onb:{jana:0,kevin:3},firm:'pilot',f:{},
 clients:{
  jana:base({name:'Jana Krüger',first:'Jana',org:'pilot',rolle:'Filialleiterin, Laufsport-Fachhandel · Prozessbegleitung',thema:'Verantwortung im Team lassen, statt alles selbst zu retten',
   goal:'Verantwortung im Team lassen, statt alles selbst zu retten.',ten:'10 heißt: Mein Team löst Probleme selbst, und ich gehe abends ohne schlechtes Gewissen nach Hause.',
@@ -449,9 +462,10 @@ clients:{
    {f:'c',d:'Gestern, 17:40',voice:'0:48'},
    {f:'c',d:'Gestern, 17:42',t:'Ich habe Dir die Vier Seiten einer Nachricht gelegt. Nimm den Satz Deiner Bereichsleitung von Montag, den mit der Kasse.'}]}),
  ole:base({name:'Ole Brandt',first:'Ole',org:'pilot',rolle:'Stellvertretende Filialleitung · Prozessbegleitung',thema:'In die Führungsrolle hineinwachsen',next:'Do, 14. Jan., 8:00 Uhr',
-  sessions:[{d:'Mi, 11. Nov.',title:'Auftragsklärung',insight:'',step:''},{d:'Mi, 2. Dez.',title:'Stärkenkompass besprochen',insight:'',step:''}]}),
+  sessions:[{d:'Mi, 11. Nov.',title:'Auftragsklärung',insight:'',step:''},{d:'Mi, 2. Dez.',title:'Stärkenkompass besprochen',insight:'',step:''}],
+  refl:[{d:'Di, 22. Dez.',shared:true,q:QS.none,a:['Die Schichtplanung für Januar. Zum ersten Mal mache ich sie allein.','Ich habe Jana gefragt, statt still zu grübeln.','Mehr fragen, weniger raten.'],s:0,why:'',plus:''}]}),
  mira:base({name:'Mira Sommer',first:'Mira',org:'pilot',rolle:'Filialleiterin, zweiter Standort · Einzelsession',thema:'Ein schwieriges Gespräch mit einem langjährigen Mitarbeiter',next:'offen, Mira meldet sich',
-  sessions:[{d:'Di, 15. Dez.',title:'Gespräch vorbereitet',insight:'',step:''}]}),
+  sessions:[{d:'Di, 15. Dez.',title:'',insight:'',step:'',open:true}]}),
  kevin:base({name:'Kevin Paulsen',first:'Kevin',org:'nordlicht',rolle:'Vertrieb Außendienst · On-Demand-Sparring',thema:'Preisverhandlungen und schwierige Kundengespräche',next:'auf Abruf',lastTool:'ohren',
   step:'Beim nächsten Rabattwunsch erst nach dem Grund fragen, bevor ich ein Angebot mache.',aud:{chef:'Für meinen Chef',team:'Für Kundengespräche'},
   sessions:[{d:'Do, 15. Okt.',title:'Kennenlernen',insight:'Ich verkaufe gut, aber beim Preis knicke ich zu schnell ein.',step:''},
@@ -532,19 +546,26 @@ function heute(c){
  if(S.reflOpen)return reflForm(c);
  if(S.reqOpen)return reqForm(c);
  const open=c.guide.filter(g=>g.st==='open'||g.st==='frage').length,os=c.sessions.findIndex(x=>x.open&&!x.later),last=[...c.msgs].reverse().find(m=>m.f==='c'),sc=c.scale,cur=sc.length?sc[sc.length-1][1]:null,prev=sc.length>1?sc[sc.length-2][1]:null;
- const as=c.assigned.filter(a=>!a.done);
- const rq=c.req[c.req.length-1];
- return `<h2 class="hi">Guten Abend, ${fn(c)}</h2>${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}
- ${c.org==='nordlicht'?`<section class="card dark"><span class="eb">Ein Gegenüber, wenn es darauf ankommt</span><h3>Steht etwas an?</h3><p>Frag eine Sitzung an. Telefon oder Video, meist noch in derselben Woche.</p><button data-act="req-open">Sparring anfragen</button></section>`:''}
- ${rq?`<section class="card hl"><span class="eb">Deine Anfrage · ${esc(rq.d)}</span><p><b>${esc(rq.topic)}</b> · ${esc(rq.urg)}</p>${rq.st==='offen'?'<p class="mute">Sascha hat sie bekommen und meldet sich mit einem Termin.</p>':rq.st==='vorschlag'?`<p>Sascha schlägt vor: <b>${esc(rq.time)}</b></p><div class="row"><button data-act="req-ok">Passt</button><button class="ghost" data-act="ktab" data-v="nachr">Anderen Termin schreiben</button></div>`:`<p class="flash">Bestätigt: ${esc(rq.time)}</p>`}</section>`:''}
- ${os>=0?`<section class="card dark"><span class="eb">Deine Sitzung · ${esc(c.sessions[os].d)}</span><h3>Was nimmst Du für Dich mit?</h3><div class="row" style="margin-top:0"><button data-act="sess-open" data-v="${os}">In meinen Worten festhalten</button><button class="plain" data-act="sess-later" data-v="${os}">Später</button></div></section>`:''}
- ${as.map(a=>`<button class="card link hl" data-act="otool" data-v="${a.t}"><small>Sascha hat Dir ein Werkzeug gelegt · ${esc(a.d)}</small><b>${TOOLS[a.t][0]}</b><br>${esc(a.note)} →</button>`).join('')}
- ${c.org!=='nordlicht'?`<section class="card dark"><span class="eb">Abendreflexion</span><h3>Drei Fragen und Deine Skala, etwa fünf Minuten.</h3><button data-act="refl-open">Jetzt reflektieren</button></section>`:''}
- ${cur?`<button class="card link" data-act="ktab" data-v="weg"><small>Deine Skala zum Ziel</small><div class="big2"><b>${cur}</b><span>von 10${prev!=null&&cur!==prev?` · vorher ${prev}`:''}</span></div><span class="mute">Verlauf ansehen →</span></button>`:''}
- <section class="card"><span class="eb">Dein nächster Schritt</span><p>${esc(c.step)}</p></section>
- ${open?`<button class="card link" data-act="ktab" data-v="anleitung"><small>Gebrauchsanleitung</small>${open===1?'Eine Frage oder ein Vorschlag von Sascha, wenn Du magst':open+' Fragen und Vorschläge von Sascha, wenn Du magst'} →</button>`:''}
- ${last?`<button class="card link" data-act="ktab" data-v="nachr"><small>Neu von Sascha · ${esc(last.d)}</small>${last.voice?'Sprachnachricht, '+esc(last.voice):esc(last.t)}</button>`:''}
- <p class="mute">Nächste Sitzung: ${esc(c.next)}</p>`}
+ const as=c.assigned.filter(a=>!a.done),rq=c.req[c.req.length-1],kev=c.org==='nordlicht',done=c.refl.some(r=>r.d===TODAY);
+ /* Was heute dran ist: genau eine Sache, in dieser Reihenfolge */
+ let main='';
+ if(rq&&rq.st==='vorschlag')main=`<section class="focus"><span class="eb">Sascha schlägt einen Termin vor</span><h3>${esc(rq.time)}</h3><p class="mute">Zu Deiner Anfrage: ${esc(rq.topic)}</p><div class="row"><button data-act="req-ok">Passt</button><button class="plain" data-act="ktab" data-v="nachr">Anderen Termin schreiben</button></div></section>`;
+ else if(os>=0)main=`<section class="focus"><span class="eb">Deine Sitzung · ${esc(c.sessions[os].d)}</span><h3>Was nimmst Du für Dich mit?</h3><p class="mute">Drei kurze Fragen, in Deinen Worten.</p><div class="row"><button data-act="sess-open" data-v="${os}">Festhalten</button><button class="plain" data-act="sess-later" data-v="${os}">Später</button></div></section>`;
+ else if(kev)main=`<section class="focus"><span class="eb">Ein Gegenüber, wenn es darauf ankommt</span><h3>Steht etwas an?</h3><p class="mute">Frag eine Sitzung an. Telefon oder Video, meist noch in derselben Woche.</p><div class="row"><button data-act="req-open">Sparring anfragen</button></div></section>`;
+ else if(!done)main=`<section class="focus"><span class="eb">Abendreflexion</span><h3>Wie war Dein Tag?</h3><p class="mute">Drei Fragen und Deine Skala, etwa fünf Minuten.</p><div class="row"><button data-act="refl-open">Jetzt reflektieren</button></div></section>`;
+ else main=`<section class="focus"><span class="eb">Für heute</span><h3>Du hast reflektiert. Gut für heute.</h3><p class="mute">Morgen ist ein neuer Abend.</p></section>`;
+ /* Der Rest: leise Zeilen */
+ const L=[];
+ if(c.step)L.push(`<div class="li"><small>Dein nächster Schritt</small><p>${esc(c.step)}</p></div>`);
+ if(rq&&rq.st==='offen')L.push(`<div class="li"><small>Deine Anfrage · ${esc(rq.d)}</small><p>${esc(rq.topic)}. Sascha meldet sich mit einem Termin.</p></div>`);
+ if(rq&&rq.st==='ok')L.push(`<div class="li"><small>Sparring bestätigt</small><p>${esc(rq.time)}</p></div>`);
+ as.forEach(a=>L.push(`<button class="li link" data-act="otool" data-v="${a.t}"><small>Werkzeug von Sascha</small><p>${TOOLS[a.t][0]}: ${esc(a.note)}</p><span class="go">→</span></button>`));
+ if(cur)L.push(`<button class="li link" data-act="ktab" data-v="weg"><small>Deine Skala</small><p>${cur} von 10${prev!=null&&cur!==prev?`, vorher ${prev}`:''}</p><span class="go">→</span></button>`);
+ if(open)L.push(`<button class="li link" data-act="ktab" data-v="anleitung"><small>Gebrauchsanleitung</small><p>${open===1?'Eine Frage oder ein Vorschlag von Sascha':open+' Fragen und Vorschläge von Sascha'}</p><span class="go">→</span></button>`);
+ if(last)L.push(`<button class="li link" data-act="ktab" data-v="nachr"><small>Von Sascha · ${esc(last.d)}</small><p>${last.voice?'Sprachnachricht, '+esc(last.voice):esc(last.t.length>70?last.t.slice(0,last.t.lastIndexOf(' ',68))+' …':last.t)}</p><span class="go">→</span></button>`);
+ if(kev&&!done&&main.indexOf('req-open')<0)L.push(`<button class="li link" data-act="req-open"><small>Sparring</small><p>Eine Sitzung anfragen</p><span class="go">→</span></button>`);
+ return `<h2 class="hi">Guten Abend, ${fn(c)}</h2>${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}${main}
+ <div class="quiet">${L.join('')}</div><p class="mute nx">Nächste Sitzung: ${esc(c.next)}</p>`}
 
 /* ---------- Klient: Anleitung ---------- */
 function gForm(g){const neu=!g;
@@ -721,9 +742,10 @@ function klient(){const c=K(),open=c.guide.filter(g=>g.st==='open'||g.st==='frag
  ${S.onb[S.kid]<3?'':`<nav class="tabs" aria-label="Bereiche">${t.map(([k,l])=>`<button data-act="ktab" data-v="${k}" ${P(S.ktab===k)}>${l}</button>`).join('')}</nav>`}</div></div>${expl()}</div>`}
 
 /* ---------- Coach ---------- */
-function cRow(id){const c=S.clients[id],last=c.msgs[c.msgs.length-1],nw=(last&&last.f==='k')||c.req.some(r=>r.st==='offen');
+function cRow(id){const c=S.clients[id],nw=events(id).some(e=>e[0]!=='wartet');
  return `<button data-act="csel" data-v="${id}" ${P(S.sel===id)}><b>${esc(c.name)}${nw?'<span class="dot">1</span>':''}</b><small>${c.sessions.length} ${c.sessions.length===1?'Sitzung':'Sitzungen'} · ${esc(c.next)}</small></button>`}
 function cVorb(c){
+ const hint=!c.guide.length?['Noch keine Gebrauchsanleitung.','Erste Frage stellen','anl']:!c.sessions.length?['Noch keine Sitzung.','Nachricht schreiben','nachr']:null;
  const last=c.sessions[c.sessions.length-1],sh=c.refl.filter(r=>r.shared),pr=c.refl.length-sh.length,ws=c.work.filter(w=>w.shared),sc=c.scale,cur=sc.length?sc[sc.length-1][1]:null,ls=last&&last.s;
  const n=k=>c.guide.filter(g=>g.st===k).length,rq=c.req.filter(r=>r.st==='offen');
  return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}
@@ -733,11 +755,11 @@ function cVorb(c){
   ${cur?`<div><b>${cur}</b>Skala heute${ls?` · in der Sitzung ${ls}`:''}</div>`:''}<div><b>${c.refl.length}</b>Reflexionen, ${sh.length} geteilt</div><div><b>${c.work.length}</b>Werkzeuge genutzt</div><div><b>${n('open')+n('frage')}</b>Vorschläge und Fragen offen</div></div>
   ${c.goal?`<p>GROW-Phase: <b>${PH[c.phase]}</b> · Ziel: ${esc(c.goal)}</p>`:`<p>Thema: ${esc(c.thema)}</p>`}${c.step?`<p>Vereinbart: ${esc(c.step)}</p>`:''}</section>
  <div class="two">
- <div class="box"><h3>Was ${fn(c)} geteilt hat</h3>${sh.slice(0,2).map(r=>`<p><small>${esc(r.d)}${r.s?` · Skala ${r.s}`:''}</small><br>${esc(r.a.filter(Boolean).join(' · '))}</p>${r.why?`<p class="note">Warum diese Zahl: ${esc(r.why)}</p>`:''}${r.plus?`<p class="note">Ein Punkt mehr wäre: ${esc(r.plus)}</p>`:''}`).join('')||'<p class="mute">Nichts geteilt.</p>'}
+ <div class="box"><h3>Was ${fn(c)} geteilt hat</h3>${sh.slice(0,2).map(r=>`<p><small>${esc(r.d)}${r.s?` · Skala ${r.s}`:''}</small><br>${esc(r.a.filter(Boolean).join(' · '))}</p>${r.why?`<p class="note">Warum diese Zahl: ${esc(r.why)}</p>`:''}${r.plus?`<p class="note">Ein Punkt mehr wäre: ${esc(r.plus)}</p>`:''}<button class="plain" data-act="reply" data-v="${esc(r.d)}" style="padding-left:0">Darauf antworten</button>`).join('')||'<p class="mute">Nichts geteilt.</p>'}
   ${pr?`<p class="mute">${pr} ${pr===1?'Reflexion bleibt':'Reflexionen bleiben'} privat. Du siehst nur, dass reflektiert wurde.</p>`:''}</div>
  <div class="box"><h3>Werkzeuge und Anleitung</h3>${ws.map(w=>`<p><small>${esc(w.d)}</small><br><b>${esc(w.title)}</b><br>${esc(w.sum)}</p>`).join('')||'<p class="mute">Keine geteilten Werkzeug-Ergebnisse.</p>'}
   ${c.guide.filter(g=>g.st==='own'&&!g.priv&&g.was).map(g=>`<p><small>In eigenen Worten umgeschrieben</small><br><b>${esc(g.title)}</b></p><p class="note">${esc(g.text)}</p>`).join('')}${(()=>{const o=c.sessions.filter(x=>x.open).length;return o?`<p class="mute">${o===1?'Eine Sitzung ist':o+' Sitzungen sind'} noch nicht festgehalten. Erinnert wird nicht.</p>`:''})()}</div></div>
- ${sc.length?`<div class="box" style="margin-top:16px"><h3>Skala über die Zeit</h3>${trend(sc)}</div>`:''}`}
+ ${sc.length?`<div class="box" style="margin-top:16px"><h3>Skala über die Zeit</h3>${trend(sc)}</div>`:''}${hint?`<div class="li" style="margin-top:16px"><small>Naheliegender nächster Schritt</small><p>${hint[0]} <button class="plain" data-act="ctab" data-v="${hint[2]}" style="padding:0 4px;min-height:0;color:var(--red)">${hint[1]} →</button></p></div>`:''}`}
 function cSitz(c){const ls=c.sessions.filter(x=>x.insight||x.step||x.open||x.priv).slice(-3).reverse();
  return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}<p class="mute">Eine Minute nach der Sitzung. Thema, Erkenntnis und nächsten Schritt hält ${fn(c)} selbst fest, in eigenen Worten. Du hältst den Rahmen fest.</p>
  <div class="two"><div><label for="s1">Datum</label><input type="text" id="s1" value="${esc(fv('s1',TODAY))}">
@@ -763,9 +785,30 @@ function cAnl(c){return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}<
  <div><h3 style="font-size:26px">Was ${fn(c)} daraus gemacht hat</h3>${c.guide.filter(g=>!g.priv).map(g=>`<div class="gi"><div class="gh"><h4>${esc(g.title||'Deine Frage')}</h4>${g.st==='weg'?'<span class="chip priv">Beiseitegelegt</span>':chip(g.st).replace('Vorschlag von Sascha','Dein Vorschlag, offen').replace('Frage von Sascha','Deine Frage, offen')}</div><div class="src">${esc(g.src)}</div>${g.q?`<p class="mute">${esc(g.q)}</p>`:''}${g.st==='own'&&g.text?`<p class="note">${esc(g.text)}</p>`:''}</div>`).join('')||'<p class="mute">Noch leer.</p>'}
  ${(()=>{const p=c.guide.filter(g=>g.priv).length;return p?`<p class="mute">${p===1?'Ein Eintrag bleibt':p+' Einträge bleiben'} privat.</p>`:''})()}</div></div>`}
 function cNachr(c){return `${bubbles(c,'c')}<div class="send"><div><label for="cm" style="margin-top:0">Antwort</label><textarea id="cm">${esc(fv('cm'))}</textarea></div><button data-act="send-c">Senden</button></div>`}
-function coach(){const c=C(),ids=Object.keys(S.clients),grp=o=>ids.filter(i=>S.clients[i].org===o);
+function events(id){const c=S.clients[id],E=[],lm=c.msgs[c.msgs.length-1];
+ c.req.filter(r=>r.st==='offen').forEach(r=>E.push(['jetzt','vorb',`Sparring-Anfrage · ${r.urg}`,r.topic+(r.text?': '+r.text:'')]));
+ if(lm&&lm.f==='k')E.push(['jetzt','nachr',`Nachricht · ${lm.d}`,lm.voice?'Sprachnachricht':lm.t]);
+ if(!c.seen){const r=c.refl.find(x=>x.shared);if(r)E.push(['neu','vorb',`Reflexion geteilt · ${r.d}${r.s?' · Skala '+r.s:''}`,r.a.find(Boolean)||'']);
+  const w=c.work.find(x=>x.shared);if(w)E.push(['neu','vorb',`Werkzeug geteilt · ${w.d}`,w.title]);
+  c.guide.filter(g=>g.st==='own'&&!g.priv&&(g.was||g.q)).slice(-1).forEach(g=>E.push(['neu','anl','Gebrauchsanleitung in eigenen Worten',g.title]));
+  c.sessions.filter(x=>!x.open&&x.d===TODAY&&!x.priv&&x.insight).forEach(x=>E.push(['neu','sitz','Sitzung festgehalten',x.insight]))}
+ const os=c.sessions.filter(x=>x.open).length,og=c.guide.filter(g=>g.st==='open'||g.st==='frage').length;
+ if(os)E.push(['wartet','sitz','Sitzung noch nicht festgehalten','Mira entscheidet selbst, ob und wann.']);
+ if(og)E.push(['wartet','anl',`${og} ${og===1?'Frage oder Vorschlag':'Fragen und Vorschläge'} offen`,'']);
+ return E}
+function cAll(){const ids=Object.keys(S.clients).filter(i=>!/abgeschlossen/.test(S.clients[i].next)),all=ids.flatMap(id=>events(id).map(e=>[id,...e]));
+ const sec=(k,t,h)=>{const it=all.filter(e=>e[1]===k);return it.length?`<div class="ovs"><span class="eb">${t}</span>${h?`<p class="mute" style="font-size:14px;margin:-4px 0 8px">${h}</p>`:''}${it.map(([id,,tab,l,x])=>`<button class="li link" data-act="cgo" data-v="${id}|${tab}"><small>${esc(S.clients[id].name)} · ${esc(l)}</small>${x?`<p>${esc(x.length>110?x.slice(0,108)+' …':x)}</p>`:''}<span class="go">→</span></button>`).join('')}</div>`:''};
+ const still=ids.filter(id=>!events(id).length).length;
+ return `<span class="eb">Überblick · ${TODAY}</span><h2>Guten Abend, Sascha</h2><p class="mute">${ids.length} laufende Begleitungen. Hier steht nur, was sich bewegt hat.</p>
+ ${sec('jetzt','Braucht Dich','Anfragen und Nachrichten, auf die jemand wartet.')}${sec('neu','Neu geteilt','Seit Du zuletzt hineingeschaut hast.')}${sec('wartet','Liegt bei Deinen Klienten','Kein Handlungsbedarf, nur damit Du es weißt.')}
+ ${still?`<p class="mute" style="margin-top:22px">${still} ${still===1?'Person ist':'Personen sind'} gerade ruhig. Auch das ist in Ordnung.</p>`:''}`}
+function coach(){const ids=Object.keys(S.clients),grp=o=>ids.filter(i=>S.clients[i].org===o);
+ const nAll=ids.flatMap(id=>events(id)).filter(e=>e[0]!=='wartet').length;
+ const head=`<div class="cw"><aside class="cl"><div class="ahead">${fok('Coach')}<small>für Sascha</small></div><button data-act="csel" data-v="all" ${P(S.sel==='all')}><b>Überblick${nAll?`<span class="dot">${nAll}</span>`:''}</b><small>Was sich bewegt hat</small></button><span class="eb">Einzelklienten</span>${grp(null).map(cRow).join('')}<span class="eb">Pilot Laufsport · 3</span>${grp('pilot').map(cRow).join('')}<span class="eb">Nordlicht Vertrieb · 11</span>${grp('nordlicht').map(cRow).join('')}</aside>`;
+ if(S.sel==='all')return head+`<section class="cd" data-keep="cd-all">${cAll()}</section></div>`;
+ const c=C();
  const tabs=[['vorb','Vorbereitung'],['sitz','Nach der Sitzung'],['imp','Impuls senden'],['anl','Gebrauchsanleitung'],['nachr','Nachrichten']];
- return `<div class="cw"><aside class="cl"><div class="ahead">${fok('Coach')}<small>für Sascha</small></div><span class="eb">Einzelklienten</span>${grp(null).map(cRow).join('')}<span class="eb">Pilot Laufsport · 3</span>${grp('pilot').map(cRow).join('')}<span class="eb">Nordlicht Vertrieb · 11</span>${grp('nordlicht').map(cRow).join('')}</aside>
+ return head+`
  <section class="cd" data-keep="cd-${S.ctab}"><span class="eb">${esc(c.org?ORG[c.org]:'Einzelcoaching')}</span><h2>${esc(c.name)}</h2><p class="mute">${esc(c.rolle)}</p>
  <nav class="ct">${tabs.map(([k,l])=>`<button data-act="ctab" data-v="${k}" ${P(S.ctab===k)}>${l}</button>`).join('')}</nav>${{vorb:cVorb,sitz:cSitz,imp:cImp,anl:cAnl,nachr:cNachr}[S.ctab](c)}</section></div>`}
 
@@ -811,10 +854,10 @@ const act={
  'refl-cancel':()=>{S.reflOpen=false;return 0},
  'refl-save':()=>{const c=K(),q=QS[c.lastTool]||QS.none,a=[0,1,2].map(i=>val('r'+i)),s=+S.f.rs||0;
   if(!a.some(Boolean)&&!s){S.reflOpen=false;return 0}
-  const sh=!!S.f.rsh;c.refl.unshift({d:TODAY,shared:sh,q,a,s,why:val('rw'),plus:val('rp')});if(s)c.scale.push([TSHORT,s]);
+  const sh=!!S.f.rsh;if(sh)c.seen=false;c.refl.unshift({d:TODAY,shared:sh,q,a,s,why:val('rw'),plus:val('rp')});if(s)c.scale.push([TSHORT,s]);
   clr('r');S.reflOpen=false;S.flash=(sh?'Gespeichert und mit Sascha geteilt.':'Gespeichert. Diese Reflexion bleibt bei Dir.')+(s?` Deine Skala steht heute bei ${s}.`:'');return 0},
  'req-open':()=>{S.reqOpen=true;S.flash='';return 0},'req-cancel':()=>{S.reqOpen=false;return 0},
- 'req-send':()=>{const c=K(),t=val('qt')||'Etwas anderes';c.req.push({d:TODAY,topic:t,text:val('qx'),urg:val('qu')||'Diese Woche',st:'offen'});msg(c,'k','Sparring-Anfrage: '+t+(val('qx')?'. '+val('qx'):''));clr('q');S.reqOpen=false;S.flash='Anfrage ist raus. Sascha meldet sich mit einem Termin.';return 0},
+ 'req-send':()=>{K().seen=false;const c=K(),t=val('qt')||'Etwas anderes';c.req.push({d:TODAY,topic:t,text:val('qx'),urg:val('qu')||'Diese Woche',st:'offen'});msg(c,'k','Sparring-Anfrage: '+t+(val('qx')?'. '+val('qx'):''));clr('q');S.reqOpen=false;S.flash='Anfrage ist raus. Sascha meldet sich mit einem Termin.';return 0},
  'req-ok':()=>{const c=K(),r=c.req[c.req.length-1];r.st='ok';c.next=r.time;msg(c,'k','Passt, bis dann!');S.flash='Termin bestätigt.'},
  'req-prop':()=>{const c=C(),r=c.req.find(x=>x.st==='offen');r.st='vorschlag';r.time=val('rt');msg(c,'c','Lass uns sprechen: '+r.time+'. Passt Dir das?');S.cflash=`Vorschlag gesendet. ${fn(c)} sieht ihn unter „Heute“.`;clr('rt')},
  'g-ok':v=>{K().guide.find(x=>x.id===v).st='ok';S.editG=null;S.flash='Übernommen. Du kannst den Eintrag jederzeit ändern.'},
@@ -824,7 +867,7 @@ const act={
   let g=c.guide.find(y=>y.id===v);if(!g){g=G('g'+Date.now(),fv('gk','gelernt'),'Mein eigener Eintrag','','own','','','');c.guide.push(g)}
   if(g.st==='frage'){g.title='Meine Antwort';g.st='own'}
   else{const same=x===g.text;if(g.st==='open'&&!same)g.was=g.text;g.st=same&&g.st!=='own'?'ok':'own';g.title=val('gt')||g.title||'Mein Eintrag'}
-  g.text=x;g.priv=!S.f.gp;
+  g.text=x;g.priv=!S.f.gp;if(!g.priv)c.seen=false;
   clr('g');S.editG=null;S.flash=g.priv?'Gespeichert. Dieser Eintrag bleibt bei Dir.':'Gespeichert und mit Sascha geteilt.'},
  copy:()=>{const t=[...document.querySelectorAll('.say')].map(e=>e.value.trim()).filter(Boolean).join('\n\n');
   const done=m=>{S.copied=m;render(1)};try{navigator.clipboard.writeText(t).then(()=>done('Kopiert. Füg die Sätze ein, wo Du sie brauchst.'),()=>done('Kopieren hat der Browser blockiert.'))}catch(e){done('Kopieren hat der Browser blockiert.')}},
@@ -842,7 +885,7 @@ const act={
   if(t==='team'){const l=[...c.voices].sort((a,b)=>b[2]-a[2])[0];sum=(l?`Am lautesten: ${l[0]} (${l[2]} von 10). `:'')+val('i_e')}
   if(t==='rad'){const I=LR.map((_,n)=>+fv('lr_i'+n,LRI[n])),Z=LR.map((_,n)=>+fv('lr_z'+n,LRZ[n])),gap=Z.map((z,n)=>z-I[n]),g=gap.indexOf(Math.max(...gap));sum=`Größte Lücke: ${LR[g]}, ${I[g]} von 10, Ziel ${Z[g]}. `+(val('lr_w')?'Ein Punkt mehr wäre: '+val('lr_w'):'')}
   if(t==='aha'){const k=fv('a_k');sum=AHA[k][0]+': '+fv('a_ans',[]).map((n,i)=>AHA[k][1][i][1][n]).join(' · ')}
-  c.work.unshift({d:TODAY,tool:t,shared:sh,title,sum:sum||'Ohne Notiz gespeichert.'});clr(p);S.tool=null;S.flash=sh?'Gespeichert und mit Sascha geteilt. Du findest es unter „Weg“.':'Gespeichert unter „Weg“. Es bleibt bei Dir.';return 0},
+  if(sh)c.seen=false;c.work.unshift({d:TODAY,tool:t,shared:sh,title,sum:sum||'Ohne Notiz gespeichert.'});clr(p);S.tool=null;S.flash=sh?'Gespeichert und mit Sascha geteilt. Du findest es unter „Weg“.':'Gespeichert unter „Weg“. Es bleibt bei Dir.';return 0},
  'v-add':()=>{const n=val('v_n');if(n){K().voices.push([n,val('v_q'),5]);clr('v_')}},
  aha:v=>{S.f.a_k=v;S.f.a_ans=[]},
  'aha-a':v=>{S.f.a_ans=[...fv('a_ans',[]),+v]},
@@ -852,11 +895,12 @@ const act={
  'sess-cancel':()=>{S.sess=null;clr('k');return 0},
  'sess-later':v=>{K().sessions[+v].later=true;S.flash='In Ordnung. Du findest die Sitzung unter „Weg“, wenn Du später magst.'},
  'sess-k':()=>{const c=K(),x=c.sessions[S.sess],t=val('k1'),i=val('k2'),st=val('k3');if(!t&&!i&&!st){S.flash='Schreib mindestens einen Satz, dann kannst Du speichern.';return}
-  Object.assign(x,{title:t||'Meine Sitzung',insight:i,step:st,open:false,priv:!S.f.k4});if(st)c.step=st;S.sess=null;clr('k');
+  Object.assign(x,{title:t||'Meine Sitzung',insight:i,step:st,open:false,priv:!S.f.k4});if(S.f.k4)c.seen=false;if(st)c.step=st;S.sess=null;clr('k');
   S.flash=x.priv?'Festgehalten. Der Inhalt bleibt bei Dir.':'Festgehalten und mit Sascha geteilt.';return 0},
- 'send-k':()=>{const t=val('km');if(t){msg(K(),'k',t);clr('km')}},
+ 'send-k':()=>{K().seen=false;const t=val('km');if(t){msg(K(),'k',t);clr('km')}},
  'voice-k':()=>{msg(K(),'k','',{voice:'0:32'})},
- csel:v=>{S.sel=v;S.cflash='';clr('s');clr('a');clr('in');clr('nx');return 0},
+ cgo:v=>{const [id,t]=v.split('|');S.sel=id;S.ctab=t;S.cflash='';S.clients[id].seen=true;clr('s');clr('a');clr('in');clr('nx');return 0},
+ csel:v=>{S.sel=v;S.cflash='';if(S.clients[v])S.clients[v].seen=true;if(v!=='all'&&S.ctab==='all')S.ctab='vorb';clr('s');clr('a');clr('in');clr('nx');return 0},
  ctab:v=>{S.ctab=v;S.cflash='';return 0},
  'sess-save':()=>{const c=C(),t=val('s1');
   const nx=S.f['nx-offen']?'offen':S.f['nx-ende']?'ende':'termin',s=+S.f.s7||0,ph=+fv('s5',c.phase),tool=fv('s6',c.lastTool);
@@ -868,6 +912,7 @@ const act={
   if(fr){const q=val('aq');if(!q){S.cflash='Bitte eine Frage eintragen.';return}c.guide.push(Object.assign(G('g'+Date.now(),fv('a0','ticke'),fv('a1','ID37 Lebensmotive'),'','frage','','',''),{q}))}
   else{const ti=val('a2');if(!ti||!val('a3')){S.cflash='Bitte Stichwort und Deutung eintragen.';return}c.guide.push(G('g'+Date.now(),fv('a0','ticke'),fv('a1','ID37 Lebensmotive'),ti,'open',val('a3'),val('a4'),val('a5')))}
   clr('a');S.cflash=fr?`Deine Frage liegt jetzt bei ${fn(c)}. Die Antwort kommt, wenn sie kommt.`:`Dein Vorschlag liegt bei ${fn(c)}. Übernehmen, umschreiben oder beiseitelegen entscheidet ${fn(c)}.`},
+ reply:v=>{S.ctab='nachr';S.f.cm=`Zu Deiner Reflexion vom ${v}: `;return 0},
  'send-c':()=>{const t=val('cm');if(t){msg(C(),'c',t);clr('cm')}},
  firm:v=>{S.firm=v}
 };
@@ -880,7 +925,7 @@ document.addEventListener('input',e=>{const t=e.target;
 document.addEventListener('change',e=>{const t=e.target;if(t.type==='range'&&/^(t_|lr_)/.test(t.id)){capture();render(1)}
  if(t.type==='radio'&&t.name==='nx'){['termin','offen','ende'].forEach(v=>S.f['nx-'+v]=(t.value===v))}});
 window.claude?.hot?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.v===5)S=d;render(0)};
+const start=d=>{if(d&&d.v===6)S=d;render(0)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
