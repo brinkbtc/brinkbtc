@@ -242,8 +242,10 @@ const TOOLS={
  grow:['Mini-GROW','Eine Frage in fünf Minuten sortieren: Ziel, Realität, Optionen, Weg.'],
  quadrat:['Werte- und Entwicklungsquadrat','Aus einer Stärke, die zu viel wird, die Entwicklungsrichtung finden.'],
  team:['Inneres Team','Hören, welche Stimmen in Dir mitreden und wer gerade am lautesten ist.'],
+ rad:['Mein Lebensrad','Acht Lebensbereiche auf einer Skala von 1 bis 10: Wo stehst Du, wo willst Du hin?'],
  aha:['AHA, Dein Denkraum','Vorschau auf Saschas KI-Begleiter: gute Fragen zwischen den Sitzungen.']};
-const WK=[['Mein Lebensrad','https://www.brinkmensch.de/werkzeugkasten/lebensrad','Acht Lebensbereiche, etwa 20 Minuten.'],
+const LR=['Gesundheit','Karriere','Finanzen','Wohn- und Lebensumfeld','Familie und Freunde','Partnerschaft','Freizeit und Spaß','Persönliches Wachstum'],LRI=[5,7,6,7,4,6,3,6],LRZ=[8,8,7,7,7,7,7,8];
+const WK=[['Mein Lebensrad, ausführlich','https://www.brinkmensch.de/werkzeugkasten/lebensrad','Mit Wunschzettel, zum Ausdrucken. Etwa 20 Minuten.'],
  ['Ein schwieriges Gespräch vorbereiten','https://brink-arbeitsblaetter-downloads.fokusmensch.chatgpt.site/arbeitsblaetter/ein-schwieriges-gespraech-vorbereiten/','Beobachtung und Deutung trennen, einen Einstieg finden.'],
  ['Feedback geben','https://brink-arbeitsblaetter-downloads.fokusmensch.chatgpt.site/arbeitsblaetter/feedback-geben/','Eine Beobachtung ansprechen und gemeinsam den nächsten Schritt klären.']];
 const ROLES={
@@ -486,8 +488,19 @@ function tAha(c){const k=fv('a_k',''),ans=fv('a_ans',[]);
   ${ans.length>=sc.length?`<div class="b"><small>AHA</small>Das klingt nach Dir. Willst Du das als Notiz für Dein nächstes Gespräch mit Sascha behalten?</div>`:''}</div>
   ${ans.length<sc.length?`<div class="row">${sc[ans.length][1].map((o,n)=>`<button class="ghost" data-act="aha-a" data-v="${n}" style="text-align:left;border-radius:16px">${esc(o)}</button>`).join('')}</div>`:saveRow('a_','Als Notiz behalten')}
   <div class="row"><button class="plain" data-act="aha" data-v="">Neu beginnen</button></div>`}
+function tRad(){const I=LR.map((_,n)=>+fv('lr_i'+n,LRI[n])),Z=LR.map((_,n)=>+fv('lr_z'+n,LRZ[n])),gap=LR.map((_,n)=>Z[n]-I[n]),mx=Math.max(...gap),g=gap.indexOf(mx);
+ const pt=(v,n,r=11)=>{const a=-Math.PI/2+n*Math.PI/4;return [150+Math.cos(a)*v*r,150+Math.sin(a)*v*r]},poly=A=>A.map((v,n)=>pt(v,n).map(x=>x.toFixed(1)).join(',')).join(' ');
+ return `<p>Wie zufrieden bist Du gerade in den acht Bereichen Deines Lebens, von 1 bis 10? Und wo willst Du hin? Wo die Lücke am größten ist, lohnt sich ein genauer Blick.</p>
+ <svg viewBox="-75 0 450 300" width="340" role="img" aria-label="Lebensrad">${[2,4,6,8,10].map(v=>`<circle cx="150" cy="150" r="${v*11}" fill="none" stroke="var(--line)"/>`).join('')}
+ ${LR.map((l,n)=>{const [x,y]=pt(10,n),[tx,ty]=pt(11.6,n),an=Math.abs(tx-150)<5?'middle':tx>150?'start':'end';return `<line x1="150" y1="150" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${tx}" y="${ty+4}" font-size="10.5" text-anchor="${an}" font-weight="${n===g&&mx>0?700:400}" style="fill:${n===g&&mx>0?'var(--red)':'var(--ink)'}">${l.replace(' und ',' & ').replace('Persönliches ','Pers. ')}</text>`}).join('')}
+ <polygon points="${poly(Z)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><polygon points="${poly(I)}" fill="var(--red)" fill-opacity=".18" stroke="var(--red)" stroke-width="2"/></svg>
+ <p class="mute" style="font-size:14px;text-align:center"><b style="color:var(--red)">Rot:</b> Wo ich stehe · <b>gestrichelt:</b> Wo ich hin will</p>
+ ${LR.map((l,n)=>`<div class="vo"><b>${l}</b><label for="lr_i${n}" style="margin:6px 0 0;font-weight:400;font-size:14px">Wo ich stehe: <output id="lr_i${n}-o">${I[n]}</output></label><input type="range" min="1" max="10" id="lr_i${n}" value="${I[n]}">
+  <label for="lr_z${n}" style="margin:0;font-weight:400;font-size:14px">Wo ich hin will: <output id="lr_z${n}-o">${Z[n]}</output></label><input type="range" min="1" max="10" id="lr_z${n}" value="${Z[n]}"></div>`).join('')}
+ ${mx>0?`<div class="rolebox"><b>Die größte Lücke: ${LR[g]}, von ${I[g]} auf ${Z[g]}.</b><p>Was hat Dich auf die ${I[g]} gebracht, und nicht auf eine ${Math.max(1,I[g]-1)}?</p></div>${ta('lr_w','Woran würdest Du merken, dass Du bei '+Math.min(10,I[g]+1)+' angekommen bist?')}`:'<div class="rolebox">Überall bist Du da, wo Du hin willst. Schön. Dann schau, was Dich dort hält.</div>'}
+ ${saveRow('lr_')}`}
 function werkzeuge(c){
- if(S.tool){const t=S.tool,fns={drama:tDrama,ohren:tOhren,tzi:tTzi,grow:tGrow,quadrat:tQuadrat,team:tTeam,aha:tAha};
+ if(S.tool){const t=S.tool,fns={rad:tRad,drama:tDrama,ohren:tOhren,tzi:tTzi,grow:tGrow,quadrat:tQuadrat,team:tTeam,aha:tAha};
   return `<button class="back" data-act="tclose">← Alle Werkzeuge</button><span class="eb">Werkzeug</span><h2 class="hi">${TOOLS[t][0]}</h2>${fns[t](c)}`}
  const as=c.assigned.map(a=>a.t);
  const card=k=>`<button class="card link tool" data-act="otool" data-v="${k}"><div><h4>${TOOLS[k][0]}</h4><p>${TOOLS[k][1]}</p></div><span class="go">→</span></button>`;
@@ -526,7 +539,7 @@ function nachr(c){return `<h2 class="hi">Sascha</h2>${bubbles(c,'k')}
 function expl(){const j=S.kid==='jana';
  const steps=j?[['Einstieg','Sieh Dir an, wie Jana ankommt: Willkommen, Orientierung und Datenschutz in Klartext.','<div><button class="ghost" data-act="onb-restart" style="margin-top:8px">Einstieg noch einmal zeigen</button></div>'],
   ['Anleitung','„Auf einen Blick“ verbindet ID37, LINC, Riemann-Thomann und den Stärkenkompass. Unter „Kapitel“ wartet der Eintrag zur Retterin.',''],
-  ['Werkzeuge','Probier das Dramadreieck, die Vier Seiten einer Nachricht, TZI oder Mini-GROW. Teile ein Ergebnis mit Sascha.',''],
+  ['Werkzeuge','Probier das Dramadreieck, die Vier Seiten einer Nachricht, TZI, Mini-GROW oder das Lebensrad. Teile ein Ergebnis mit Sascha.',''],
   ['Abendreflexion','Unter „Heute“: drei Fragen passend zur letzten Sitzung, dazu die Skalierungsfrage mit den zwei Nachfragen.',''],
   ['Weg','Die Skala über sieben Wochen, GROW als roter Faden und die Vorschau auf den Rückblick am Ende.',''],
   ['Coach','Oben auf „Coach“ wechseln: Was Jana geteilt hat, steht dort auf einen Blick. Ihre privaten Inhalte nicht.','']]
@@ -652,6 +665,7 @@ const act={
   if(t==='grow'){sum=[val('g_g')&&'Ziel: '+val('g_g'),val('g_w')&&'Schritt: '+val('g_w'),S.f.g_ws?`Sicherheit: ${S.f.g_ws} von 10.`:''].filter(Boolean).join(' ')}
   if(t==='quadrat'){sum=`Von „${fv('q_c','Alles selbst retten')}“ zu „${fv('q_b','Zutrauen')}“. `+(S.f.q_s?`Heute: ${S.f.q_s} von 10. `:'')+val('q_n')}
   if(t==='team'){const l=[...c.voices].sort((a,b)=>b[2]-a[2])[0];sum=(l?`Am lautesten: ${l[0]} (${l[2]} von 10). `:'')+val('i_e')}
+  if(t==='rad'){const I=LR.map((_,n)=>+fv('lr_i'+n,LRI[n])),Z=LR.map((_,n)=>+fv('lr_z'+n,LRZ[n])),gap=Z.map((z,n)=>z-I[n]),g=gap.indexOf(Math.max(...gap));sum=`Größte Lücke: ${LR[g]}, ${I[g]} von 10, Ziel ${Z[g]}. `+(val('lr_w')?'Ein Punkt mehr wäre: '+val('lr_w'):'')}
   if(t==='aha'){const k=fv('a_k');sum=AHA[k][0]+': '+fv('a_ans',[]).map((n,i)=>AHA[k][1][i][1][n]).join(' · ')}
   c.work.unshift({d:TODAY,tool:t,shared:sh,title,sum:sum||'Ohne Notiz gespeichert.'});clr(p);S.tool=null;S.flash=sh?'Gespeichert und mit Sascha geteilt. Du findest es unter „Weg“.':'Gespeichert unter „Weg“. Es bleibt bei Dir.';return 0},
  'v-add':()=>{const n=val('v_n');if(n){K().voices.push([n,val('v_q'),5]);clr('v_')}},
@@ -680,7 +694,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('input',e=>{const t=e.target;
  if(t.classList.contains('say')){const g=K().guide.find(x=>x.id===t.dataset.id);if(g)g[S.aud]=t.value}
  if(t.type==='range'){const o=document.getElementById(t.id+'-o');if(o)o.textContent=t.value;const m=t.id.match(/^vo(\d+)$/);if(m)K().voices[+m[1]][2]=+t.value}});
-document.addEventListener('change',e=>{const t=e.target;if(t.type==='range'&&/^t_/.test(t.id)){capture();render(1)}
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='range'&&/^(t_|lr_)/.test(t.id)){capture();render(1)}
  if(t.type==='radio'&&t.name==='nx'){['termin','offen','ende'].forEach(v=>S.f['nx-'+v]=(t.value===v))}});
 window.claude?.hot?.snapshot?.(()=>S);
 const start=d=>{if(d&&d.clients&&d.kid)S=d;render(0)};
