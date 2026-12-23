@@ -1,6 +1,6 @@
 # Auftrag für ChatGPT: brinkmensch.de
 
-Stand der Prüfung: 23.12.2026. Vier Aufträge, einzeln und in dieser Reihenfolge in ChatGPT einfügen. Nach jedem Auftrag die Vorschau ansehen, erst dann veröffentlichen.
+Stand der Prüfung: 23.12.2026. Fünf Aufträge, einzeln in ChatGPT einfügen. Auftrag 5 betrifft den Aufbau der Startseite und kann auch zuerst kommen. Nach jedem Auftrag die Vorschau ansehen, erst dann veröffentlichen.
 
 ## Auftrag 1: Buchung und Kontakt
 
@@ -86,4 +86,30 @@ Wer im Unternehmen einen Link prüft, soll dort brinkmensch.de lesen. Hole die I
 /werkzeugkasten/feedback-geben
 /unternehmen/90-tage-demo
 Kopfzeile und Fußbereich wie auf der übrigen Website. Links anpassen und die neuen Seiten in die Sitemap aufnehmen. Wenn du auf ein Projekt keinen Zugriff hast, sag mir, welche Dateien du brauchst.
+```
+
+## Auftrag 5: Reihenfolge der Startseite
+
+Das Bild `startseite-neu-iphone.png` mit hochladen.
+
+```
+Ordne die Abschnitte der Startseite neu. Ich lade ein Bild hoch, das zeigt, wie es aussehen soll. Inhalte, Schriften, Farben und Abstände der Abschnitte bleiben gleich, nur die Reihenfolge ändert sich.
+
+Neue Reihenfolge:
+1. Einstieg „Menschen sind nicht schwierig“ (home-hero)
+2. Auftraggeber (home-clients)
+3. „Kommt Ihnen davon etwas bekannt vor?“ (home-observations)
+4. Für Unternehmen & HR (home-company)
+5. Für Führungskräfte mit dem Zitat von Steffen Kraft (home-leaders)
+6. Über mich, „Arbeit ist Lebenszeit“ (home-personal)
+7. Stimmen aus der Praxis (home-testimonials)
+8. So arbeite ich, „Haltung vor Methode“ (approach-section)
+9. „Jeder Mensch hat eine Gebrauchsanleitung“ (home-manual)
+10. Abschluss „Ein guter erster Schritt“ (closing-cta)
+
+Dazu zwei Änderungen an Knöpfen:
+- „Eigene Gebrauchsanleitung beginnen“: nicht mehr rot gefüllt, sondern transparent mit dunklem Rand und dunkler Schrift (#242629). Rot gefüllt ist auf der Startseite nur noch „Erstgespräch buchen“.
+- Abschnitt Für Unternehmen & HR: Ergänze am Ende, vor dem Link „Ablauf und Rahmen für Unternehmen“, den roten Knopf „Erstgespräch buchen“ mit dem Link https://www.cal.eu/fokusmensch/kennenlernen.
+
+Die Sprungmarken #leistungen und #fuer-fuehrungskraefte müssen weiter funktionieren. Ändere die Reihenfolge im Code selbst, nicht nur per CSS, damit sie auch für Vorleseprogramme und Google stimmt. Prüfe die Ansicht mit 393 und 1440 Pixel Breite.
 ```
