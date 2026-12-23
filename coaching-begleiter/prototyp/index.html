@@ -349,6 +349,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .gl{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--red);border-radius:50%;color:var(--red);font-size:10px;letter-spacing:0;margin-right:2px}
 .phg.now .gl{background:var(--red);color:#fff}
 .phn{font-size:13.5px;margin:-4px 0 10px}
+.mb .bar i{background:#9a948a}
 </style>
 </head>
 <body>
@@ -443,7 +444,7 @@ clients:{
   assigned:[{t:'ohren',note:'Nimm den Satz Deiner Bereichsleitung von Montag, den mit der Kasse.',d:'Di, 22. Dez.'}],
   voices:[['Die Kümmerin','Die Kollegin ist überlastet, ich übernehme.',8],['Die Ordentliche','Wenn ich es selbst mache, ist es richtig.',6],['Die Läuferin','Ich brauche meine Runde, sonst bin ich ungenießbar.',3],['Die Chefin','Mein Job ist es, das Team stark zu machen.',4]],
   msgs:[
-   {f:'c',d:'Fr, 11. Dez.',t:'Hallo Jana, die Zusammenfassung unserer Sitzung liegt unter „Weg“. In Deiner Gebrauchsanleitung wartet ein neuer Eintrag zur Retterin. Schau mal, ob er stimmt.'},
+   {f:'c',d:'Fr, 11. Dez.',t:'Hallo Jana, danke für Deine Notizen zu unserer Sitzung. In Deiner Gebrauchsanleitung liegt ein Vorschlag von mir zur Retterin. Übernimm ihn, schreib ihn in Deinen Worten oder leg ihn beiseite, wie es für Dich stimmt.'},
    {f:'k',d:'Mo, 14. Dez.',t:'Der Eintrag sitzt. Ein bisschen zu gut, ehrlich gesagt.'},
    {f:'c',d:'Gestern, 17:40',voice:'0:48'},
    {f:'c',d:'Gestern, 17:42',t:'Ich habe Dir die Vier Seiten einer Nachricht gelegt. Nimm den Satz Deiner Bereichsleitung von Montag, den mit der Kasse.'}]}),
@@ -511,7 +512,7 @@ function reflForm(c){const q=QS[c.lastTool]||QS.none;
   ${q.map((x,i)=>ta('r'+i,x)).join('')}
   ${c.goal?`<div class="card" style="margin-top:20px"><span class="eb">Deine Skala</span><p><b>Ziel:</b> ${esc(c.goal)}</p><p class="mute">${esc(c.ten)}</p>
    ${scaleQ('rs','Wo stehst Du heute?','noch ganz am Anfang','geschafft')}
-   ${ta('rw','Was hat Dich auf diese Zahl gebracht, und nicht eine niedriger?')}${ta('rp','Woran würdest Du merken, dass Du einen Punkt höher stehst?')}</div>`:''}
+   ${fv('rs',0)?ta('rw','Was hat Dich auf die '+fv('rs')+' gebracht, und nicht auf eine '+Math.max(1,fv('rs')-1)+'?')+ta('rp','Woran würdest Du merken, dass Du bei '+Math.min(10,fv('rs')+1)+' bist?'):'<p class="mute" style="font-size:14px">Wähl eine Zahl, dann kommen zwei kurze Nachfragen.</p>'}</div>`:''}
   ${chk('rsh','Mit Sascha teilen')}<p class="mute" style="font-size:14px;margin-top:-6px">Ohne Haken bleibt die Reflexion bei Dir. Sascha sieht dann nur, dass Du reflektiert hast.</p>
   <div class="row"><button data-act="refl-save">Speichern</button></div>`}
 function reqForm(c){const t=fv('qt'),u=fv('qu');
@@ -550,7 +551,7 @@ function gForm(g){const neu=!g;
  return `${neu?`<label for="gk">Kapitel</label><select id="gk">${Object.keys(KAP).map(k=>`<option value="${k}" ${fv('gk')===k?'selected':''}>${KAP[k][0]}</option>`).join('')}</select>`:''}
  ${g&&g.st==='frage'?'':`<label for="gt">Dein Stichwort</label><input type="text" id="gt" value="${esc(fv('gt',g?g.title:''))}" placeholder="z. B. Ich brauche meine Laufrunde">`}
  ${ta('gx',g&&g.st==='frage'?'Deine Antwort':g&&g.st==='open'?'So, wie es für Dich stimmt':'Was heißt das für Dich?','',g?g.text:'')}
- <label class="chk"><input type="checkbox" id="gp" ${fv('gp',!(g&&g.priv))?'checked':''}> Mit Sascha teilen</label><p class="mute" style="font-size:14px;margin-top:-6px">Ohne Haken sieht Sascha nur, dass es einen Eintrag gibt.</p>
+ <label class="chk"><input type="checkbox" id="gp" ${fv('gp',g?!g.priv:false)?'checked':''}> Mit Sascha teilen</label><p class="mute" style="font-size:14px;margin-top:-6px">Ohne Haken sieht Sascha nur, dass es einen Eintrag gibt.</p>
  <div class="row"><button data-act="g-save" data-v="${g?g.id:'neu'}">Speichern</button><button class="plain" data-act="g-cancel">Abbrechen</button></div>`}
 function gItem(g){
  if(S.editG===g.id)return `<article class="gi">${g.st==='frage'?`<p class="fq">${esc(g.q)}</p>`:`<h4>${esc(g.title)}</h4><div class="src">${esc(g.src)}</div>`}${gForm(g)}</article>`;
@@ -573,7 +574,8 @@ function anleitung(c){
   <div class="card"><span class="eb">So ist sie gewachsen</span>${per.map(([t,n])=>`<div class="mb" style="grid-template-columns:minmax(0,1fr) 40% 1.5em"><span style="font-size:14px">${t}</span><div class="bar"><i style="width:${n/4*100}%"></i></div><b>${n}</b></div>`).join('')}</div>`}
  if(S.amode==='kap')return head+`${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}<p class="mute">Jeder Mensch hat eine Gebrauchsanleitung. Das hier ist Deine, und Du schreibst sie. Von Sascha kommen Fragen und Vorschläge, aus den Profilen und aus unseren Gesprächen.</p>
  ${S.editG==='neu'?`<article class="gi"><h4>Eigener Eintrag</h4>${gForm()}</article>`:'<div class="row" style="margin-bottom:8px"><button data-act="g-edit" data-v="neu">Eigenen Eintrag schreiben</button></div>'}`+
-  Object.keys(KAP).map(k=>{const it=vis.filter(g=>g.k===k);return it.length?`<div class="grp"><span class="eb">${KAP[k][1]}</span><h3>${KAP[k][0]}</h3></div>${it.map(gItem).join('')}`:''}).join('');
+  (()=>{const w=vis.filter(g=>g.st==='open'||g.st==='frage');return w.length?`<div class="grp"><span class="eb">Von Sascha, wenn Du magst</span><h3>Wartet auf Dich</h3></div>${w.map(gItem).join('')}`:''})()+
+  Object.keys(KAP).map(k=>{const it=vis.filter(g=>g.k===k&&g.st!=='open'&&g.st!=='frage');return it.length?`<div class="grp"><span class="eb">${KAP[k][1]}</span><h3>${KAP[k][0]}</h3></div>${it.map(gItem).join('')}`:''}).join('');
  const list=c.guide.filter(g=>(g.st==='ok'||g.st==='own')&&g[S.aud]);
  return head+`<p class="mute">Sätze, mit denen Du anderen sagst, wie Du gut arbeitest. Ändere sie, bis sie nach Dir klingen.</p>
  <div class="pill">${['chef','team'].map(k=>`<button data-act="aud" data-v="${k}" ${P(S.aud===k)}>${esc(c.aud[k])}</button>`).join('')}</div>
