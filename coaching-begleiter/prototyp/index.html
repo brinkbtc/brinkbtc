@@ -6,7 +6,7 @@
 <title>Coaching-Begleiter Prototyp</title>
 <meta name="claude:search" content="Klickbarer Prototyp einer Coaching-Begleit-App im Stil einer warmen, hellen Beraterwebsite mit Rot als Akzent. Drei Ansichten: Klient, Coach und Firma. Klienten pflegen eine wachsende Gebrauchsanleitung in Kapiteln, nutzen interaktive Werkzeuge wie Dramadreieck, Vier Seiten einer Nachricht, TZI, GROW, Inneres Team und Werte- und Entwicklungsquadrat, beantworten Skalierungsfragen und fragen Sparring auf Abruf an. Ähnlich einem Klientenportal oder einer Coaching-Companion-App, mit Beispieldaten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f1e9,#1b1917);--paper:light-dark(#ffffff,#24211e);--soft:light-dark(#f8f6f0,#201d1b);--sand:light-dark(#ebe7df,#2c2824);
@@ -16,13 +16,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0}
 h4{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px;line-height:1.2}
 p{margin:.4em 0}
 a{color:var(--red)}
-.eb{display:block;color:var(--red);font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.4;margin-bottom:8px}
+.eb{display:block;color:var(--red);font-family:"Source Serif 4",Georgia,serif;font-size:13px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;line-height:1.4;margin-bottom:8px}
 button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button,label,small,.chip,.tabs,.src,.skl,.sc,.tlab,.trend,.mb,.pbar{font-family:Arial,Helvetica,sans-serif}
+textarea,input[type=text]{font-family:"Source Serif 4",Georgia,serif;font-size:17px}
 button{cursor:pointer;border:1.5px solid var(--red);border-radius:999px;min-height:44px;padding:8px 20px;background:var(--red);color:#fff;font-weight:600;font-size:15px}
 button.ghost{background:transparent;color:var(--ink);border-color:light-dark(#bdb7ab,#5a544c)}
 button.plain{background:transparent;color:var(--ink);border-color:transparent;padding:8px 10px}
@@ -34,7 +36,7 @@ label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
 small,.mute{color:var(--mute)}
 header{background:var(--paper);border-bottom:1px solid var(--line);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:16px}
-.lg{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:6px 12px 4px;font:700 30px/1 Inter,Arial,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.lg{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:6px 12px 4px;font:700 30px/1 Arial,Helvetica,sans-serif;letter-spacing:-.03em;color:var(--ink)}
 .lg b{color:var(--red)}
 .lg small{font-size:8px;letter-spacing:0;font-weight:600;color:var(--ink);margin-top:4px}
 .lg::before,.lg::after{content:"";position:absolute;inset:0;border:2px solid var(--ink)}
@@ -58,7 +60,7 @@ main{padding:clamp(20px,4vw,56px) max(4vw,16px);max-width:1240px;margin:auto}
 .tabs button{background:transparent;color:var(--mute);border:0;border-radius:0;font-size:12.5px;font-weight:600;padding:10px 0 14px;position:relative;min-height:52px}
 .tabs button[aria-pressed=true]{color:var(--red)}
 .tabs button[aria-pressed=true]::before{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;background:var(--red)}
-.dot{display:inline-block;min-width:18px;height:18px;padding:0 5px;text-align:center;font-weight:700;vertical-align:2px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;margin-left:3px;font-family:Inter,Arial,sans-serif;letter-spacing:0}
+.dot{display:inline-block;min-width:18px;height:18px;padding:0 5px;text-align:center;font-weight:700;vertical-align:2px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;margin-left:3px;font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
 .hi{font-size:31px;margin-bottom:16px}
 .hi::after,.cd h2::after{content:".";color:var(--red)}
 .back{background:transparent;color:var(--mute);border:0;padding:0;min-height:36px;font-size:14px;margin-bottom:6px}
@@ -67,6 +69,7 @@ main{padding:clamp(20px,4vw,56px) max(4vw,16px);max-width:1240px;margin:auto}
 .card.dark .eb{color:var(--rose)}
 .card.dark h3{font-size:24px;margin-bottom:12px}
 .card.dark button{background:#fff;border-color:#fff;color:#b50000}
+.card.dark button.plain{background:transparent;border-color:transparent;color:#fff}
 .card.link small{display:block;font-weight:600;font-size:13px}
 .card.hl{border-top:2px solid var(--red)}
 .flash{background:var(--okbg);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600}
@@ -77,9 +80,10 @@ main{padding:clamp(20px,4vw,56px) max(4vw,16px);max-width:1240px;margin:auto}
 .grp h3{font-size:26px}
 .gi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0}
 .gi.wait{border-top:2px solid var(--red)}
+.fq{font-family:"Playfair Display",Georgia,serif;font-size:19px;line-height:1.4;margin:10px 0 4px}
 .gh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .chip{flex:none;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.chip.ok{background:var(--okbg);color:var(--ok)}.chip.adj{background:var(--sand);color:var(--ink)}.chip.open{background:var(--redbg);color:var(--red)}
+.chip.ok,.chip.own{background:var(--okbg);color:var(--ok)}.chip.frage{background:var(--redbg);color:var(--red)}.chip.priv{background:var(--sand);color:var(--ink)}.chip.adj{background:var(--sand);color:var(--ink)}.chip.open{background:var(--redbg);color:var(--red)}
 .src{font-size:13px;color:var(--mute);margin-top:2px}
 .note{border-left:2px solid var(--red);padding-left:12px;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--ink)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -132,7 +136,7 @@ main{padding:clamp(20px,4vw,56px) max(4vw,16px);max-width:1240px;margin:auto}
 .tool p{font-size:14px;color:var(--mute);margin:2px 0 0}
 .tool .go{color:var(--red);font-weight:700;font-size:20px}
 svg{max-width:100%;height:auto;display:block;margin:6px auto}
-svg text{font-family:Inter,Arial,sans-serif;fill:var(--ink)}
+svg text{font-family:Arial,Helvetica,sans-serif;fill:var(--ink)}
 .rolebox{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;padding:12px 14px;margin:12px 0}
 .ear{border-left:3px solid var(--line);padding-left:12px;margin:10px 0}
 .ear.on{border-color:var(--red)}
@@ -229,7 +233,7 @@ svg text{font-family:Inter,Arial,sans-serif;fill:var(--ink)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TODAY='Mi, 23. Dez.',TSHORT='23.12.';
 const KAP={ticke:['Wie ticke ich?','LINC Personality Profiler · Riemann-Thomann'],wichtig:['Was ist mir wirklich wichtig?','ID37 Lebensmotive'],zwischen:['Was geschieht zwischen uns?','Stärkenkompass · Dramadreieck · Vier Ohren'],gelernt:['Was ich im Coaching gelernt habe','Aus unseren Sitzungen']};
-const ST={ok:'Bestätigt',adj:'Angepasst',open:'Wartet auf Dich'};
+const ST={ok:'Übernommen',own:'In Deinen Worten',open:'Vorschlag von Sascha',frage:'Frage von Sascha'};
 const PH=['Ziel','Realität','Optionen','Weg'];
 const QS={drama:['In welcher Ecke des Dramadreiecks hast Du Dich heute erwischt?','Wo hast Du heute unterstützt, ohne zu übernehmen?','Was nimmst Du mit in morgen?'],
  team:['Welche Stimme Deines Inneren Teams war heute am lautesten?','Wer kam heute zu kurz?','Was nimmst Du mit in morgen?'],
@@ -275,7 +279,7 @@ const gen=(name,n,org,rolle)=>base({name,first:name.split(' ')[0],org,rolle,them
   sessions:Array.from({length:n},(_,i)=>({d:'',title:'Sitzung '+(i+1),insight:'',step:''}))});
 const G=(id,k,src,title,st,text,chef,team,x={})=>Object.assign({id,k,src,title,st,note:'',text,chef,team,v:null},x);
 
-let S={role:'klient',kid:'jana',ktab:'heute',tool:null,ctab:'vorb',sel:'jana',amode:'blick',aud:'chef',reflOpen:false,ret:false,reqOpen:false,editG:null,flash:'',cflash:'',copied:'',big:false,onb:{jana:0,kevin:3},firm:'pilot',f:{},
+let S={v:5,sess:null,role:'klient',kid:'jana',ktab:'heute',tool:null,ctab:'vorb',sel:'jana',amode:'blick',aud:'chef',reflOpen:false,ret:false,reqOpen:false,editG:null,flash:'',cflash:'',copied:'',big:false,onb:{jana:0,kevin:3},firm:'pilot',f:{},
 clients:{
  jana:base({name:'Jana Krüger',first:'Jana',org:'pilot',rolle:'Filialleiterin, Laufsport-Fachhandel · Prozessbegleitung',thema:'Verantwortung im Team lassen, statt alles selbst zu retten',
   goal:'Verantwortung im Team lassen, statt alles selbst zu retten.',ten:'10 heißt: Mein Team löst Probleme selbst, und ich gehe abends ohne schlechtes Gewissen nach Hause.',
@@ -294,7 +298,8 @@ clients:{
    G('j5','wichtig','ID37 Lebensmotive','Körperliche Aktivität: hoch','ok','Bewegung ist Deine Tankstelle. Nach drei Tagen ohne Laufen merkt Dein Team es vor Dir.','Ich brauche meine Laufrunde. Ein Termin um 7 Uhr ist für mich schwieriger als einer um 9.','Wenn ich mittags eine halbe Stunde laufen gehe, ist das für uns alle gut investiert.',{v:2}),
    G('j6','zwischen','Stärkenkompass','Ruhig, wenn es brennt','ok','Aus dem Feedback Deines Teams: Wenn es hektisch wird, bist Du die, die ruhig bleibt und sortiert. Mehrere schreiben, dass sie sich bei Dir sicher fühlen.','In hektischen Phasen kannst Du mir ruhig die Koordination geben. Da bin ich stark.','Wenn es brennt, holt mich dazu. Versucht es vorher aber selbst, ich traue es euch zu.'),
    G('j7','zwischen','Dramadreieck · Sitzung am 9. Dez.','Meine Lieblingsecke: die Retterin','open','Wenn jemand im Team mit einem Problem kommt, hast Du es oft gelöst, bevor er fertig erzählt hat. Das fühlt sich hilfsbereit an. Auf Dauer hält es Dein Team klein und Dich müde.','Ich neige dazu, Probleme an mich zu ziehen. Wenn Du merkst, dass ich mich überlade, sprich mich an.','Wenn ihr mit einem Problem kommt, frage ich jetzt öfter zurück. Das ist kein Desinteresse, ich traue euch etwas zu.'),
-   G('j8','zwischen','Vier Seiten einer Nachricht','Mein großes Ohr: Beziehung','adj','Sätze über die Arbeit hörst Du schnell als Aussage über Dich. „Die Kasse ist nicht abgerechnet“ kommt bei Dir an als „Du hast es nicht im Griff“.','Wenn Du mir sagst, was nicht läuft, frage ich manchmal nach, wie Du es meinst. Ich höre solche Sätze schnell persönlich.','Wenn ich auf einen Hinweis empfindlich reagiere, fragt ruhig nach. Meistens habe ich ihn persönlicher genommen, als er gemeint war.',{note:'Stimmt, aber vor allem bei meiner Bereichsleitung. Im Team höre ich eher den Appell.'}),
+   G('j8','zwischen','Vier Seiten einer Nachricht','Mein großes Ohr: Beziehung','own','Bei meiner Bereichsleitung höre ich Sätze über die Arbeit schnell als Aussage über mich. „Die Kasse ist nicht abgerechnet“ kommt bei mir an als „Du hast es nicht im Griff“. Im Team höre ich eher den Appell.','Wenn Du mir sagst, was nicht läuft, frage ich manchmal nach, wie Du es meinst. Ich höre solche Sätze schnell persönlich.','Wenn ich auf einen Hinweis empfindlich reagiere, fragt ruhig nach. Meistens habe ich ihn persönlicher genommen, als er gemeint war.',{was:'Sätze über die Arbeit hörst Du schnell als Aussage über Dich.'}),
+   Object.assign(G('j10','gelernt','Frage aus der Sitzung am 9. Dez.','','frage','','',''),{q:'Woran merkst Du als Erstes, dass Du gleich übernimmst? Im Körper, in Gedanken oder an einem Satz, den Du sagst?'}),
    G('j9','gelernt','Werte- und Entwicklungsquadrat','Hilfsbereitschaft braucht Zutrauen','ok','Deine Hilfsbereitschaft ist ein Wert. Zu viel davon wird zum Retten. Ihr Schwesterwert ist Zutrauen: anderen zuzumuten, dass sie es selbst schaffen.','Ich arbeite daran, mehr Verantwortung im Team zu lassen. Wenn etwas mal länger dauert, ist das Absicht.','Ich will euch mehr zutrauen. Wenn ich trotzdem übernehme, sagt einfach: Jana, lass mal.')],
   refl:[
    {d:'Mo, 21. Dez.',shared:true,q:QS.drama,a:['Als Retterin, klar. Bei der Reklamation von Herrn Ohlsen bin ich sofort hin.','Bei Lisa. Sie hat den Dienstplan allein umgestellt, und es hat gepasst.','Erst fragen, dann helfen.'],s:6,why:'Weil ich zweimal bewusst nicht eingesprungen bin und nichts zusammengebrochen ist.',plus:'Wenn ich bei Reklamationen nur noch dazukomme, wenn mich jemand ruft.'},
@@ -379,48 +384,66 @@ function reqForm(c){const t=fv('qt'),u=fv('qu');
   ${ta('qx','In ein, zwei Sätzen','z. B. Großkunde will morgen 15 Prozent Rabatt, sonst wechselt er.')}
   <label>Wie dringend?</label><div class="pill">${['Heute noch','Diese Woche','Hat Zeit'].map(x=>`<button data-act="fset" data-v="qu|${x}" ${P(u===x)}>${x}</button>`).join('')}</div>
   <div class="row"><button data-act="req-send">Anfrage senden</button></div><p class="mute" style="font-size:14px">Sascha meldet sich meist am selben Tag mit einem Terminvorschlag.</p>`}
+function kSitz(c){const x=c.sessions[S.sess];
+ return `<button class="back" data-act="sess-cancel">← Zurück</button><span class="eb">Deine Sitzung · ${esc(x.d)}</span><h2 class="hi">In Deinen Worten</h2>
+ <p class="mute">Halte fest, was für Dich zählt. Ein Satz pro Frage genügt. ${x.tool&&TOOLS[x.tool]?'Methode der Sitzung: '+TOOLS[x.tool][0]+'.':''}</p>
+ <label for="k1">Worum ging es Dir?</label><input type="text" id="k1" value="${esc(fv('k1',x.title))}">
+ ${ta('k2','Was ist Deine wichtigste Erkenntnis?','',x.insight)}${ta('k3','Was ist Dein nächster Schritt? So klein, dass Du ihn wirklich gehst.','',x.step)}
+ ${chk('k4','Mit Sascha teilen')}<p class="mute" style="font-size:14px;margin-top:-6px">Ohne Haken sieht Sascha nur, dass Du etwas festgehalten hast.</p>
+ <div class="row"><button data-act="sess-k">Speichern</button></div>`}
 function heute(c){
  if(S.reflOpen)return reflForm(c);
  if(S.reqOpen)return reqForm(c);
- const open=c.guide.filter(g=>g.st==='open').length,last=[...c.msgs].reverse().find(m=>m.f==='c'),sc=c.scale,cur=sc.length?sc[sc.length-1][1]:null,prev=sc.length>1?sc[sc.length-2][1]:null;
+ const open=c.guide.filter(g=>g.st==='open'||g.st==='frage').length,os=c.sessions.findIndex(x=>x.open&&!x.later),last=[...c.msgs].reverse().find(m=>m.f==='c'),sc=c.scale,cur=sc.length?sc[sc.length-1][1]:null,prev=sc.length>1?sc[sc.length-2][1]:null;
  const as=c.assigned.filter(a=>!a.done);
  const rq=c.req[c.req.length-1];
  return `<h2 class="hi">Guten Abend, ${fn(c)}</h2>${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}
  ${c.org==='nordlicht'?`<section class="card dark"><span class="eb">Ein Gegenüber, wenn es darauf ankommt</span><h3>Steht etwas an?</h3><p>Frag eine Sitzung an. Telefon oder Video, meist noch in derselben Woche.</p><button data-act="req-open">Sparring anfragen</button></section>`:''}
  ${rq?`<section class="card hl"><span class="eb">Deine Anfrage · ${esc(rq.d)}</span><p><b>${esc(rq.topic)}</b> · ${esc(rq.urg)}</p>${rq.st==='offen'?'<p class="mute">Sascha hat sie bekommen und meldet sich mit einem Termin.</p>':rq.st==='vorschlag'?`<p>Sascha schlägt vor: <b>${esc(rq.time)}</b></p><div class="row"><button data-act="req-ok">Passt</button><button class="ghost" data-act="ktab" data-v="nachr">Anderen Termin schreiben</button></div>`:`<p class="flash">Bestätigt: ${esc(rq.time)}</p>`}</section>`:''}
+ ${os>=0?`<section class="card dark"><span class="eb">Deine Sitzung · ${esc(c.sessions[os].d)}</span><h3>Was nimmst Du für Dich mit?</h3><div class="row" style="margin-top:0"><button data-act="sess-open" data-v="${os}">In meinen Worten festhalten</button><button class="plain" data-act="sess-later" data-v="${os}">Später</button></div></section>`:''}
  ${as.map(a=>`<button class="card link hl" data-act="otool" data-v="${a.t}"><small>Sascha hat Dir ein Werkzeug gelegt · ${esc(a.d)}</small><b>${TOOLS[a.t][0]}</b><br>${esc(a.note)} →</button>`).join('')}
  ${c.org!=='nordlicht'?`<section class="card dark"><span class="eb">Abendreflexion</span><h3>Drei Fragen und Deine Skala, etwa fünf Minuten.</h3><button data-act="refl-open">Jetzt reflektieren</button></section>`:''}
  ${cur?`<button class="card link" data-act="ktab" data-v="weg"><small>Deine Skala zum Ziel</small><div class="big2"><b>${cur}</b><span>von 10${prev!=null&&cur!==prev?` · vorher ${prev}`:''}</span></div><span class="mute">Verlauf ansehen →</span></button>`:''}
  <section class="card"><span class="eb">Dein nächster Schritt</span><p>${esc(c.step)}</p></section>
- ${open?`<button class="card link" data-act="ktab" data-v="anleitung"><small>Gebrauchsanleitung</small>${open} neuer Eintrag wartet auf Deine Bestätigung →</button>`:''}
+ ${open?`<button class="card link" data-act="ktab" data-v="anleitung"><small>Gebrauchsanleitung</small>${open===1?'Eine Frage oder ein Vorschlag von Sascha, wenn Du magst':open+' Fragen und Vorschläge von Sascha, wenn Du magst'} →</button>`:''}
  ${last?`<button class="card link" data-act="ktab" data-v="nachr"><small>Neu von Sascha · ${esc(last.d)}</small>${last.voice?'Sprachnachricht, '+esc(last.voice):esc(last.t)}</button>`:''}
  <p class="mute">Nächste Sitzung: ${esc(c.next)}</p>`}
 
 /* ---------- Klient: Anleitung ---------- */
-function gItem(g){const ed=S.editG===g.id;
- return `<article class="gi${g.st==='open'?' wait':''}"><div class="gh"><div><h4>${esc(g.title)}</h4><div class="src">${esc(g.src)}</div></div>${chip(g.st)}</div>
- ${scaleBar(g)}${g.rt?rtCross(g.rt[0],g.rt[1],170):''}<p>${esc(g.text)}</p>
- ${g.note&&!ed?`<p class="note">Deine Ergänzung: ${esc(g.note)}</p>`:''}
- ${ed?`${ta('gn','Was stimmt nicht ganz?','',g.note)}<div class="row"><button data-act="g-adj-save" data-v="${g.id}">Speichern</button><button class="plain" data-act="g-cancel">Abbrechen</button></div>`
- :`<div class="row">${g.st!=='ok'?`<button data-act="g-ok" data-v="${g.id}">Stimmt</button>`:''}<button class="ghost" data-act="g-adj" data-v="${g.id}">${g.st==='ok'?'Doch nicht ganz':'Stimmt nicht ganz'}</button></div>`}</article>`}
+function gForm(g){const neu=!g;
+ return `${neu?`<label for="gk">Kapitel</label><select id="gk">${Object.keys(KAP).map(k=>`<option value="${k}" ${fv('gk')===k?'selected':''}>${KAP[k][0]}</option>`).join('')}</select>`:''}
+ ${g&&g.st==='frage'?'':`<label for="gt">Dein Stichwort</label><input type="text" id="gt" value="${esc(fv('gt',g?g.title:''))}" placeholder="z. B. Ich brauche meine Laufrunde">`}
+ ${ta('gx',g&&g.st==='frage'?'Deine Antwort':g&&g.st==='open'?'So, wie es für Dich stimmt':'Was heißt das für Dich?','',g?g.text:'')}
+ <label class="chk"><input type="checkbox" id="gp" ${fv('gp',!(g&&g.priv))?'checked':''}> Mit Sascha teilen</label><p class="mute" style="font-size:14px;margin-top:-6px">Ohne Haken sieht Sascha nur, dass es einen Eintrag gibt.</p>
+ <div class="row"><button data-act="g-save" data-v="${g?g.id:'neu'}">Speichern</button><button class="plain" data-act="g-cancel">Abbrechen</button></div>`}
+function gItem(g){
+ if(S.editG===g.id)return `<article class="gi">${g.st==='frage'?`<p class="fq">${esc(g.q)}</p>`:`<h4>${esc(g.title)}</h4><div class="src">${esc(g.src)}</div>`}${gForm(g)}</article>`;
+ if(g.st==='frage')return `<article class="gi wait"><div class="gh"><div class="src">${esc(g.src)}</div>${chip('frage')}</div><p class="fq">${esc(g.q)}</p>
+  <div class="row"><button data-act="g-edit" data-v="${g.id}">Beantworten</button><button class="plain" data-act="g-weg" data-v="${g.id}">Beiseitelegen</button></div></article>`;
+ return `<article class="gi${g.st==='open'?' wait':''}"><div class="gh"><div><h4>${esc(g.title)}</h4><div class="src">${esc(g.src)}</div></div>${g.priv?'<span class="chip priv">Nur für mich</span>':chip(g.st)}</div>
+ ${scaleBar(g)}${g.rt?rtCross(g.rt[0],g.rt[1],170):''}${g.q?`<p class="mute">Saschas Frage: ${esc(g.q)}</p>`:''}<p>${esc(g.text)}</p>
+ ${g.st==='open'?`<p class="mute" style="font-size:14px">Saschas Deutung. Du entscheidest, was davon in Deine Anleitung kommt.</p><div class="row"><button data-act="g-ok" data-v="${g.id}">So übernehmen</button><button class="ghost" data-act="g-edit" data-v="${g.id}">In meinen Worten</button><button class="plain" data-act="g-weg" data-v="${g.id}">Beiseitelegen</button></div>`
+ :`<div class="row"><button class="plain" data-act="g-edit" data-v="${g.id}" style="padding-left:0">Ändern</button></div>`}</article>`}
 function anleitung(c){
  const head=`<h2 class="hi">Meine Gebrauchsanleitung</h2><div class="pill">${[['blick','Auf einen Blick'],['kap','Kapitel'],['worte','In Worte bringen']].map(([k,l])=>`<button data-act="amode" data-v="${k}" ${P(S.amode===k)}>${l}</button>`).join('')}</div>`;
- if(!c.guide.length)return head+'<p class="mute">Noch leer. Nach dem ersten Gespräch legt Sascha hier die ersten Einträge an.</p>';
- if(S.amode==='blick'){const rt=c.guide.find(g=>g.rt);const per=Object.keys(KAP).map(k=>[KAP[k][0],c.guide.filter(g=>g.k===k).length]).filter(x=>x[1]);
+ const vis=c.guide.filter(g=>g.st!=='weg');
+ if(!vis.length&&S.amode!=='kap')return head+'<p class="mute">Noch leer. Unter „Kapitel“ schreibst Du Deinen ersten Eintrag. Nach dem ersten Gespräch kommen Fragen und Vorschläge von Sascha dazu.</p>';
+ if(S.amode==='blick'){const rt=c.guide.find(g=>g.rt);const per=Object.keys(KAP).map(k=>[KAP[k][0],c.guide.filter(g=>g.k===k&&(g.st==='ok'||g.st==='own')).length]).filter(x=>x[1]);
   return head+`<span class="eb">Was Sascha in Dir sieht</span>
   ${S.kid==='jana'?`<p class="syn">Du packst an, wenn es eng wird, und dafür schätzt Dich Dein Team. Was Dich antreibt, ist der Wunsch, dass es den Menschen um Dich gut geht, und zugleich Dein Sinn für Ordnung. Unter Druck wird daraus schnell die Retterin, die abends noch den Dienstplan umbaut. Dein nächster Schritt liegt deshalb im Zutrauen: Du darfst Deinem Team Probleme zurückgeben.</p>`
    :`<p class="syn">Du bist schnell im Kontakt, und Kunden vertrauen Dir. Deine Stärke im Gespräch ist zugleich Deine Falle beim Preis: Du sagst Ja, bevor Du zu Ende gedacht hast. Gib Dir bei großen Entscheidungen eine Nacht.</p>`}
-  <small>Zusammengefasst von Sascha · ${c.guide.length} Einträge · ${c.guide.filter(g=>g.st!=='open').length} von Dir bestätigt</small>
+  <small>Zusammengefasst von Sascha · ${c.guide.length} Einträge · ${c.guide.filter(g=>g.st==='ok'||g.st==='own').length} davon in Deinen Worten oder von Dir übernommen</small>
   ${rt?`<div class="card"><span class="eb">Riemann-Thomann</span><h4>${esc(rt.title)}</h4>${rtCross(rt.rt[0],rt.rt[1])}</div>`:''}
   <div class="card"><span class="eb">So ist sie gewachsen</span>${per.map(([t,n])=>`<div class="mb" style="grid-template-columns:minmax(0,1fr) 40% 1.5em"><span style="font-size:14px">${t}</span><div class="bar"><i style="width:${n/4*100}%"></i></div><b>${n}</b></div>`).join('')}</div>`}
- if(S.amode==='kap')return head+`<p class="mute">Jeder Mensch hat eine Gebrauchsanleitung. Das hier ist Deine. Sascha legt Einträge an, Du entscheidest, ob sie stimmen.</p>`+
-  Object.keys(KAP).map(k=>{const it=c.guide.filter(g=>g.k===k);return it.length?`<div class="grp"><span class="eb">${KAP[k][1]}</span><h3>${KAP[k][0]}</h3></div>${it.map(gItem).join('')}`:''}).join('');
- const list=c.guide.filter(g=>g.st!=='open'&&g[S.aud]);
+ if(S.amode==='kap')return head+`${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}<p class="mute">Jeder Mensch hat eine Gebrauchsanleitung. Das hier ist Deine, und Du schreibst sie. Von Sascha kommen Fragen und Vorschläge, aus den Profilen und aus unseren Gesprächen.</p>
+ ${S.editG==='neu'?`<article class="gi"><h4>Eigener Eintrag</h4>${gForm()}</article>`:'<div class="row" style="margin-bottom:8px"><button data-act="g-edit" data-v="neu">Eigenen Eintrag schreiben</button></div>'}`+
+  Object.keys(KAP).map(k=>{const it=vis.filter(g=>g.k===k);return it.length?`<div class="grp"><span class="eb">${KAP[k][1]}</span><h3>${KAP[k][0]}</h3></div>${it.map(gItem).join('')}`:''}).join('');
+ const list=c.guide.filter(g=>(g.st==='ok'||g.st==='own')&&g[S.aud]);
  return head+`<p class="mute">Sätze, mit denen Du anderen sagst, wie Du gut arbeitest. Ändere sie, bis sie nach Dir klingen.</p>
  <div class="pill">${['chef','team'].map(k=>`<button data-act="aud" data-v="${k}" ${P(S.aud===k)}>${esc(c.aud[k])}</button>`).join('')}</div>
  ${list.map(g=>`<label for="say-${g.id}">${esc(g.title)}</label><textarea class="say" id="say-${g.id}" data-id="${g.id}">${esc(g[S.aud])}</textarea>`).join('')}
  <div class="row"><button data-act="copy">Alle Sätze kopieren</button></div>${S.copied?`<p class="flash">${esc(S.copied)}</p>`:''}
- <p class="mute" style="font-size:14px">Einträge, die noch auf Deine Bestätigung warten, erscheinen hier erst danach.</p>`}
+ <p class="mute" style="font-size:14px">Vorschläge von Sascha erscheinen hier, sobald Du sie übernommen oder umgeschrieben hast.</p>`}
 
 /* ---------- Klient: Werkzeuge ---------- */
 const saveRow=(p,lab='Im Weg speichern')=>`${chk(p+'sh','Mit Sascha teilen')}<div class="row"><button data-act="tsave" data-v="${p}">${lab}</button></div>`;
@@ -525,7 +548,7 @@ function weg(c){
  ${c.goal?`<section class="card"><span class="eb">Unser Coaching nach GROW</span><p><b>Ziel:</b> ${esc(c.goal)}</p><div class="grow">${PH.map((p,n)=>`<div class="${n<c.phase?'done':n===c.phase?'now':''}"><span>${'GROW'[n]}</span>${p}</div>`).join('')}</div><p class="mute" style="font-size:14px">Gerade sammeln wir ${['Dein Ziel','was ist','Möglichkeiten','Deine nächsten Schritte'][c.phase]}.</p></section>`:''}
  ${sc.length?`<section class="card"><span class="eb">Deine Skala zum Ziel</span><p class="mute" style="font-size:14px">${esc(c.ten)}</p>${trend(sc)}
   <p style="margin-top:12px">Von <b>${sc[0][1]}</b> auf <b>${sc[sc.length-1][1]}</b> seit dem ${esc(sc[0][0])}</p>${(()=>{const r=c.refl.find(x=>x.why);return r?`<p class="note">Was Dich auf die ${r.s} gebracht hat: ${esc(r.why)}</p>`:''})()}</section>`:''}
- <span class="eb" style="margin-top:20px">Unsere Gespräche</span><ul class="tl">${c.sessions.map(s=>`<li><small>${esc(s.d)}${s.s?` · Skala ${s.s}`:''}</small><h4>${esc(s.title)}</h4>${s.insight?`<p>${esc(s.insight)}</p>`:''}${s.step?`<p class="mute">Nächster Schritt: ${esc(s.step)}</p>`:''}</li>`).join('')}
+ <span class="eb" style="margin-top:20px">Unsere Gespräche</span><ul class="tl">${c.sessions.map((s,i)=>s.open?`<li class="nx"><small>${esc(s.d)}</small><h4>Noch nicht festgehalten</h4><div class="row"><button data-act="sess-open" data-v="${i}">In meinen Worten festhalten</button></div></li>`:`<li><small>${esc(s.d)}${s.s?` · Skala ${s.s}`:''}${s.priv?' · Nur für mich':''}</small><h4>${esc(s.title)}</h4>${s.insight?`<p>${esc(s.insight)}</p>`:''}${s.step?`<p class="mute">Nächster Schritt: ${esc(s.step)}</p>`:''}</li>`).join('')}
  <li class="nx"><small>Wie es weitergeht</small><h4>${esc(c.next)}</h4></li></ul>
  ${c.work.length?`<span class="eb">Meine Arbeit mit Werkzeugen</span>${c.work.map(w=>`<div class="gi"><div class="gh"><small>${esc(w.d)}</small><span class="chip ${w.shared?'ok':'adj'}">${w.shared?'Mit Sascha geteilt':'Nur für mich'}</span></div><h4>${esc(w.title)}</h4><p>${esc(w.sum)}</p></div>`).join('')}`:''}
  ${c.refl.length?`<span class="eb" style="margin-top:20px">Meine Reflexionen</span>${c.refl.map(r=>`<div class="gi"><div class="gh"><small>${esc(r.d)}${r.s?` · Skala ${r.s}`:''}</small><span class="chip ${r.shared?'ok':'adj'}">${r.shared?'Mit Sascha geteilt':'Nur für mich'}</span></div>${r.a.map((a,i)=>a?`<p><b>${esc(r.q[i])}</b><br>${esc(a)}</p>`:'').join('')||'<p class="mute">Beispiel ohne Inhalt</p>'}</div>`).join('')}`:''}
@@ -538,19 +561,19 @@ function nachr(c){return `<h2 class="hi">Sascha</h2>${bubbles(c,'k')}
 
 function expl(){const j=S.kid==='jana';
  const steps=j?[['Einstieg','Sieh Dir an, wie Jana ankommt: Willkommen, Orientierung und Datenschutz in Klartext.','<div><button class="ghost" data-act="onb-restart" style="margin-top:8px">Einstieg noch einmal zeigen</button></div>'],
-  ['Anleitung','„Auf einen Blick“ verbindet ID37, LINC, Riemann-Thomann und den Stärkenkompass. Unter „Kapitel“ wartet der Eintrag zur Retterin.',''],
+  ['Anleitung','Jana schreibt ihre Gebrauchsanleitung selbst. Unter „Kapitel“ warten Saschas Vorschlag zur Retterin und eine offene Frage: übernehmen, in eigenen Worten schreiben oder beiseitelegen.',''],
   ['Werkzeuge','Probier das Dramadreieck, die Vier Seiten einer Nachricht, TZI, Mini-GROW oder das Lebensrad. Teile ein Ergebnis mit Sascha.',''],
   ['Abendreflexion','Unter „Heute“: drei Fragen passend zur letzten Sitzung, dazu die Skalierungsfrage mit den zwei Nachfragen.',''],
   ['Weg','Die Skala über sieben Wochen, GROW als roter Faden und die Vorschau auf den Rückblick am Ende.',''],
-  ['Coach','Oben auf „Coach“ wechseln: Was Jana geteilt hat, steht dort auf einen Blick. Ihre privaten Inhalte nicht.','']]
+  ['Coach','Oben auf „Coach“ wechseln. Unter „Nach der Sitzung“ schließt Sascha eine Sitzung ab, Jana hält sie danach in eigenen Worten fest. Private Inhalte sieht Sascha nicht.','']]
  :[['Anfragen','Kevin ist im Außendienst und hat keinen festen Rhythmus. Unter „Heute“ fragt er ein Sparring an.',''],['Coach','Wechsle zu „Coach“: Die Anfrage steht oben bei Kevin. Schlag dort einen Termin vor.',''],['Bestätigen','Zurück zu Kevin: Der Terminvorschlag ist da, ein Tipp auf „Passt“ genügt.',''],['Firma','Unter „Firma“ siehst Du, was Nordlicht davon erfährt: nur Zahlen.','']];
  return `<section class="expl"><span class="eb">Prototyp · ${j?'So erlebt es Jana':'So erlebt es Kevin'}</span>
  <h2>${j?'Coaching endet nicht mit der Sitzung<b class="pt">.</b><br><span class="r">Es trägt im Alltag</span>':'Ein Gegenüber<b class="pt">,</b><br><span class="r">wenn es darauf ankommt</span>'}</h2>
  <p class="lead">${j?'Jana Krüger leitet eine Filiale im Laufsport-Fachhandel und ist mitten in der Prozessbegleitung. Ihr Thema: Verantwortung im Team lassen, statt alles selbst zu retten.':'Kevin Paulsen ist im Vertrieb und nutzt das On-Demand-Sparring seiner Firma, wenn ein schwieriges Kundengespräch ansteht.'}</p>
  <div class="who"><span class="eb">Ansicht als</span><div class="pill" style="margin:0"><button data-act="kid" data-v="jana" ${P(j)}>Jana · Prozessbegleitung</button><button data-act="kid" data-v="kevin" ${P(!j)}>Kevin · On-Demand</button></div></div>
  <ol class="steps">${steps.map((s,n)=>`<li><span>0${n+1}</span><div><b>${s[0]}.</b> ${s[1]}${s[2]}</div></li>`).join('')}</ol></section>`}
-function klient(){const c=K(),open=c.guide.filter(g=>g.st==='open').length;
- const scr=S.onb[S.kid]<3?onboarding(c):{heute,anleitung,werkzeuge,weg,nachr}[S.ktab](c);
+function klient(){const c=K(),open=c.guide.filter(g=>g.st==='open'||g.st==='frage').length;
+ const scr=S.onb[S.kid]<3?onboarding(c):S.sess!=null?kSitz(c):{heute,anleitung,werkzeuge,weg,nachr}[S.ktab](c);
  const t=[['heute','Heute'],['anleitung','Anleitung'+(open?`<span class="dot">${open}</span>`:'')],['werkzeuge','Werkzeuge'],['weg','Weg'],['nachr','Sascha']];
  return `<div class="kw"><div class="phone${S.big?' big':''}"><div class="pbar"><span>br<b>!</b>nk Begleiter</span><button data-act="big" aria-label="Schriftgröße umschalten" ${P(S.big)}>Aa</button></div>
  <div class="scr" data-keep="k-${S.kid}-${S.ktab}-${S.tool}">${scr}</div>
@@ -566,40 +589,42 @@ function cVorb(c){
  ${rq.map(r=>`<div class="req"><span class="eb">Sparring-Anfrage · ${esc(r.d)} · ${esc(r.urg)}</span><p><b>${esc(r.topic)}</b></p>${r.text?`<p class="note">${esc(r.text)}</p>`:''}
   <label for="rt">Termin vorschlagen</label><input type="text" id="rt" value="${esc(fv('rt','Morgen, Do 24. Dez., 8:30 Uhr, Telefon'))}"><div class="row"><button data-act="req-prop">Vorschlag senden</button></div></div>`).join('')}
  <section class="glance"><span class="eb">Auf einen Blick · seit ${esc(last?last.d||'Beginn':'Beginn')}</span><div class="figs">
-  ${cur?`<div><b>${cur}</b>Skala heute${ls?` · in der Sitzung ${ls}`:''}</div>`:''}<div><b>${c.refl.length}</b>Reflexionen, ${sh.length} geteilt</div><div><b>${c.work.length}</b>Werkzeuge genutzt</div><div><b>${n('open')}</b>offen in der Anleitung</div></div>
+  ${cur?`<div><b>${cur}</b>Skala heute${ls?` · in der Sitzung ${ls}`:''}</div>`:''}<div><b>${c.refl.length}</b>Reflexionen, ${sh.length} geteilt</div><div><b>${c.work.length}</b>Werkzeuge genutzt</div><div><b>${n('open')+n('frage')}</b>Vorschläge und Fragen offen</div></div>
   ${c.goal?`<p>GROW-Phase: <b>${PH[c.phase]}</b> · Ziel: ${esc(c.goal)}</p>`:`<p>Thema: ${esc(c.thema)}</p>`}${c.step?`<p>Vereinbart: ${esc(c.step)}</p>`:''}</section>
  <div class="two">
  <div class="box"><h3>Was ${fn(c)} geteilt hat</h3>${sh.slice(0,2).map(r=>`<p><small>${esc(r.d)}${r.s?` · Skala ${r.s}`:''}</small><br>${esc(r.a.filter(Boolean).join(' · '))}</p>${r.why?`<p class="note">Warum diese Zahl: ${esc(r.why)}</p>`:''}${r.plus?`<p class="note">Ein Punkt mehr wäre: ${esc(r.plus)}</p>`:''}`).join('')||'<p class="mute">Nichts geteilt.</p>'}
   ${pr?`<p class="mute">${pr} ${pr===1?'Reflexion bleibt':'Reflexionen bleiben'} privat. Du siehst nur, dass reflektiert wurde.</p>`:''}</div>
  <div class="box"><h3>Werkzeuge und Anleitung</h3>${ws.map(w=>`<p><small>${esc(w.d)}</small><br><b>${esc(w.title)}</b><br>${esc(w.sum)}</p>`).join('')||'<p class="mute">Keine geteilten Werkzeug-Ergebnisse.</p>'}
-  ${c.guide.filter(g=>g.st==='adj'&&g.note).map(g=>`<p class="note">Korrektur zu „${esc(g.title)}“: ${esc(g.note)}</p>`).join('')}</div></div>
+  ${c.guide.filter(g=>g.st==='own'&&!g.priv&&g.was).map(g=>`<p><small>In eigenen Worten umgeschrieben</small><br><b>${esc(g.title)}</b></p><p class="note">${esc(g.text)}</p>`).join('')}${(()=>{const o=c.sessions.filter(x=>x.open).length;return o?`<p class="mute">${o===1?'Eine Sitzung ist':o+' Sitzungen sind'} noch nicht festgehalten. Erinnert wird nicht.</p>`:''})()}</div></div>
  ${sc.length?`<div class="box" style="margin-top:16px"><h3>Skala über die Zeit</h3>${trend(sc)}</div>`:''}`}
-function cSitz(c){return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}<p class="mute">Zwei Minuten nach der Sitzung. ${fn(c)} sieht das danach unter „Weg“.</p>
- <label for="s1">Thema der Sitzung</label><input type="text" id="s1" value="${esc(fv('s1'))}" placeholder="z. B. Vier Seiten einer Nachricht">
- ${ta('s2','Kernerkenntnis, in den Worten des Klienten')}${ta('s3','Nächster Schritt')}
+function cSitz(c){const ls=c.sessions.filter(x=>x.insight||x.step||x.open||x.priv).slice(-3).reverse();
+ return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}<p class="mute">Eine Minute nach der Sitzung. Thema, Erkenntnis und nächsten Schritt hält ${fn(c)} selbst fest, in eigenen Worten. Du hältst den Rahmen fest.</p>
+ <div class="two"><div><label for="s1">Datum</label><input type="text" id="s1" value="${esc(fv('s1',TODAY))}">
  <div class="two"><div><label for="s5">GROW-Phase</label><select id="s5">${PH.map((p,n)=>`<option value="${n}" ${+fv('s5',c.phase)===n?'selected':''}>${p}</option>`).join('')}</select></div>
- <div><label for="s6">Methode der Sitzung</label><select id="s6"><option value="none">Keine besondere</option>${['drama','ohren','team','tzi','quadrat','grow'].map(k=>`<option value="${k}" ${fv('s6',c.lastTool)===k?'selected':''}>${TOOLS[k][0]}</option>`).join('')}</select></div></div>
+ <div><label for="s6">Methode der Sitzung</label><select id="s6"><option value="none">Keine besondere</option>${['drama','ohren','team','tzi','quadrat','grow','rad'].map(k=>`<option value="${k}" ${fv('s6',c.lastTool)===k?'selected':''}>${TOOLS[k][0]}</option>`).join('')}</select></div></div>
  <p class="mute" style="font-size:14px">Die Methode bestimmt die Fragen der nächsten Abendreflexionen.</p>
  ${scaleQ('s7','Skalierung am Ende der Sitzung: Wo steht '+fn(c)+' jetzt?','am Anfang','am Ziel')}
- <label>Wie geht es weiter?</label><div class="radios">${[['termin','Nächste Sitzung vereinbart'],['offen','Offen, Klient meldet sich'],['ende','Coaching abgeschlossen']].map(([v,l])=>`<label><input type="radio" name="nx" id="nx-${v}" value="${v}" ${fv('nx-'+v,v==='termin')?'checked':''}> ${l}</label>`).join('')}</div>
+ <label>Wie geht es weiter?</label><div class="radios">${[['termin','Nächste Sitzung vereinbart'],['offen',`Offen, ${fn(c)} meldet sich`],['ende','Coaching abgeschlossen']].map(([v,l])=>`<label><input type="radio" name="nx" id="nx-${v}" value="${v}" ${fv('nx-'+v,v==='termin')?'checked':''}> ${l}</label>`).join('')}</div>
  <label for="s4">Termin (falls vereinbart)</label><input type="text" id="s4" value="${esc(fv('s4'))}" placeholder="z. B. Mi, 20. Jan., 10:00 Uhr">
- <div class="row"><button data-act="sess-save">Festhalten</button></div>`}
+ <div class="row"><button data-act="sess-save">Abschließen und ${fn(c)} einladen</button></div></div>
+ <div><h3 style="font-size:26px">In den Worten von ${fn(c)}</h3>${ls.map(x=>x.open?`<div class="gi"><div class="gh"><small>${esc(x.d)}</small><span class="chip frage">Noch offen</span></div><p class="mute">${fn(c)} ist eingeladen, die Sitzung festzuhalten.</p></div>`:x.priv?`<div class="gi"><div class="gh"><small>${esc(x.d)}</small><span class="chip priv">Privat</span></div><p class="mute">${fn(c)} hat etwas festgehalten und behält es für sich.</p></div>`:`<div class="gi"><small>${esc(x.d)}</small><h4>${esc(x.title)}</h4>${x.insight?`<p>${esc(x.insight)}</p>`:''}${x.step?`<p class="mute">Nächster Schritt: ${esc(x.step)}</p>`:''}</div>`).join('')||'<p class="mute">Noch nichts festgehalten.</p>'}</div></div>`}
 function cImp(c){return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}<p class="mute">Leg ${fn(c)} ein Werkzeug oder Arbeitsblatt hin. Es erscheint unter „Heute“ und oben bei den Werkzeugen.</p>
  ${ta('in','Deine Notiz dazu','z. B. Nimm den Satz von Montag, den mit der Kasse.')}
  <div class="lib">${Object.keys(TOOLS).map(k=>`<div class="box"><h4>${TOOLS[k][0]}</h4><p class="mute" style="font-size:14px">${TOOLS[k][1]}</p>${c.assigned.some(a=>a.t===k)?'<p class="chip ok" style="display:inline-block">Liegt bereit</p>':`<div class="row"><button class="ghost" data-act="assign" data-v="${k}">An ${fn(c)} senden</button></div>`}</div>`).join('')}
  ${WK.map(w=>`<div class="box"><h4>${w[0]}</h4><p class="mute" style="font-size:14px">${w[2]}</p><p style="font-size:14px">Aus dem Werkzeugkasten auf brinkmensch.de</p></div>`).join('')}</div>`}
 function cAnl(c){return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}<div class="two"><div>
- <h3 style="font-size:26px">Neuen Eintrag anlegen</h3><p class="mute">Deine Deutung, nicht der Original-Report.</p>
+ <h3 style="font-size:26px">Fragen oder vorschlagen</h3><p class="mute">Die Gebrauchsanleitung schreibt ${fn(c)}. Du kannst eine offene Frage stellen oder Deine Deutung als Vorschlag anbieten. Nie den Original-Report.</p>
+ <div class="pill">${[['frage','Offene Frage'],['vorschlag','Vorschlag']].map(([k,l])=>`<button data-act="fset" data-v="am|${k}" ${P(fv('am','frage')===k)}>${l}</button>`).join('')}</div>
  <label for="a0">Kapitel</label><select id="a0">${Object.keys(KAP).map(k=>`<option value="${k}" ${fv('a0')===k?'selected':''}>${KAP[k][0]}</option>`).join('')}</select>
  <label for="a1">Quelle</label><select id="a1">${['ID37 Lebensmotive','LINC Personality Profiler','Stärkenkompass','Riemann-Thomann','Aus der Sitzung'].map(k=>`<option ${fv('a1')===k?'selected':''}>${k}</option>`).join('')}</select>
- <label for="a2">Titel</label><input type="text" id="a2" value="${esc(fv('a2'))}" placeholder="z. B. Unabhängigkeit: niedrig">
- ${ta('a3','Deine Deutung')}${ta('a4',esc(c.aud.chef))}${ta('a5',esc(c.aud.team))}
- <div class="row"><button data-act="g-add">Zur Bestätigung schicken</button></div></div>
- <div><h3 style="font-size:26px">Bisherige Einträge</h3>${c.guide.map(g=>`<div class="gi"><div class="gh"><h4>${esc(g.title)}</h4>${chip(g.st).replace('Wartet auf Dich','Wartet auf Bestätigung')}</div><div class="src">${esc(g.src)}</div>${g.note?`<p class="note">„${esc(g.note)}“</p>`:''}</div>`).join('')||'<p class="mute">Noch leer.</p>'}</div></div>`}
+ ${fv('am','frage')==='frage'?`${ta('aq','Deine Frage','z. B. Was aus Deinem Profil findest Du im Alltag wieder, und was eher nicht?')}<div class="row"><button data-act="g-add">Frage stellen</button></div>`
+ :`<label for="a2">Stichwort</label><input type="text" id="a2" value="${esc(fv('a2'))}" placeholder="z. B. Unabhängigkeit: niedrig">${ta('a3','Deine Deutung')}${ta('a4','Ein Satz '+esc(c.aud.chef.replace('Für ','für ')))}${ta('a5','Ein Satz '+esc(c.aud.team.replace('Für ','für ')))}<div class="row"><button data-act="g-add">Vorschlag anbieten</button></div>`}</div>
+ <div><h3 style="font-size:26px">Was ${fn(c)} daraus gemacht hat</h3>${c.guide.filter(g=>!g.priv).map(g=>`<div class="gi"><div class="gh"><h4>${esc(g.title||'Deine Frage')}</h4>${g.st==='weg'?'<span class="chip priv">Beiseitegelegt</span>':chip(g.st).replace('Vorschlag von Sascha','Dein Vorschlag, offen').replace('Frage von Sascha','Deine Frage, offen')}</div><div class="src">${esc(g.src)}</div>${g.q?`<p class="mute">${esc(g.q)}</p>`:''}${g.st==='own'&&g.text?`<p class="note">${esc(g.text)}</p>`:''}</div>`).join('')||'<p class="mute">Noch leer.</p>'}
+ ${(()=>{const p=c.guide.filter(g=>g.priv).length;return p?`<p class="mute">${p===1?'Ein Eintrag bleibt':p+' Einträge bleiben'} privat.</p>`:''})()}</div></div>`}
 function cNachr(c){return `${bubbles(c,'c')}<div class="send"><div><label for="cm" style="margin-top:0">Antwort</label><textarea id="cm">${esc(fv('cm'))}</textarea></div><button data-act="send-c">Senden</button></div>`}
 function coach(){const c=C(),ids=Object.keys(S.clients),grp=o=>ids.filter(i=>S.clients[i].org===o);
- const tabs=[['vorb','Vorbereitung'],['sitz','Sitzung festhalten'],['imp','Impuls senden'],['anl','Gebrauchsanleitung'],['nachr','Nachrichten']];
- return `<div class="cw"><aside class="cl"><span class="eb">Einzelklienten</span>${grp(null).map(cRow).join('')}<span class="eb">Pilot Laufsport-Fachhandel · 3</span>${grp('pilot').map(cRow).join('')}<span class="eb">Nordlicht Vertrieb · 11</span>${grp('nordlicht').map(cRow).join('')}</aside>
+ const tabs=[['vorb','Vorbereitung'],['sitz','Nach der Sitzung'],['imp','Impuls senden'],['anl','Gebrauchsanleitung'],['nachr','Nachrichten']];
+ return `<div class="cw"><aside class="cl"><span class="eb">Einzelklienten</span>${grp(null).map(cRow).join('')}<span class="eb">Pilot Laufsport · 3</span>${grp('pilot').map(cRow).join('')}<span class="eb">Nordlicht Vertrieb · 11</span>${grp('nordlicht').map(cRow).join('')}</aside>
  <section class="cd" data-keep="cd-${S.ctab}"><span class="eb">${esc(c.org?ORG[c.org]:'Einzelcoaching')}</span><h2>${esc(c.name)}</h2><p class="mute">${esc(c.rolle)}</p>
  <nav class="ct">${tabs.map(([k,l])=>`<button data-act="ctab" data-v="${k}" ${P(S.ctab===k)}>${l}</button>`).join('')}</nav>${{vorb:cVorb,sitz:cSitz,imp:cImp,anl:cAnl,nachr:cNachr}[S.ctab](c)}</section></div>`}
 
@@ -632,8 +657,8 @@ const msg=(c,f,t,o={})=>c.msgs.push(Object.assign({f,d:'Heute, gerade eben',t},o
 const top=()=>{S.flash=S.copied='';return 0};
 const act={
  role:v=>{S.role=v;S.flash=S.cflash=S.copied='';return 0},
- kid:v=>{S.kid=v;S.ktab='heute';S.tool=null;S.reflOpen=S.reqOpen=S.ret=false;return top()},
- ktab:v=>{S.ktab=v;S.tool=null;S.reflOpen=S.reqOpen=S.ret=false;S.editG=null;return top()},
+ kid:v=>{S.kid=v;S.ktab='heute';S.tool=null;S.sess=null;S.reflOpen=S.reqOpen=S.ret=false;return top()},
+ ktab:v=>{S.ktab=v;S.tool=null;S.sess=null;S.reflOpen=S.reqOpen=S.ret=false;S.editG=null;return top()},
  onb:v=>{S.onb[S.kid]=+v;return 0},
  'onb-done':()=>{if(!S.f.onbok){S.f.onbok=true}S.onb[S.kid]=3;S.ktab='heute';return 0},
  'onb-restart':()=>{S.onb[S.kid]=0;S.f.onbok=false;return 0},
@@ -651,9 +676,15 @@ const act={
  'req-send':()=>{const c=K(),t=val('qt')||'Etwas anderes';c.req.push({d:TODAY,topic:t,text:val('qx'),urg:val('qu')||'Diese Woche',st:'offen'});msg(c,'k','Sparring-Anfrage: '+t+(val('qx')?'. '+val('qx'):''));clr('q');S.reqOpen=false;S.flash='Anfrage ist raus. Sascha meldet sich mit einem Termin.';return 0},
  'req-ok':()=>{const c=K(),r=c.req[c.req.length-1];r.st='ok';c.next=r.time;msg(c,'k','Passt, bis dann!');S.flash='Termin bestätigt.'},
  'req-prop':()=>{const c=C(),r=c.req.find(x=>x.st==='offen');r.st='vorschlag';r.time=val('rt');msg(c,'c','Lass uns sprechen: '+r.time+'. Passt Dir das?');S.cflash=`Vorschlag gesendet. ${fn(c)} sieht ihn unter „Heute“.`;clr('rt')},
- 'g-ok':v=>{K().guide.find(x=>x.id===v).st='ok';S.editG=null},
- 'g-adj':v=>{S.editG=v},'g-cancel':()=>{S.editG=null},
- 'g-adj-save':v=>{const g=K().guide.find(x=>x.id===v);g.note=val('gn');if(g.note)g.st='adj';clr('gn');S.editG=null},
+ 'g-ok':v=>{K().guide.find(x=>x.id===v).st='ok';S.editG=null;S.flash='Übernommen. Du kannst den Eintrag jederzeit ändern.'},
+ 'g-edit':v=>{S.editG=v;S.flash='';clr('g')},'g-cancel':()=>{S.editG=null;clr('g')},
+ 'g-weg':v=>{K().guide.find(x=>x.id===v).st='weg';S.flash='Beiseitegelegt. Sascha sieht das, ohne nachzufragen.'},
+ 'g-save':v=>{const c=K(),x=val('gx');if(!x){S.flash='Schreib mindestens einen Satz, dann kannst Du speichern.';return}
+  let g=c.guide.find(y=>y.id===v);if(!g){g=G('g'+Date.now(),fv('gk','gelernt'),'Mein eigener Eintrag','','own','','','');c.guide.push(g)}
+  if(g.st==='frage'){g.title='Meine Antwort';g.st='own'}
+  else{const same=x===g.text;if(g.st==='open'&&!same)g.was=g.text;g.st=same&&g.st!=='own'?'ok':'own';g.title=val('gt')||g.title||'Mein Eintrag'}
+  g.text=x;g.priv=!S.f.gp;
+  clr('g');S.editG=null;S.flash=g.priv?'Gespeichert. Dieser Eintrag bleibt bei Dir.':'Gespeichert und mit Sascha geteilt.'},
  copy:()=>{const t=[...document.querySelectorAll('.say')].map(e=>e.value.trim()).filter(Boolean).join('\n\n');
   const done=m=>{S.copied=m;render(1)};try{navigator.clipboard.writeText(t).then(()=>done('Kopiert. Füg die Sätze ein, wo Du sie brauchst.'),()=>done('Kopieren hat der Browser blockiert.'))}catch(e){done('Kopieren hat der Browser blockiert.')}},
  otool:v=>{S.ktab='werkzeuge';S.tool=v;S.flash='';const a=K().assigned.find(x=>x.t===v);if(a)a.done=true;return 0},
@@ -673,18 +704,26 @@ const act={
  'aha-a':v=>{S.f.a_ans=[...fv('a_ans',[]),+v]},
  ret:v=>{S.ret=v==='1';S.flash='';return 0},
  letter:()=>{if(val('lt')){clr('lt');S.ret=false;S.flash='Dein Brief ist unterwegs. Er kommt am 23. März wieder zu Dir.'}return 0},
+ 'sess-open':v=>{S.sess=+v;S.ktab='heute';S.flash='';clr('k');return 0},
+ 'sess-cancel':()=>{S.sess=null;clr('k');return 0},
+ 'sess-later':v=>{K().sessions[+v].later=true;S.flash='In Ordnung. Du findest die Sitzung unter „Weg“, wenn Du später magst.'},
+ 'sess-k':()=>{const c=K(),x=c.sessions[S.sess],t=val('k1'),i=val('k2'),st=val('k3');if(!t&&!i&&!st){S.flash='Schreib mindestens einen Satz, dann kannst Du speichern.';return}
+  Object.assign(x,{title:t||'Meine Sitzung',insight:i,step:st,open:false,priv:!S.f.k4});if(st)c.step=st;S.sess=null;clr('k');
+  S.flash=x.priv?'Festgehalten. Der Inhalt bleibt bei Dir.':'Festgehalten und mit Sascha geteilt.';return 0},
  'send-k':()=>{const t=val('km');if(t){msg(K(),'k',t);clr('km')}},
  'voice-k':()=>{msg(K(),'k','',{voice:'0:32'})},
  csel:v=>{S.sel=v;S.cflash='';clr('s');clr('a');clr('in');clr('nx');return 0},
  ctab:v=>{S.ctab=v;S.cflash='';return 0},
- 'sess-save':()=>{const c=C(),t=val('s1'),i=val('s2'),st=val('s3');if(!t&&!i&&!st){S.cflash='Bitte mindestens ein Feld ausfüllen.';return}
+ 'sess-save':()=>{const c=C(),t=val('s1');
   const nx=S.f['nx-offen']?'offen':S.f['nx-ende']?'ende':'termin',s=+S.f.s7||0,ph=+fv('s5',c.phase),tool=fv('s6',c.lastTool);
-  c.sessions.push({d:TODAY,title:t||'Sitzung',insight:i,step:st,phase:ph,tool,s});if(st)c.step=st;c.phase=ph;c.lastTool=tool;if(s)c.scale.push([TSHORT,s]);
+  c.sessions.push({d:t||TODAY,title:'',insight:'',step:'',open:true,phase:ph,tool,s});c.phase=ph;c.lastTool=tool;if(s)c.scale.push([TSHORT,s]);
   c.next=nx==='termin'?(val('s4')||'Termin vereinbart'):nx==='offen'?`offen, ${fn(c)} meldet sich`:'abgeschlossen, Gebrauchsanleitung bleibt zugänglich';
-  ['s1','s2','s3','s4','s5','s6','s7','nx-termin','nx-offen','nx-ende'].forEach(k=>delete S.f[k]);S.cflash=`Festgehalten. ${fn(c)} sieht die Etappe jetzt unter „Weg“, die nächsten Abendfragen passen zur Methode.`},
+  ['s1','s2','s3','s4','s5','s6','s7','nx-termin','nx-offen','nx-ende'].forEach(k=>delete S.f[k]);S.cflash=`Abgeschlossen. ${fn(c)} ist eingeladen, die Sitzung in eigenen Worten festzuhalten. Die nächsten Abendfragen passen zur Methode.`},
  assign:v=>{const c=C(),n=val('in');c.assigned.push({t:v,note:n||'Probier das mal aus, wenn Du Ruhe hast.',d:TODAY});msg(c,'c',`Ich habe Dir ein Werkzeug gelegt: ${TOOLS[v][0]}.`+(n?' '+n:''));clr('in');S.cflash=`${TOOLS[v][0]} liegt jetzt bei ${fn(c)} bereit.`},
- 'g-add':()=>{const c=C(),ti=val('a2');if(!ti){S.cflash='Bitte einen Titel eintragen.';return}
-  c.guide.push(G('g'+Date.now(),fv('a0','ticke'),fv('a1','ID37 Lebensmotive'),ti,'open',val('a3'),val('a4'),val('a5')));clr('a');S.cflash=`Eintrag angelegt. ${fn(c)} wird gebeten, ihn zu bestätigen.`},
+ 'g-add':()=>{const c=C(),fr=fv('am','frage')==='frage';
+  if(fr){const q=val('aq');if(!q){S.cflash='Bitte eine Frage eintragen.';return}c.guide.push(Object.assign(G('g'+Date.now(),fv('a0','ticke'),fv('a1','ID37 Lebensmotive'),'','frage','','',''),{q}))}
+  else{const ti=val('a2');if(!ti||!val('a3')){S.cflash='Bitte Stichwort und Deutung eintragen.';return}c.guide.push(G('g'+Date.now(),fv('a0','ticke'),fv('a1','ID37 Lebensmotive'),ti,'open',val('a3'),val('a4'),val('a5')))}
+  clr('a');S.cflash=fr?`Deine Frage liegt jetzt bei ${fn(c)}. Die Antwort kommt, wenn sie kommt.`:`Dein Vorschlag liegt bei ${fn(c)}. Übernehmen, umschreiben oder beiseitelegen entscheidet ${fn(c)}.`},
  'send-c':()=>{const t=val('cm');if(t){msg(C(),'c',t);clr('cm')}},
  firm:v=>{S.firm=v}
 };
@@ -697,7 +736,7 @@ document.addEventListener('input',e=>{const t=e.target;
 document.addEventListener('change',e=>{const t=e.target;if(t.type==='range'&&/^(t_|lr_)/.test(t.id)){capture();render(1)}
  if(t.type==='radio'&&t.name==='nx'){['termin','offen','ende'].forEach(v=>S.f['nx-'+v]=(t.value===v))}});
 window.claude?.hot?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.clients&&d.kid)S=d;render(0)};
+const start=d=>{if(d&&d.v===5)S=d;render(0)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
