@@ -337,6 +337,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tabs button[aria-pressed=true]::before{left:10px;right:10px}
 .eb{flex-wrap:nowrap}
 @media(max-width:480px){.expl h2{font-size:30px}.eb{letter-spacing:.1em}}
+
+.growcard{padding:20px 20px 22px}
+.growcard h4{margin-top:6px}
+.growcard p{color:var(--mute);font-size:15px;margin:4px 0 0}
+.grow.mini{margin:6px 0 12px;gap:4px}
+.grow.mini div{font-size:11.5px}
+.grow.mini span{width:34px;height:34px;border-color:var(--red);color:var(--red);font-size:13px}
+.phg{margin-top:26px}
+.phg .eb{margin-bottom:10px}
+.gl{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--red);border-radius:50%;color:var(--red);font-size:10px;letter-spacing:0;margin-right:2px}
+.phg.now .gl{background:var(--red);color:#fff}
+.phn{font-size:13.5px;margin:-4px 0 10px}
 </style>
 </head>
 <body>
@@ -365,7 +377,7 @@ const TOOLS={
  drama:['Dramadreieck','Erkennen, ob Du gerade rettest, verfolgst oder Dich als Opfer fühlst, und den Ausstieg finden.'],
  ohren:['Vier Seiten einer Nachricht','Einen Satz, der Dir nachgeht, mit vier Ohren hören.'],
  tzi:['TZI: Ich, Wir, Es und Globe','Prüfen, ob in Deiner letzten Besprechung alles seinen Platz hatte.'],
- grow:['Mini-GROW','Eine Frage in fünf Minuten sortieren: Ziel, Realität, Optionen, Weg.'],
+ grow:['Mini-GROW','Das Gerüst jedes Coachings, für Deine eigene Frage: Ziel, Realität, Optionen, Weg. Etwa fünf Minuten.'],
  quadrat:['Werte- und Entwicklungsquadrat','Aus einer Stärke, die zu viel wird, die Entwicklungsrichtung finden.'],
  team:['Inneres Team','Hören, welche Stimmen in Dir mitreden und wer gerade am lautesten ist.'],
  rad:['Mein Lebensrad','Acht Lebensbereiche auf einer Skala von 1 bis 10: Wo stehst Du, wo willst Du hin?'],
@@ -507,7 +519,7 @@ function reqForm(c){const t=fv('qt'),u=fv('qu');
   <label>Worum geht es?</label><div class="pill">${['Kundengespräch vorbereiten','Ärger im Team','Eine Entscheidung','Etwas anderes'].map(x=>`<button data-act="fset" data-v="qt|${x}" ${P(t===x)}>${x}</button>`).join('')}</div>
   ${ta('qx','In ein, zwei Sätzen','z. B. Großkunde will morgen 15 Prozent Rabatt, sonst wechselt er.')}
   <label>Wie dringend?</label><div class="pill">${['Heute noch','Diese Woche','Hat Zeit'].map(x=>`<button data-act="fset" data-v="qu|${x}" ${P(u===x)}>${x}</button>`).join('')}</div>
-  <div class="row"><button data-act="req-send">Anfrage senden</button></div><p class="mute" style="font-size:14px">Sascha meldet sich meist am selben Tag mit einem Terminvorschlag.</p>`}
+  <div class="row"><button data-act="req-send">Anfrage senden</button><button class="ghost" data-act="otool" data-v="grow">Erst selbst sortieren</button></div><p class="mute" style="font-size:14px">Sascha meldet sich meist am selben Tag mit einem Terminvorschlag.</p>`}
 function kSitz(c){const x=c.sessions[S.sess];
  return `<button class="back" data-act="sess-cancel">← Zurück</button><span class="eb">Deine Sitzung · ${esc(x.d)}</span><h2 class="hi">In Deinen Worten</h2>
  <p class="mute">Halte fest, was für Dich zählt. Ein Satz pro Frage genügt. ${x.tool&&TOOLS[x.tool]?'Methode der Sitzung: '+TOOLS[x.tool][0]+'.':''}</p>
@@ -570,7 +582,9 @@ function anleitung(c){
  <p class="mute" style="font-size:14px">Vorschläge von Sascha erscheinen hier, sobald Du sie übernommen oder umgeschrieben hast.</p>`}
 
 /* ---------- Klient: Werkzeuge ---------- */
-const saveRow=(p,lab='Im Weg speichern')=>`${chk(p+'sh','Mit Sascha teilen')}<div class="row"><button data-act="tsave" data-v="${p}">${lab}</button></div>`;
+const PHT={rad:0,drama:1,ohren:1,team:1,tzi:1,quadrat:2,aha:3};
+const PHQ=['Wo will ich hin?','Was ist gerade los?','Was ist möglich?','Was tue ich?'];
+const saveRow=(p,lab='Im Weg speichern')=>`${p==='g_'?chk('g_ns','Als meinen nächsten Schritt übernehmen'):''}${chk(p+'sh','Mit Sascha teilen')}<div class="row"><button data-act="tsave" data-v="${p}">${lab}</button>${p!=='g_'?`<button class="ghost" data-act="togrow" data-v="${p}">Mit Mini-GROW weiterdenken</button>`:''}</div>`;
 function tDrama(){const r=fv('d_r','retter'),R=ROLES[r],pos={verfolger:[60,48],retter:[240,48],opfer:[150,206]};
  return `<p>Drei Rollen, die sich gegenseitig am Laufen halten. Wer zu lange rettet, landet oft als Opfer oder wird zum Verfolger.</p>
  <svg viewBox="0 0 300 250" width="300" role="img" aria-label="Dramadreieck"><polygon points="60,48 240,48 150,206" fill="none" stroke="var(--line)" stroke-width="2"/>
@@ -610,7 +624,7 @@ function tGrow(){const st=+fv('g_st',0),L=['G','R','O','W'];
   ()=>`${ta('g_r','Was passiert gerade? Was hast Du schon versucht?')}${scaleQ('g_rs','Wo stehst Du heute?','weit weg','am Ziel')}`,
   ()=>`${ta('g_o','Welche Möglichkeiten siehst Du? Schreib mindestens drei auf, auch verrückte.')}${ta('g_o2','Was würde Dir Deine beste Kollegin raten?')}`,
   ()=>{const v=fv('g_ws',0);return `${ta('g_w','Was tust Du, bis wann?')}${scaleQ('g_ws','Wie sicher bist Du, dass Du es wirklich tust?','unsicher','ganz sicher')}${v&&v<7?'<div class="rolebox">Was bräuchte es, damit es eine 7 wird? Vielleicht ist der Schritt noch zu groß. Mach ihn kleiner, bis Deine Zahl steigt.</div>':''}`}];
- return `<p>GROW gibt dem Coaching seine Struktur. Hier nutzt Du sie für eine eigene Frage, in etwa fünf Minuten.</p>
+ return `<p>GROW gibt unseren Gesprächen ihre Struktur. Hier nutzt Du sie für eine eigene Frage, in etwa fünf Minuten.</p>${fv('g_from')?`<div class="rolebox">Mitgebracht aus ${esc(fv('g_from'))}. Was Du dort notiert hast, steht schon unter Realität.</div>`:''}
  <div class="grow">${PH.map((p,n)=>`<div class="${n<st?'done':n===st?'now':''}"><span>${L[n]}</span>${p}</div>`).join('')}</div>${body[st]()}
  <div class="row">${st>0?`<button class="ghost" data-act="fset" data-v="g_st|${st-1}">Zurück</button>`:''}${st<3?`<button data-act="fset" data-v="g_st|${st+1}">Weiter</button>`:''}</div>${st===3?saveRow('g_'):''}`}
 function tQuadrat(){return `<p>Jede Stärke hat eine Schwester. Wer nur die eigene lebt, übertreibt sie irgendwann. Die Entwicklung geht schräg nach oben: zum Schwesterwert.</p>
@@ -648,14 +662,15 @@ function tRad(){const I=LR.map((_,n)=>+fv('lr_i'+n,LRI[n])),Z=LR.map((_,n)=>+fv(
  ${saveRow('lr_')}`}
 function werkzeuge(c){
  if(S.tool){const t=S.tool,fns={rad:tRad,drama:tDrama,ohren:tOhren,tzi:tTzi,grow:tGrow,quadrat:tQuadrat,team:tTeam,aha:tAha};
-  return `<button class="back" data-act="tclose">← Alle Werkzeuge</button><span class="eb">Werkzeug</span><h2 class="hi">${TOOLS[t][0]}</h2>${fns[t](c)}`}
- const as=c.assigned.map(a=>a.t);
- const card=k=>`<button class="card link tool" data-act="otool" data-v="${k}"><div><h4>${TOOLS[k][0]}</h4><p>${TOOLS[k][1]}</p></div><span class="go">→</span></button>`;
+  return `<button class="back" data-act="tclose">← Alle Werkzeuge</button><span class="eb">${t==='grow'?'Das Grundwerkzeug':'Werkzeug · '+PH[PHT[t]]}</span><h2 class="hi">${TOOLS[t][0]}</h2>${fns[t](c)}`}
+ const as=[...new Set(c.assigned.map(a=>a.t))];
+ const card=k=>`<button class="card link tool" data-act="otool" data-v="${k}"><div><h4>${TOOLS[k][0]}${k==='aha'?' <small class="mute">Vorschau</small>':''}</h4><p>${TOOLS[k][1]}</p></div><span class="go">→</span></button>`;
  return `<h2 class="hi">Werkzeuge</h2>${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}
- ${as.length?`<span class="eb">Von Sascha für Dich</span>${[...new Set(as)].map(card).join('')}`:''}
- <span class="eb" style="margin-top:18px">Aus dem Coaching</span>${Object.keys(TOOLS).filter(k=>k!=='aha'&&!as.includes(k)).map(card).join('')}
- <span class="eb" style="margin-top:18px">Vorschau</span>${card('aha')}
- <span class="eb" style="margin-top:18px">Aus Saschas Werkzeugkasten</span>${WK.map(w=>`<a class="card link tool" href="${w[1]}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div><h4>${w[0]}</h4><p>${w[2]} Öffnet brinkmensch.de.</p></div><span class="go">↗</span></a>`).join('')}`}
+ <button class="card link growcard" data-act="otool" data-v="grow"><span class="eb">Das Grundwerkzeug</span><div class="grow mini">${PH.map((p,n)=>`<div><span>${'GROW'[n]}</span>${p}</div>`).join('')}</div><h4>Mini-GROW</h4><p>Eine Frage, die Dich beschäftigt, in fünf Minuten sortieren. So, wie wir es im Coaching tun.</p></button>
+ ${as.filter(k=>k!=='grow').length?`<span class="eb" style="margin-top:22px">Von Sascha für Dich</span>${as.filter(k=>k!=='grow').map(card).join('')}`:''}
+ ${PH.map((p,n)=>{const ks=Object.keys(PHT).filter(k=>PHT[k]===n&&!as.includes(k));if(!ks.length)return '';const now=c.goal&&c.phase===n;
+  return `<div class="phg${now?' now':''}"><span class="eb"><b class="gl">${'GROW'[n]}</b>${p} · ${PHQ[n]}</span>${now?'<p class="mute phn">Hier steht Dein Coaching gerade.</p>':''}${ks.map(card).join('')}</div>`}).join('')}
+ <span class="eb" style="margin-top:22px">Aus Saschas Werkzeugkasten</span>${WK.map(w=>`<a class="card link tool" href="${w[1]}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div><h4>${w[0]}</h4><p>${w[2]} Öffnet brinkmensch.de.</p></div><span class="go">↗</span></a>`).join('')}`}
 
 /* ---------- Klient: Weg ---------- */
 function trend(sc){return `<div class="trend">${sc.map(([w,v])=>`<div>${v}<i style="height:${v*10}%"></i></div>`).join('')}</div><div class="tlab">${sc.map(([w])=>`<span>${esc(w)}</span>`).join('')}</div>`}
@@ -813,10 +828,13 @@ const act={
   const done=m=>{S.copied=m;render(1)};try{navigator.clipboard.writeText(t).then(()=>done('Kopiert. Füg die Sätze ein, wo Du sie brauchst.'),()=>done('Kopieren hat der Browser blockiert.'))}catch(e){done('Kopieren hat der Browser blockiert.')}},
  otool:v=>{S.ktab='werkzeuge';S.tool=v;S.flash='';const a=K().assigned.find(x=>x.t===v);if(a)a.done=true;return 0},
  tclose:()=>{S.tool=null;return 0},
+ togrow:p=>{const src={d_:['d_s','d_n'],o_:['o_x'],t_:['t_t'],q_:['q_n'],i_:['i_e'],lr_:['lr_w'],a_:[]}[p]||[];const from=TOOLS[S.tool][0];
+  const txt=src.map(val).filter(Boolean).join(' ');clr('g_');S.f.g_from=from;if(txt)S.f.g_r=txt;S.f.g_st=0;S.tool='grow';return 0},
  tsave:p=>{const c=K(),t=S.tool,sh=!!S.f[p+'sh'];let title=TOOLS[t][0],sum='';
   if(t==='drama'){const r=ROLES[fv('d_r','retter')][0];title+=': '+r;const dot=x=>x&&!/[.!?…“]$/.test(x)?x+'.':x;sum=[dot(val('d_s')),S.f.d_g?`Im Griff der Rolle: ${S.f.d_g} von 10.`:'',val('d_n')?'Nächstes Mal: '+val('d_n'):''].filter(Boolean).join(' ')}
   if(t==='ohren'){sum=[`„${val('o_x')||'Die Kasse ist schon wieder nicht abgerechnet.'}“`,'Lautestes Ohr: '+EARS[fv('o_e','bez')][0]+'.',S.f.o_g?`Getroffen: ${S.f.o_g} von 10.`:''].filter(Boolean).join(' ')}
   if(t==='tzi'){sum=`Ich ${fv('t_i',7)}, Wir ${fv('t_w',2)}, Es ${fv('t_s',9)}. `+(val('t_t')||'')}
+  if(t==='grow'&&S.f.g_ns&&val('g_w'))c.step=val('g_w');
   if(t==='grow'){sum=[val('g_g')&&'Ziel: '+val('g_g'),val('g_w')&&'Schritt: '+val('g_w'),S.f.g_ws?`Sicherheit: ${S.f.g_ws} von 10.`:''].filter(Boolean).join(' ')}
   if(t==='quadrat'){sum=`Von „${fv('q_c','Alles selbst retten')}“ zu „${fv('q_b','Zutrauen')}“. `+(S.f.q_s?`Heute: ${S.f.q_s} von 10. `:'')+val('q_n')}
   if(t==='team'){const l=[...c.voices].sort((a,b)=>b[2]-a[2])[0];sum=(l?`Am lautesten: ${l[0]} (${l[2]} von 10). `:'')+val('i_e')}
