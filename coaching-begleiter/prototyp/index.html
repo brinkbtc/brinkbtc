@@ -368,6 +368,11 @@ button.li:hover p{text-decoration:underline;text-underline-offset:3px}
 .notif{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:6px 0 10px;box-shadow:0 6px 18px rgba(27,27,25,.06)}
 .notif small{color:var(--mute);font-size:12px}.notif p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--ink)}
 .fl{display:block;font-weight:600;color:var(--ink);font-size:15px}
+
+.neu{color:var(--red);font-weight:600}
+details.tp{margin:0 0 16px;border-bottom:1px solid var(--line);padding:4px 0 12px}
+details.tp summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:15px;padding:6px 0}
+details.tp input{margin-top:8px}
 </style>
 </head>
 <body>
@@ -565,7 +570,8 @@ function heute(c){
  const as=c.assigned.filter(a=>!a.done),rq=c.req[c.req.length-1],kev=c.org==='nordlicht',done=c.refl.some(r=>r.d===TODAY);
  /* Was heute dran ist: genau eine Sache, in dieser Reihenfolge */
  let main='';
- if(rq&&rq.st==='vorschlag')main=`<section class="focus"><span class="eb">Sascha schlägt einen Termin vor</span><h3>${esc(rq.time)}</h3><p class="mute">Zu Deiner Anfrage: ${esc(rq.topic)}</p><div class="row"><button data-act="req-ok">Passt</button><button class="plain" data-act="ktab" data-v="nachr">Anderen Termin schreiben</button></div></section>`;
+ if(c.prop&&c.prop.st==='vorschlag')main=`<section class="focus"><span class="eb">Sascha schlägt einen Termin vor</span><h3>${esc(c.prop.time)}</h3><p class="mute">Für Euer nächstes Gespräch.</p><div class="row"><button data-act="tp-ok">Passt</button><button class="plain" data-act="ktab" data-v="nachr">Anderen Termin schreiben</button></div></section>`;
+ else if(rq&&rq.st==='vorschlag')main=`<section class="focus"><span class="eb">Sascha schlägt einen Termin vor</span><h3>${esc(rq.time)}</h3><p class="mute">Zu Deiner Anfrage: ${esc(rq.topic)}</p><div class="row"><button data-act="req-ok">Passt</button><button class="plain" data-act="ktab" data-v="nachr">Anderen Termin schreiben</button></div></section>`;
  else if(os>=0)main=`<section class="focus"><span class="eb">Deine Sitzung · ${esc(c.sessions[os].d)}</span><h3>Was nimmst Du für Dich mit?</h3><p class="mute">Drei kurze Fragen, in Deinen Worten.</p><div class="row"><button data-act="sess-open" data-v="${os}">Festhalten</button><button class="plain" data-act="sess-later" data-v="${os}">Später</button></div></section>`;
  else if(rq&&rq.st==='offen')main=`<section class="focus"><span class="eb">Deine Anfrage · ${esc(rq.d)}</span><h3>Sascha hat sie bekommen.</h3><p class="mute">${esc(rq.topic)} · ${esc(rq.urg)}. Er meldet sich mit einem Terminvorschlag.</p><div class="row"><button class="ghost" data-act="otool" data-v="grow">Bis dahin kurz sortieren</button></div></section>`;
  else if(rq&&rq.st==='ok')main=`<section class="focus"><span class="eb">Dein Sparring</span><h3>${esc(rq.time)}</h3><p class="mute">Zu: ${esc(rq.topic)}. Fünf Minuten Mini-GROW vorher machen das Gespräch klarer.</p><div class="row"><button class="ghost" data-act="otool" data-v="grow">Vorher sortieren</button></div></section>`;
@@ -578,7 +584,7 @@ function heute(c){
  as.forEach(a=>L.push(`<button class="li link" data-act="otool" data-v="${a.t}"><small>Werkzeug von Sascha</small><p>${TOOLS[a.t][0]}: ${esc(a.note)}</p><span class="go">→</span></button>`));
  if(cur)L.push(`<button class="li link" data-act="ktab" data-v="weg"><small>Deine Skala</small><p>${cur} von 10${prev!=null&&cur!==prev?`, vorher ${prev}`:''}</p><span class="go">→</span></button>`);
  if(open)L.push(`<button class="li link" data-act="ktab" data-v="anleitung"><small>Gebrauchsanleitung</small><p>${open===1?'Eine Frage oder ein Vorschlag von Sascha':open+' Fragen und Vorschläge von Sascha'}</p><span class="go">→</span></button>`);
- if(last)L.push(`<button class="li link" data-act="ktab" data-v="nachr"><small>Von Sascha · ${esc(last.d)}</small><p>${last.voice?'Sprachnachricht, '+esc(last.voice):esc(last.t.length>70?last.t.slice(0,last.t.lastIndexOf(' ',68))+' …':last.t)}</p><span class="go">→</span></button>`);
+ if(last)L.push(`<button class="li link" data-act="ktab" data-v="nachr"><small>${unr(c)?'<b class="neu">Neu</b> ':''}Von Sascha · ${esc(last.d)}</small><p>${last.voice?'Sprachnachricht, '+esc(last.voice):esc(last.t.length>70?last.t.slice(0,last.t.lastIndexOf(' ',68))+' …':last.t)}</p><span class="go">→</span></button>`);
  if(kev&&main.indexOf('req-open')<0&&!(rq&&(rq.st==='offen'||rq.st==='vorschlag')))L.push(`<button class="li link" data-act="req-open"><small>Sparring</small><p>Eine Sitzung anfragen</p><span class="go">→</span></button>`);
  return `<h2 class="hi">Guten Abend, ${fn(c)}</h2>${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}${main}
  <div class="quiet">${L.join('')}</div><p class="mute nx">Nächste Sitzung: ${esc(c.next)}</p>${kev?'':`<button class="plain remlink" data-act="rem-open">Erinnerung: ${c.rem.on?`${esc(c.rem.t)} Uhr, ${c.rem.days==='sitzung'?'nach Sitzungen':esc(c.rem.days)}`:'aus'} · ändern</button>`}`}
@@ -750,9 +756,10 @@ function expl(){const j=S.kid==='jana';
  <p class="lead">${j?'Jana Krüger leitet eine Filiale im Laufsport-Fachhandel und ist mitten in der Prozessbegleitung. Ihr Thema: Verantwortung im Team lassen, statt alles selbst zu retten.':'Kevin Paulsen ist im Vertrieb und nutzt das On-Demand-Sparring seiner Firma, wenn ein schwieriges Kundengespräch ansteht.'}</p>
  <div class="who"><span class="eb">Ansicht als</span><div class="pill" style="margin:0"><button data-act="kid" data-v="jana" ${P(j)}>Jana · Prozessbegleitung</button><button data-act="kid" data-v="kevin" ${P(!j)}>Kevin · On-Demand</button></div></div>
  <ol class="steps">${steps.map((s,n)=>`<li><span>0${n+1}</span><div><b>${s[0]}.</b> ${s[1]}${s[2]}</div></li>`).join('')}</ol></section>`}
+const unr=c=>c.msgs.slice(c.kread??c.msgs.length-1).filter(m=>m.f==='c').length;
 function klient(){const c=K(),open=c.guide.filter(g=>g.st==='open'||g.st==='frage').length;
  const scr=S.onb[S.kid]<3?onboarding(c):S.sess!=null?kSitz(c):{heute,anleitung,werkzeuge,weg,nachr}[S.ktab](c);
- const t=[['heute','Heute'],['anleitung','Anleitung'+(open?`<span class="dot">${open}</span>`:'')],['werkzeuge','Werkzeuge'],['weg','Weg'],['nachr','Sascha']];
+ const t=[['heute','Heute'],['anleitung','Anleitung'+(open?`<span class="dot">${open}</span>`:'')],['werkzeuge','Werkzeuge'],['weg','Weg'],['nachr','Sascha'+(unr(c)?`<span class="dot">${unr(c)}</span>`:'')]];
  return `<div class="kw"><div class="sucher"><div class="phone${S.big?' big':''}"><div class="pbar">${fok('Mensch')}<button data-act="big" aria-label="Schriftgröße umschalten" ${P(S.big)}>Aa</button></div>
  <div class="scr" data-keep="k-${S.kid}-${S.ktab}-${S.tool}">${scr}</div>
  ${S.onb[S.kid]<3?'':`<nav class="tabs" aria-label="Bereiche">${t.map(([k,l])=>`<button data-act="ktab" data-v="${k}" ${P(S.ktab===k)}>${l}</button>`).join('')}</nav>`}</div></div>${expl()}</div>`}
@@ -767,6 +774,8 @@ function cVorb(c){
  return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}
  ${rq.map(r=>`<div class="req"><span class="eb">Sparring-Anfrage · ${esc(r.d)} · ${esc(r.urg)}</span><p><b>${esc(r.topic)}</b></p>${r.text?`<p class="note">${esc(r.text)}</p>`:''}
   <label for="rt">Termin vorschlagen</label><input type="text" id="rt" value="${esc(fv('rt','Morgen, Do 24. Dez., 8:30 Uhr, Telefon'))}"><div class="row"><button data-act="req-prop">Vorschlag senden</button></div></div>`).join('')}
+ ${!c.org||c.org==='pilot'?(c.prop&&c.prop.st==='vorschlag'?`<div class="li" style="margin-bottom:14px"><small>Terminvorschlag gesendet</small><p>${esc(c.prop.time)} · ${fn(c)} hat noch nicht geantwortet.</p></div>`:
+  `<details class="tp"${S.f.tp_open?' open':''}><summary>Nächsten Termin vorschlagen <span class="mute">· aktuell: ${esc(c.next)}</span></summary><input type="text" id="tp" value="${esc(fv('tp','Mi, 27. Jan., 9:00 Uhr, Filiale'))}" aria-label="Terminvorschlag"><div class="row"><button data-act="tp-send">Vorschlag senden</button></div></details>`):''}
  <section class="glance"><span class="eb">Auf einen Blick · seit ${esc(last?last.d||'Beginn':'Beginn')}</span><div class="figs">
   ${cur?`<div><b>${cur}</b>Skala heute${ls?` · in der Sitzung ${ls}`:''}</div>`:''}<div><b>${c.refl.length}</b>Reflexionen, ${sh.length} geteilt</div><div><b>${c.work.length}</b>Werkzeuge genutzt</div><div><b>${n('open')+n('frage')}</b>Vorschläge und Fragen offen</div></div>
   ${c.goal?`<p>GROW-Phase: <b>${PH[c.phase]}</b> · Ziel: ${esc(c.goal)}</p>`:`<p>Thema: ${esc(c.thema)}</p>`}${c.step?`<p>Vereinbart: ${esc(c.step)}</p>`:''}</section>
@@ -859,7 +868,7 @@ const top=()=>{S.flash=S.copied='';return 0};
 const act={
  role:v=>{S.role=v;S.flash=S.cflash=S.copied='';return 0},
  kid:v=>{S.kid=v;S.ktab='heute';S.tool=null;S.sess=null;S.reflOpen=S.reqOpen=S.ret=false;return top()},
- ktab:v=>{S.ktab=v;S.tool=null;S.sess=null;S.reflOpen=S.reqOpen=S.ret=false;S.editG=null;return top()},
+ ktab:v=>{S.ktab=v;if(v==='nachr')K().kread=K().msgs.length;S.tool=null;S.sess=null;S.reflOpen=S.reqOpen=S.ret=false;S.editG=null;return top()},
  onb:v=>{S.onb[S.kid]=+v;return 0},
  'onb-done':()=>{if(!S.f.onbok){S.f.onbok=true}S.onb[S.kid]=3;S.ktab='heute';return 0},
  'onb-restart':()=>{S.onb[S.kid]=0;S.f.onbok=false;return 0},
@@ -880,6 +889,8 @@ const act={
  'req-open':()=>{S.reqOpen=true;S.flash='';return 0},'req-cancel':()=>{S.reqOpen=false;return 0},
  'req-send':()=>{K().seen=false;const c=K(),t=val('qt')||'Etwas anderes';c.req.push({d:TODAY,topic:t,text:val('qx'),urg:val('qu')||'Diese Woche',st:'offen'});msg(c,'k','Sparring-Anfrage: '+t+(val('qx')?'. '+val('qx'):''));c.msgs[c.msgs.length-1].sys=true;clr('q');S.reqOpen=false;S.flash='Anfrage ist raus. Sascha meldet sich mit einem Termin.';return 0},
  'req-ok':()=>{const c=K(),r=c.req[c.req.length-1];r.st='ok';c.next=r.time;msg(c,'k','Passt, bis dann!');c.msgs[c.msgs.length-1].info='Termin bestätigt';S.flash='Termin bestätigt.'},
+ 'tp-send':()=>{const c=C(),t=val('tp');if(!t)return;c.prop={time:t,st:'vorschlag'};msg(c,'c','Für unser nächstes Gespräch schlage ich vor: '+t+'. Passt Dir das?');clr('tp');S.cflash=`Vorschlag gesendet. ${fn(c)} sieht ihn unter „Heute“.`},
+ 'tp-ok':()=>{const c=K();c.next=c.prop.time;c.prop.st='ok';msg(c,'k','Passt, ich bin dabei.');c.msgs[c.msgs.length-1].info='Termin bestätigt';S.flash='Termin bestätigt. Er steht jetzt unten auf „Heute“.'},
  'req-prop':()=>{const c=C(),r=c.req.find(x=>x.st==='offen');r.st='vorschlag';r.time=val('rt');msg(c,'c','Lass uns sprechen: '+r.time+'. Passt Dir das?');S.cflash=`Vorschlag gesendet. ${fn(c)} sieht ihn unter „Heute“.`;clr('rt')},
  'g-ok':v=>{K().guide.find(x=>x.id===v).st='ok';S.editG=null;S.flash='Übernommen. Du kannst den Eintrag jederzeit ändern.'},
  'g-edit':v=>{S.editG=v;S.flash='';clr('g')},'g-cancel':()=>{S.editG=null;clr('g')},
