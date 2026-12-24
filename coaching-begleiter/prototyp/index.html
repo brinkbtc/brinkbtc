@@ -567,19 +567,19 @@ function heute(c){
  let main='';
  if(rq&&rq.st==='vorschlag')main=`<section class="focus"><span class="eb">Sascha schlägt einen Termin vor</span><h3>${esc(rq.time)}</h3><p class="mute">Zu Deiner Anfrage: ${esc(rq.topic)}</p><div class="row"><button data-act="req-ok">Passt</button><button class="plain" data-act="ktab" data-v="nachr">Anderen Termin schreiben</button></div></section>`;
  else if(os>=0)main=`<section class="focus"><span class="eb">Deine Sitzung · ${esc(c.sessions[os].d)}</span><h3>Was nimmst Du für Dich mit?</h3><p class="mute">Drei kurze Fragen, in Deinen Worten.</p><div class="row"><button data-act="sess-open" data-v="${os}">Festhalten</button><button class="plain" data-act="sess-later" data-v="${os}">Später</button></div></section>`;
+ else if(rq&&rq.st==='offen')main=`<section class="focus"><span class="eb">Deine Anfrage · ${esc(rq.d)}</span><h3>Sascha hat sie bekommen.</h3><p class="mute">${esc(rq.topic)} · ${esc(rq.urg)}. Er meldet sich mit einem Terminvorschlag.</p><div class="row"><button class="ghost" data-act="otool" data-v="grow">Bis dahin kurz sortieren</button></div></section>`;
+ else if(rq&&rq.st==='ok')main=`<section class="focus"><span class="eb">Dein Sparring</span><h3>${esc(rq.time)}</h3><p class="mute">Zu: ${esc(rq.topic)}. Fünf Minuten Mini-GROW vorher machen das Gespräch klarer.</p><div class="row"><button class="ghost" data-act="otool" data-v="grow">Vorher sortieren</button></div></section>`;
  else if(kev)main=`<section class="focus"><span class="eb">Ein Gegenüber, wenn es darauf ankommt</span><h3>Steht etwas an?</h3><p class="mute">Frag eine Sitzung an. Telefon oder Video, meist noch in derselben Woche.</p><div class="row"><button data-act="req-open">Sparring anfragen</button></div></section>`;
  else if(!done)main=`<section class="focus"><span class="eb">Abendreflexion</span><h3>Wie war Dein Tag?</h3><p class="mute">Drei Fragen und Deine Skala, etwa fünf Minuten.</p><div class="row"><button data-act="refl-open">Jetzt reflektieren</button></div></section>`;
  else main=`<section class="focus"><span class="eb">Für heute</span><h3>Du hast reflektiert. Gut für heute.</h3><p class="mute">Morgen ist ein neuer Abend.</p></section>`;
  /* Der Rest: leise Zeilen */
  const L=[];
  if(c.step)L.push(`<div class="li"><small>Dein nächster Schritt</small><p>${esc(c.step)}</p></div>`);
- if(rq&&rq.st==='offen')L.push(`<div class="li"><small>Deine Anfrage · ${esc(rq.d)}</small><p>${esc(rq.topic)}. Sascha meldet sich mit einem Termin.</p></div>`);
- if(rq&&rq.st==='ok')L.push(`<div class="li"><small>Sparring bestätigt</small><p>${esc(rq.time)}</p></div>`);
  as.forEach(a=>L.push(`<button class="li link" data-act="otool" data-v="${a.t}"><small>Werkzeug von Sascha</small><p>${TOOLS[a.t][0]}: ${esc(a.note)}</p><span class="go">→</span></button>`));
  if(cur)L.push(`<button class="li link" data-act="ktab" data-v="weg"><small>Deine Skala</small><p>${cur} von 10${prev!=null&&cur!==prev?`, vorher ${prev}`:''}</p><span class="go">→</span></button>`);
  if(open)L.push(`<button class="li link" data-act="ktab" data-v="anleitung"><small>Gebrauchsanleitung</small><p>${open===1?'Eine Frage oder ein Vorschlag von Sascha':open+' Fragen und Vorschläge von Sascha'}</p><span class="go">→</span></button>`);
  if(last)L.push(`<button class="li link" data-act="ktab" data-v="nachr"><small>Von Sascha · ${esc(last.d)}</small><p>${last.voice?'Sprachnachricht, '+esc(last.voice):esc(last.t.length>70?last.t.slice(0,last.t.lastIndexOf(' ',68))+' …':last.t)}</p><span class="go">→</span></button>`);
- if(kev&&!done&&main.indexOf('req-open')<0)L.push(`<button class="li link" data-act="req-open"><small>Sparring</small><p>Eine Sitzung anfragen</p><span class="go">→</span></button>`);
+ if(kev&&main.indexOf('req-open')<0&&!(rq&&(rq.st==='offen'||rq.st==='vorschlag')))L.push(`<button class="li link" data-act="req-open"><small>Sparring</small><p>Eine Sitzung anfragen</p><span class="go">→</span></button>`);
  return `<h2 class="hi">Guten Abend, ${fn(c)}</h2>${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}${main}
  <div class="quiet">${L.join('')}</div><p class="mute nx">Nächste Sitzung: ${esc(c.next)}</p>${kev?'':`<button class="plain remlink" data-act="rem-open">Erinnerung: ${c.rem.on?`${esc(c.rem.t)} Uhr, ${c.rem.days==='sitzung'?'nach Sitzungen':esc(c.rem.days)}`:'aus'} · ändern</button>`}`}
 
@@ -801,13 +801,14 @@ function cAnl(c){return `${S.cflash?`<p class="flash">${esc(S.cflash)}</p>`:''}<
  <div><h3 style="font-size:26px">Was ${fn(c)} daraus gemacht hat</h3>${c.guide.filter(g=>!g.priv).map(g=>`<div class="gi"><div class="gh"><h4>${esc(g.title||'Deine Frage')}</h4>${g.st==='weg'?'<span class="chip priv">Beiseitegelegt</span>':chip(g.st).replace('Vorschlag von Sascha','Dein Vorschlag, offen').replace('Frage von Sascha','Deine Frage, offen')}</div><div class="src">${esc(g.src)}</div>${g.q?`<p class="mute">${esc(g.q)}</p>`:''}${g.st==='own'&&g.text?`<p class="note">${esc(g.text)}</p>`:''}</div>`).join('')||'<p class="mute">Noch leer.</p>'}
  ${(()=>{const p=c.guide.filter(g=>g.priv).length;return p?`<p class="mute">${p===1?'Ein Eintrag bleibt':p+' Einträge bleiben'} privat.</p>`:''})()}</div></div>`}
 function cNachr(c){return `${bubbles(c,'c')}<div class="send"><div><label for="cm" style="margin-top:0">Antwort</label><textarea id="cm">${esc(fv('cm'))}</textarea></div><button data-act="send-c">Senden</button></div>`}
+const seeAll=c=>[c.refl,c.work,c.guide,c.sessions].forEach(a=>a.forEach(x=>x.seen=true));
 function events(id){const c=S.clients[id],E=[],lm=c.msgs[c.msgs.length-1];
  c.req.filter(r=>r.st==='offen').forEach(r=>E.push(['jetzt','vorb',`Sparring-Anfrage · ${r.urg}`,r.topic+(r.text?': '+r.text:'')]));
- if(lm&&lm.f==='k')E.push(['jetzt','nachr',`Nachricht · ${lm.d}`,lm.voice?'Sprachnachricht':lm.t]);
- if(!c.seen){const r=c.refl.find(x=>x.shared);if(r)E.push(['neu','vorb',`Reflexion geteilt · ${r.d}${r.s?' · Skala '+r.s:''}`,r.a.find(Boolean)||'']);
-  const w=c.work.find(x=>x.shared);if(w)E.push(['neu','vorb',`Werkzeug geteilt · ${w.d}`,w.title]);
-  c.guide.filter(g=>g.st==='own'&&!g.priv&&(g.was||g.q)).slice(-1).forEach(g=>E.push(['neu','anl','Gebrauchsanleitung in eigenen Worten',g.title]));
-  c.sessions.filter(x=>!x.open&&x.d===TODAY&&!x.priv&&x.insight).forEach(x=>E.push(['neu','sitz','Sitzung festgehalten',x.insight]))}
+ if(lm&&lm.f==='k'&&!lm.sys&&(c.read||0)<c.msgs.length)E.push([lm.info?'neu':'jetzt','nachr',`${lm.info||'Nachricht'} · ${lm.d}`,lm.voice?'Sprachnachricht':lm.t]);
+ c.refl.filter(x=>x.shared&&!x.seen).forEach(r=>E.push(['neu','vorb',`Reflexion geteilt · ${r.d}${r.s?' · Skala '+r.s:''}`,r.a.find(Boolean)||'']));
+ c.work.filter(x=>x.shared&&!x.seen).forEach(w=>E.push(['neu','vorb',`Werkzeug geteilt · ${w.d}`,w.title]));
+ c.guide.filter(g=>g.st==='own'&&!g.priv&&!g.seen&&(g.was||g.q)).forEach(g=>E.push(['neu','anl','Gebrauchsanleitung in eigenen Worten',g.title]));
+ c.sessions.filter(x=>!x.open&&!x.priv&&!x.seen&&x.d===TODAY&&x.insight).forEach(x=>E.push(['neu','sitz','Sitzung festgehalten',x.insight]));
  const os=c.sessions.filter(x=>x.open).length,og=c.guide.filter(g=>g.st==='open'||g.st==='frage').length;
  if(os)E.push(['wartet','sitz','Sitzung noch nicht festgehalten','Mira entscheidet selbst, ob und wann.']);
  if(og)E.push(['wartet','anl',`${og} ${og===1?'Frage oder Vorschlag':'Fragen und Vorschläge'} offen`,'']);
@@ -877,8 +878,8 @@ const act={
   const sh=!!S.f.rsh;if(sh)c.seen=false;c.refl.unshift({d:TODAY,shared:sh,q,a,s,why:val('rw'),plus:val('rp')});if(s)c.scale.push([TSHORT,s]);
   clr('r');S.reflOpen=false;S.flash=(sh?'Gespeichert und mit Sascha geteilt.':'Gespeichert. Diese Reflexion bleibt bei Dir.')+(s?` Deine Skala steht heute bei ${s}.`:'');return 0},
  'req-open':()=>{S.reqOpen=true;S.flash='';return 0},'req-cancel':()=>{S.reqOpen=false;return 0},
- 'req-send':()=>{K().seen=false;const c=K(),t=val('qt')||'Etwas anderes';c.req.push({d:TODAY,topic:t,text:val('qx'),urg:val('qu')||'Diese Woche',st:'offen'});msg(c,'k','Sparring-Anfrage: '+t+(val('qx')?'. '+val('qx'):''));clr('q');S.reqOpen=false;S.flash='Anfrage ist raus. Sascha meldet sich mit einem Termin.';return 0},
- 'req-ok':()=>{const c=K(),r=c.req[c.req.length-1];r.st='ok';c.next=r.time;msg(c,'k','Passt, bis dann!');S.flash='Termin bestätigt.'},
+ 'req-send':()=>{K().seen=false;const c=K(),t=val('qt')||'Etwas anderes';c.req.push({d:TODAY,topic:t,text:val('qx'),urg:val('qu')||'Diese Woche',st:'offen'});msg(c,'k','Sparring-Anfrage: '+t+(val('qx')?'. '+val('qx'):''));c.msgs[c.msgs.length-1].sys=true;clr('q');S.reqOpen=false;S.flash='Anfrage ist raus. Sascha meldet sich mit einem Termin.';return 0},
+ 'req-ok':()=>{const c=K(),r=c.req[c.req.length-1];r.st='ok';c.next=r.time;msg(c,'k','Passt, bis dann!');c.msgs[c.msgs.length-1].info='Termin bestätigt';S.flash='Termin bestätigt.'},
  'req-prop':()=>{const c=C(),r=c.req.find(x=>x.st==='offen');r.st='vorschlag';r.time=val('rt');msg(c,'c','Lass uns sprechen: '+r.time+'. Passt Dir das?');S.cflash=`Vorschlag gesendet. ${fn(c)} sieht ihn unter „Heute“.`;clr('rt')},
  'g-ok':v=>{K().guide.find(x=>x.id===v).st='ok';S.editG=null;S.flash='Übernommen. Du kannst den Eintrag jederzeit ändern.'},
  'g-edit':v=>{S.editG=v;S.flash='';clr('g')},'g-cancel':()=>{S.editG=null;clr('g')},
@@ -887,7 +888,7 @@ const act={
   let g=c.guide.find(y=>y.id===v);if(!g){g=G('g'+Date.now(),fv('gk','gelernt'),'Mein eigener Eintrag','','own','','','');c.guide.push(g)}
   if(g.st==='frage'){g.title='Meine Antwort';g.st='own'}
   else{const same=x===g.text;if(g.st==='open'&&!same)g.was=g.text;g.st=same&&g.st!=='own'?'ok':'own';g.title=val('gt')||g.title||'Mein Eintrag'}
-  g.text=x;g.priv=!S.f.gp;if(!g.priv)c.seen=false;
+  g.text=x;g.priv=!S.f.gp;g.seen=false;
   clr('g');S.editG=null;S.flash=g.priv?'Gespeichert. Dieser Eintrag bleibt bei Dir.':'Gespeichert und mit Sascha geteilt.'},
  copy:()=>{const t=[...document.querySelectorAll('.say')].map(e=>e.value.trim()).filter(Boolean).join('\n\n');
   const done=m=>{S.copied=m;render(1)};try{navigator.clipboard.writeText(t).then(()=>done('Kopiert. Füg die Sätze ein, wo Du sie brauchst.'),()=>done('Kopieren hat der Browser blockiert.'))}catch(e){done('Kopieren hat der Browser blockiert.')}},
@@ -915,13 +916,13 @@ const act={
  'sess-cancel':()=>{S.sess=null;clr('k');return 0},
  'sess-later':v=>{K().sessions[+v].later=true;S.flash='In Ordnung. Du findest die Sitzung unter „Weg“, wenn Du später magst.'},
  'sess-k':()=>{const c=K(),x=c.sessions[S.sess],t=val('k1'),i=val('k2'),st=val('k3');if(!t&&!i&&!st){S.flash='Schreib mindestens einen Satz, dann kannst Du speichern.';return}
-  Object.assign(x,{title:t||'Meine Sitzung',insight:i,step:st,open:false,priv:!S.f.k4});if(S.f.k4)c.seen=false;if(st)c.step=st;S.sess=null;clr('k');
+  Object.assign(x,{title:t||'Meine Sitzung',insight:i,step:st,open:false,seen:false,priv:!S.f.k4});if(S.f.k4)c.seen=false;if(st)c.step=st;S.sess=null;clr('k');
   S.flash=x.priv?'Festgehalten. Der Inhalt bleibt bei Dir.':'Festgehalten und mit Sascha geteilt.';return 0},
  'send-k':()=>{K().seen=false;const t=val('km');if(t){msg(K(),'k',t);clr('km')}},
  'voice-k':()=>{msg(K(),'k','',{voice:'0:32'})},
- cgo:v=>{const [id,t]=v.split('|');S.sel=id;S.ctab=t;S.cflash='';S.clients[id].seen=true;clr('s');clr('a');clr('in');clr('nx');return 0},
- csel:v=>{S.sel=v;S.cflash='';if(S.clients[v])S.clients[v].seen=true;if(v!=='all'&&S.ctab==='all')S.ctab='vorb';clr('s');clr('a');clr('in');clr('nx');return 0},
- ctab:v=>{S.ctab=v;S.cflash='';return 0},
+ cgo:v=>{const [id,t]=v.split('|');S.sel=id;S.ctab=t;if(t==='nachr')S.clients[id].read=S.clients[id].msgs.length;S.cflash='';seeAll(S.clients[id]);clr('s');clr('a');clr('in');clr('nx');return 0},
+ csel:v=>{S.sel=v;S.cflash='';if(S.clients[v])seeAll(S.clients[v]);if(v!=='all'&&S.ctab==='all')S.ctab='vorb';clr('s');clr('a');clr('in');clr('nx');return 0},
+ ctab:v=>{S.ctab=v;S.cflash='';if(v==='nachr'&&C())C().read=C().msgs.length;return 0},
  'sess-save':()=>{const c=C(),t=val('s1');
   const nx=S.f['nx-offen']?'offen':S.f['nx-ende']?'ende':'termin',s=+S.f.s7||0,ph=+fv('s5',c.phase),tool=fv('s6',c.lastTool);
   c.sessions.push({d:t||TODAY,title:'',insight:'',step:'',open:true,phase:ph,tool,s});c.phase=ph;c.lastTool=tool;if(s)c.scale.push([TSHORT,s]);
