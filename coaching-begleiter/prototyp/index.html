@@ -363,6 +363,11 @@ button.li:hover{background:transparent;border-color:var(--line)}
 button.li:hover p{text-decoration:underline;text-underline-offset:3px}
 .nx{margin-top:18px;font-size:14px}
 .ovs{margin-top:28px}
+
+.remlink{display:block;margin:6px 0 0;padding:6px 0;min-height:0;font-size:13.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.notif{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:6px 0 10px;box-shadow:0 6px 18px rgba(27,27,25,.06)}
+.notif small{color:var(--mute);font-size:12px}.notif p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--ink)}
+.fl{display:block;font-weight:600;color:var(--ink);font-size:15px}
 </style>
 </head>
 <body>
@@ -422,12 +427,12 @@ const AHA={gespraech:['Ein Gespräch vorbereiten',[
   ['Auf Deiner Skala stehst Du gerade bei 6. Was wäre ein Punkt mehr, ganz konkret im Laden?',['Wenn ich bei Reklamationen nur noch dazukomme, wenn mich jemand ruft.','Wenn ich einmal pro Woche pünktlich gehe.']]]]};
 
 const firmN=[['Lea Hoffmann',5],['Murat Yilmaz',3],['Sven Koch',0],['Julia Neumann',4],['Tobias Schmitt',2],['Katrin Wolf',6],['Daniel Braun',1],['Mia Richter',3],['Paul Zimmermann',0],['Selin Arslan',4]];
-const base=o=>Object.assign({goal:null,ten:'',step:'',lastTool:'none',phase:0,scale:[],sessions:[],guide:[],refl:[],work:[],assigned:[],req:[],msgs:[],voices:[],aud:{chef:'Für meinen Chef',team:'Für mein Team'}},o);
+const base=o=>Object.assign({rem:{on:false,t:'20:30',days:'werktags',sess:true},goal:null,ten:'',step:'',lastTool:'none',phase:0,scale:[],sessions:[],guide:[],refl:[],work:[],assigned:[],req:[],msgs:[],voices:[],aud:{chef:'Für meinen Chef',team:'Für mein Team'}},o);
 const gen=(name,n,org,rolle)=>base({name,first:name.split(' ')[0],org,rolle,thema:n?'Vertriebsgespräche und Abschlussstärke':'Noch nicht gestartet',next:n?'auf Abruf':'noch nicht gestartet',
   sessions:Array.from({length:n},(_,i)=>({d:'',title:'Sitzung '+(i+1),insight:'',step:''}))});
 const G=(id,k,src,title,st,text,chef,team,x={})=>Object.assign({id,k,src,title,st,note:'',text,chef,team,v:null},x);
 
-let S={v:6,sess:null,role:'klient',kid:'jana',ktab:'heute',tool:null,ctab:'vorb',sel:'all',amode:'blick',aud:'chef',reflOpen:false,ret:false,reqOpen:false,editG:null,flash:'',cflash:'',copied:'',big:false,onb:{jana:0,kevin:3},firm:'pilot',f:{},
+let S={v:7,sess:null,role:'klient',kid:'jana',ktab:'heute',tool:null,ctab:'vorb',sel:'all',amode:'blick',aud:'chef',reflOpen:false,ret:false,reqOpen:false,remOpen:false,editG:null,flash:'',cflash:'',copied:'',big:false,onb:{jana:0,kevin:3},firm:'pilot',f:{},
 clients:{
  jana:base({name:'Jana Krüger',first:'Jana',org:'pilot',rolle:'Filialleiterin, Laufsport-Fachhandel · Prozessbegleitung',thema:'Verantwortung im Team lassen, statt alles selbst zu retten',
   goal:'Verantwortung im Team lassen, statt alles selbst zu retten.',ten:'10 heißt: Mein Team löst Probleme selbst, und ich gehe abends ohne schlechtes Gewissen nach Hause.',
@@ -511,7 +516,7 @@ function onboarding(c){const i=S.onb[S.kid],dots=`<div class="dots">${[0,1,2].ma
  if(i===1)return `<div class="onb"><span class="eb">So findest Du Dich zurecht</span><h2 class="hi">Fünf Orte, mehr nicht</h2><ul>
   <li><b>Heute:</b> Dein nächster Schritt und die Abendreflexion.</li><li><b>Anleitung:</b> Deine Gebrauchsanleitung. Sie wächst mit jedem Gespräch.</li>
   <li><b>Werkzeuge:</b> Modelle aus dem Coaching, zum Ausprobieren in Deinem Tempo.</li><li><b>Weg:</b> Was wir besprochen haben und wie sich Deine Skala bewegt.</li><li><b>Sascha:</b> Nachrichten an mich, auch als Sprachnachricht.</li></ul>
-  <p class="mute">Oben rechts machst Du die Schrift größer.</p>${dots}<div class="row"><button data-act="onb" data-v="2">Weiter</button><button class="plain" data-act="onb" data-v="0">Zurück</button></div></div>`;
+  <p class="mute">Oben rechts machst Du die Schrift größer. Eine Erinnerung gibt es nur, wenn Du sie unter „Heute“ selbst einschaltest.</p>${dots}<div class="row"><button data-act="onb" data-v="2">Weiter</button><button class="plain" data-act="onb" data-v="0">Zurück</button></div></div>`;
  return `<div class="onb"><span class="eb">Deine Gedanken gehören Dir</span><h2 class="hi">Was mit Deinen Daten passiert</h2>
   <p>Was Du hier schreibst, sehe ich nur, wenn Du es ausdrücklich teilst.</p>
   <p>Deine Firma sieht nur, wie viele Sitzungen insgesamt genutzt wurden. Namen, Themen und Inhalte sieht sie nie.</p>
@@ -520,6 +525,16 @@ function onboarding(c){const i=S.onb[S.kid],dots=`<div class="dots">${[0,1,2].ma
   ${chk('onbok','Verstanden. Ich entscheide, was ich teile.')}${dots}<div class="row"><button data-act="onb-done">Los geht es</button><button class="plain" data-act="onb" data-v="1">Zurück</button></div></div>`}
 
 /* ---------- Klient: Heute ---------- */
+function remForm(c){const r=c.rem,on=fv('rm_on',String(r.on))==='true',t=fv('rm_t',r.t),d=fv('rm_d',r.days);
+ const opt=(id,v,cur,l)=>`<button class="chip" data-act="fset" data-v="${id}|${v}" ${P(cur===v)}>${l}</button>`;
+ return `<button class="back" data-act="rem-close">← Zurück</button><span class="eb">Erinnerung</span><h2 class="hi">Ein leiser Anstoß am Abend</h2>
+ <p>Wenn Du magst, erinnert Dich der Begleiter an Deine Abendreflexion. Du bestimmst, ob, wann und wie oft. Sascha sieht nicht, ob Du sie eingeschaltet hast.</p>
+ <div class="row pill" style="margin:6px 0 18px">${opt('rm_on','true',String(on),'Eingeschaltet')}${opt('rm_on','false',String(on),'Aus')}</div>
+ ${on?`<label class="fl">Um wie viel Uhr?</label><div class="row pill" style="margin-top:4px;flex-wrap:wrap">${['19:00','20:30','21:30','22:00'].map(x=>opt('rm_t',x,t,x)).join('')}</div>
+ <label class="fl" style="margin-top:16px">An welchen Tagen?</label><div class="row pill" style="margin-top:4px;flex-wrap:wrap">${opt('rm_d','werktags',d,'Werktags')}${opt('rm_d','täglich',d,'Jeden Tag')}${opt('rm_d','sitzung',d,'Nur am Abend nach einer Sitzung')}</div>
+ <span class="eb" style="margin-top:22px">So sieht sie aus</span><div class="notif"><span class="ni">${sig(22)}</span><div><small>fokusMensch · ${esc(t)}</small><p>Magst Du kurz auf Deinen Tag schauen? Fünf Minuten, oder einfach nicht.</p></div></div>
+ <p class="mute" style="font-size:14px">Kein Zähler, keine Serie, kein zweites Nachhaken. Lässt Du sie liegen, ist das auch eine Antwort.</p>`:''}
+ <div class="row" style="margin-top:18px"><button data-act="rem-save">Speichern</button></div>`}
 function reflForm(c){const q=QS[c.lastTool]||QS.none;
  return `<button class="back" data-act="refl-cancel">← Zurück</button><span class="eb">Abendreflexion</span><h2 class="hi">Wie war Dein Tag</h2>
   <p class="mute">Die Fragen passen zu unserem letzten Gespräch${c.sessions.length?': '+esc(c.sessions[c.sessions.length-1].title):''}.</p>
@@ -545,6 +560,7 @@ function kSitz(c){const x=c.sessions[S.sess];
 function heute(c){
  if(S.reflOpen)return reflForm(c);
  if(S.reqOpen)return reqForm(c);
+ if(S.remOpen)return remForm(c);
  const open=c.guide.filter(g=>g.st==='open'||g.st==='frage').length,os=c.sessions.findIndex(x=>x.open&&!x.later),last=[...c.msgs].reverse().find(m=>m.f==='c'),sc=c.scale,cur=sc.length?sc[sc.length-1][1]:null,prev=sc.length>1?sc[sc.length-2][1]:null;
  const as=c.assigned.filter(a=>!a.done),rq=c.req[c.req.length-1],kev=c.org==='nordlicht',done=c.refl.some(r=>r.d===TODAY);
  /* Was heute dran ist: genau eine Sache, in dieser Reihenfolge */
@@ -565,7 +581,7 @@ function heute(c){
  if(last)L.push(`<button class="li link" data-act="ktab" data-v="nachr"><small>Von Sascha · ${esc(last.d)}</small><p>${last.voice?'Sprachnachricht, '+esc(last.voice):esc(last.t.length>70?last.t.slice(0,last.t.lastIndexOf(' ',68))+' …':last.t)}</p><span class="go">→</span></button>`);
  if(kev&&!done&&main.indexOf('req-open')<0)L.push(`<button class="li link" data-act="req-open"><small>Sparring</small><p>Eine Sitzung anfragen</p><span class="go">→</span></button>`);
  return `<h2 class="hi">Guten Abend, ${fn(c)}</h2>${S.flash?`<p class="flash">${esc(S.flash)}</p>`:''}${main}
- <div class="quiet">${L.join('')}</div><p class="mute nx">Nächste Sitzung: ${esc(c.next)}</p>`}
+ <div class="quiet">${L.join('')}</div><p class="mute nx">Nächste Sitzung: ${esc(c.next)}</p>${kev?'':`<button class="plain remlink" data-act="rem-open">Erinnerung: ${c.rem.on?`${esc(c.rem.t)} Uhr, ${c.rem.days==='sitzung'?'nach Sitzungen':esc(c.rem.days)}`:'aus'} · ändern</button>`}`}
 
 /* ---------- Klient: Anleitung ---------- */
 function gForm(g){const neu=!g;
@@ -850,6 +866,10 @@ const act={
  amode:v=>{S.amode=v;S.copied='';return 0},aud:v=>{S.aud=v;S.copied=''},
  sc:v=>{const [k,n]=v.split('|');S.f[k]=+n},
  fset:v=>{const i=v.indexOf('|'),k=v.slice(0,i),x=v.slice(i+1);S.f[k]=/^\d+$/.test(x)&&k==='g_st'?+x:x;if(k==='g_st')return 0},
+ 'rem-open':()=>{S.remOpen=true;S.flash='';clr('rm_');return 0},
+ 'rem-close':()=>{S.remOpen=false;clr('rm_');return 0},
+ 'rem-save':()=>{const c=K(),r=c.rem;if(S.f.rm_on!==undefined)r.on=S.f.rm_on==='true';if(S.f.rm_t)r.t=S.f.rm_t;if(S.f.rm_d)r.days=S.f.rm_d;S.remOpen=false;clr('rm_');
+  S.flash=r.on?`Erinnerung eingeschaltet: ${r.t} Uhr, ${r.days==='sitzung'?'nur nach Sitzungen':r.days}. Ausschalten geht jederzeit hier unten.`:'Erinnerung ist aus.';return 0},
  'refl-open':()=>{S.reflOpen=true;S.flash='';return 0},
  'refl-cancel':()=>{S.reflOpen=false;return 0},
  'refl-save':()=>{const c=K(),q=QS[c.lastTool]||QS.none,a=[0,1,2].map(i=>val('r'+i)),s=+S.f.rs||0;
@@ -925,7 +945,7 @@ document.addEventListener('input',e=>{const t=e.target;
 document.addEventListener('change',e=>{const t=e.target;if(t.type==='range'&&/^(t_|lr_)/.test(t.id)){capture();render(1)}
  if(t.type==='radio'&&t.name==='nx'){['termin','offen','ende'].forEach(v=>S.f['nx-'+v]=(t.value===v))}});
 window.claude?.hot?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.v===6)S=d;render(0)};
+const start=d=>{if(d&&d.v===7)S=d;render(0)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
