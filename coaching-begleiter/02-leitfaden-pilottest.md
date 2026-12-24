@@ -18,7 +18,17 @@ Ein Punkt verdient Aufmerksamkeit: Du bist ihr Coach. Wer seinen Coach mag, sagt
 
 > „Ich habe das gebaut, und ich will wissen, wo es hakt. Wenn Du irgendwo nicht weiterkommst, ist das ein Fehler im Tool, und den suche ich. Du kannst hier nichts falsch machen. Sag laut, was Dir durch den Kopf geht, auch wenn es nur ‚hä?‘ ist.“
 
-Wenn du merkst, dass die Nähe zu groß ist, kann eine dritte Person den Test begleiten. Du liest dann nur die Notizen.
+Du begleitest den Test selbst. Das hat einen Vorteil, den keine fremde Person hätte: Du kennst die drei, ihre Themen und ihre Art zu zögern. Damit dir trotzdem die unbequemen Hinweise nicht entgehen, helfen vier Dinge.
+
+Setz dich neben die Person, nicht gegenüber. Gegenüber wird der Test zum Gespräch, und im Gespräch schaut sie dich an statt aufs Handy. Von der Seite siehst du den Bildschirm und sie spricht eher mit dem Tool als mit dir.
+
+Frag zuerst nach Schwächen, dann nach Gutem. Wer zuerst gelobt hat, nimmt danach ungern etwas zurück.
+
+Frag über andere statt über sie selbst. „Was würde eine Kollegin von Dir hier umständlich finden?“ ist leichter zu beantworten als „Was findest Du umständlich?“, und die Antwort ist fast immer die eigene.
+
+Schließ mit deiner Rolle ab, bevor die Fragen kommen. Ein Satz wie „Für die nächsten Minuten bin ich der, der das Ding repariert“ macht deutlich, dass Kritik hier niemanden kränkt.
+
+Achte außerdem auf die Grenze zum Coaching. Wenn jemand bei der Abendreflexion plötzlich etwas Echtes und Persönliches schreibt, gehört das nicht in den Test. Würdige es kurz und nimm es in eure nächste Sitzung mit, statt jetzt darauf einzugehen.
 
 Und noch ein Satz zur Rolle: Im Prototyp heißt die Person Jana. Bitte die Testperson, sich vorzustellen, es wäre ihr eigener Begleiter mit ihren eigenen Themen.
 
@@ -70,6 +80,31 @@ Schreib nach jedem Test fünf Minuten lang auf, was dir aufgefallen ist, solange
 Wenn alle drei durch sind, sortiere die Beobachtungen nach einer einfachen Regel. Was zwei oder drei Personen betrifft, wird geändert, bevor der Alltagstest beginnt. Was nur eine Person betrifft, wird notiert und beobachtet. Wünsche nach neuen Funktionen kommen auf eine eigene Liste und warten. In einem Pilot mit drei Menschen sagt ein einzelner Wunsch noch wenig, eine gemeinsame Stolperstelle dagegen viel.
 
 Schick mir die Notizen, dann baue ich die Änderungen ein.
+
+## Dein Notizzettel pro Person
+
+Druck ihn dreimal aus oder leg ihn als Notiz an. Fülle ihn während des Tests nur stichwortartig, den Rest direkt danach.
+
+```
+Person:                                Datum:
+
+Erster Eindruck (Aufgabe 1), wörtlich:
+
+Aufgabe 1  ohne Hilfe / mit Hilfe   Stelle:
+Aufgabe 2  ohne Hilfe / mit Hilfe   Stelle:          geteilt? ja / nein / unbewusst
+Aufgabe 3  ohne Hilfe / mit Hilfe   Stelle:          gewählt: übernehmen / eigene Worte / beiseite
+Aufgabe 4  ohne Hilfe / mit Hilfe   Stelle:          bei Mini-GROW gelandet? ja / nein
+Aufgabe 5  ohne Hilfe / mit Hilfe   Stelle:          lieber Telefon? ja / nein
+Aufgabe 6  ohne Hilfe / mit Hilfe   Stelle:          Erinnerung: an / aus, weil:
+
+Sätze, die hängen geblieben sind:
+
+Frage 1, nutzen / liegen lassen:
+Frage 2, beobachtet gefühlt:
+Frage 3, Skala:     weil:                ein Punkt mehr wäre:
+
+Mein Eindruck in einem Satz:
+```
 
 ## Ausblick auf den Alltagstest
 
