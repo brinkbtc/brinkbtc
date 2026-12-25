@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿Hablamos? Claude kennenlernen</title>
-<meta name="claude:search" content="Interaktiver Lernpfad auf Deutsch für Lehrende im Fach Spanisch, die mit Claude arbeiten wollen. In sechs Stationen verteilt man Aufgaben, baut Prompts, prüft eine Textkorrektur, klärt Datenschutz, führt ein Gespräch mit Claude und nimmt ein Logbuch mit. Granatrot mit großen spanischen Fragezeichen. Auch: KI-Kurs, Tutorial, Workshop.">
+<meta name="claude:search" content="Interaktiver Lernpfad auf Deutsch für Lehrende im Fach Spanisch, die mit Claude arbeiten wollen. In sechs Stationen nutzt man fertige Prompts, prüft eine Textkorrektur, klärt Datenschutz, rechnet die Zeitersparnis durch, führt ein Gespräch mit Claude und nimmt ein Logbuch mit. Granatrot mit großen spanischen Fragezeichen. Auch: KI-Kurs, Tutorial, Workshop.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d11);--ink:light-dark(#2a0d14,#fbe9e4);--soft:light-dark(#ffe4dc,#35161d);--red:light-dark(#a8102c,#8d0f27);--link:light-dark(#a8102c,#ff9d92);--line:light-dark(#d9b3ab,#6b3a43);--mute:light-dark(#6d4650,#d3aeac);--sun:#ffc83d;--ok:light-dark(#0b6b66,#6fd6cd);--field:light-dark(#fff,#241116)}
@@ -19,7 +19,7 @@ button{min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-ra
 button:hover{border-color:var(--link)}button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
-textarea,input[type=text],select{width:100%;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--field)}
+textarea,input[type=text],input[type=number],select{width:100%;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--field)}
 textarea{resize:vertical;line-height:1.45}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* Kopf */
@@ -46,6 +46,7 @@ nav a.done b::after{content:" ✓"}
 /* Aufgaben */
 .task{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:8px 24px;padding:16px 0;border-top:1.5px solid var(--line);align-items:center}
 .task strong{font-size:19px}.task .row{gap:6px}.task button{padding:6px 14px}.task p{grid-column:1/-1;margin:0;color:var(--mute)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 24px;align-items:end}.calc p{margin:0}.calc label{font-weight:700}#calcOut b{font:800 30px/1.2 Alegreya,serif;display:block}
 /* Antworten */
 .out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:18px 20px;overflow-wrap:anywhere}
 .out.big{border-start-end-radius:0;background:var(--field);border:2px solid var(--link)}
@@ -72,20 +73,22 @@ nav a.done b::after{content:" ✓"}
 <header id="hero" class="band"><div class="in">
 <div class="mark" aria-hidden="true"><span>¿</span><small>Du fängst an</small></div>
 <div><h1>¿Hablamos?</h1>
-<p>Im Spanischen kündigt sich die Frage an, bevor sie gestellt ist. So funktioniert auch gute Arbeit mit Claude. Sechs kurze Stationen, an deinen eigenen Aufgaben. Womit fangen wir an: Was frisst bei dir gerade die meiste Zeit?</p>
-<div class="row" id="pain"></div><p class="reply" id="painReply" aria-live="polite"></p>
+<p>Im Spanischen kündigt sich die Frage an, bevor sie gestellt ist. So funktioniert auch gute Arbeit mit Claude. Wenig Zeit? Für heute reichen die ersten beiden Stationen. Such dir eine Aufgabe aus, die ohnehin ansteht: Was frisst bei dir gerade die meiste Zeit?</p>
+<div class="row" id="pain"></div><p class="reply" id="painReply" aria-live="polite"></p><button id="jump" hidden>Zum fertigen Auftrag</button>
 </div>
 <div class="mark" aria-hidden="true">?<small>Claude fragt zurück</small></div>
 </div></header>
 <nav aria-label="Stationen"><div id="nav"></div></nav>
 <main class="band"><div class="in">
 
-<section id="repartir"><h2>Repartir: Wer macht was?</h2>
-<p class="lead">Die erste Entscheidung fällt, bevor du etwas tippst: Was gibst du ab, was macht ihr zusammen, was bleibt bei dir? Entscheide nach Bauchgefühl. Danach bekommst du eine zweite Meinung.</p>
+<section id="repartir"><h2>Repartir: Was lohnt sich abzugeben?</h2>
+<p class="lead">KI spart nicht automatisch Zeit, denn Beauftragen und Prüfen kosten auch welche. Rechne es für eine deiner Aufgaben durch. Die Zahlen sind Beispiele, trag deine eigenen ein.</p>
+<div class="calc"><p><label for="k_a">Minuten bisher</label><input type="number" id="k_a" min="0" max="999" inputmode="numeric"></p><p><label for="k_b">Minuten mit Claude, samt Prüfen</label><input type="number" id="k_b" min="0" max="999" inputmode="numeric"></p><p><label for="k_n">Wie oft im Semester</label><input type="number" id="k_n" min="0" max="999" inputmode="numeric"></p></div><div class="note" id="calcOut" aria-live="polite"></div>
+<h3 style="margin:36px 0 8px">Wer macht was?</h3><p>Was gibst du ab, was macht ihr zusammen, was bleibt bei dir? Entscheide nach Bauchgefühl. Danach bekommst du eine zweite Meinung.</p>
 <div id="tasks"></div><div class="note" id="taskSum" aria-live="polite"></div></section>
 
 <section id="encargar" hidden><h2>Encargar: Vom Zuruf zum Auftrag</h2>
-<p class="lead">Stell dir eine kluge neue Hilfskraft vor. Sie ist belesen und schnell, kennt aber weder dich noch deinen Kurs. Was müsste sie wissen? Schalte die Bausteine an und ab und schau, wie sich der Auftrag verändert.</p>
+<p class="lead">Stell dir eine kluge neue Hilfskraft vor. Sie ist belesen und schnell, kennt aber weder dich noch deinen Kurs. Was müsste sie wissen? Der Auftrag unten ist fertig. Schalte einzelne Bausteine ab, um zu sehen, was sie beitragen, oder ändere den Text für deinen Kurs. Namen und Arbeiten von Studierenden bitte draußen lassen.</p>
 <label for="scene"><b>Aufgabe</b></label><select id="scene" style="margin:6px 0 24px"></select>
 <div class="two"><div><h3>Bausteine</h3><div id="blocks" style="margin-top:12px"></div></div>
 <div><h3>Dein Auftrag</h3><textarea id="prompt" rows="15" aria-label="Dein Auftrag" style="margin:12px 0"></textarea>
@@ -95,7 +98,8 @@ nav a.done b::after{content:" ✓"}
 <div><h3>Auftrag</h3><p style="margin-top:8px">Dieselbe Aufgabe, mit deinen Bausteinen.</p><div class="out big" id="strongO" aria-live="polite"></div></div></div>
 <p class="small" id="demoNote" style="margin-top:12px"></p>
 <h3 style="margin-top:28px">Die erste Antwort ist ein Entwurf</h3><p style="margin-top:8px">Jetzt beginnt das Gespräch. Diese Nachfragen helfen fast immer:</p>
-<div class="row" id="moves"></div><div class="chat" id="moveChat" aria-live="polite"></div></section>
+<div class="row" id="moves"></div><div class="chat" id="moveChat" aria-live="polite"></div>
+<div class="note"><h3>Keine Zeit mehr?</h3><p style="margin-top:8px">Dann kopiere den Auftrag und nimm ihn mit in deine nächste Vorbereitung. Dein Stand bleibt in diesem Browser gespeichert. Wenn du noch einen Moment hast: In der nächsten Station erwischst du die KI beim Fehler.</p></div></section>
 
 <section id="comprobar" hidden><h2>Comprobar: Du bist die Instanz</h2>
 <p class="lead">Ein Lernendentext, Niveau B1, geschrieben nach einem Aufenthalt in Montevideo. Die KI hat acht Stellen korrigiert. Vier Korrekturen stimmen, vier nicht. Tippe sie an und urteile.</p>
@@ -141,11 +145,11 @@ nav a.done b::after{content:" ✓"}
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ST=[['repartir','Repartir','Aufgaben verteilen'],['encargar','Encargar','Gut beauftragen'],['comprobar','Comprobar','Ergebnisse prüfen'],['proteger','Proteger','Daten schützen'],['dialogar','Dialogar','Möglichkeiten finden'],['llevarse','Llevarse','Mitnehmen']];
-const PAIN=[['ueb','Übungen und Material','Dankbarer Einstieg: Du erkennst sofort, ob eine Übung taugt. In Station 2 liegt der passende Auftrag schon bereit.'],['kor','Texte korrigieren','Verständlich, und zugleich heikel. Station 3 zeigt, wo KI danebenliegt, Station 4, warum Arbeiten von Studierenden nicht einfach hochgeladen werden.'],['sem','Seminare planen','Hier ist Claude als Gegenüber stark: Varianten durchspielen, Einwände hören. Der passende Auftrag wartet in Station 2.'],['for','Forschung und Literatur','Gut zum Schärfen und Strukturieren. Bei Quellenangaben ist Misstrauen Pflicht, denn sie können erfunden sein.'],['adm','Mails und Verwaltung','Der unspektakulärste Bereich, oft mit der schnellsten Entlastung. Wichtig: Namen vorher raus.']];
+const ST=[['encargar','Encargar','Gut beauftragen'],['comprobar','Comprobar','Ergebnisse prüfen'],['proteger','Proteger','Daten schützen'],['repartir','Repartir','Was lohnt sich?'],['dialogar','Dialogar','Möglichkeiten finden'],['llevarse','Llevarse','Mitnehmen']];
+const PAIN=[['ueb','Übungen und Material','Dankbarer Einstieg: Du erkennst sofort, ob eine Übung taugt. Der passende Auftrag liegt schon bereit.'],['kor','Texte korrigieren','Verständlich, und zugleich heikel. Station 2 zeigt, wo KI danebenliegt, Station 3, warum Arbeiten von Studierenden nicht einfach hochgeladen werden.'],['sem','Seminare planen','Hier ist Claude als Gegenüber stark: Varianten durchspielen, Einwände hören. Der passende Auftrag liegt schon bereit.'],['for','Forschung und Literatur','Gut zum Schärfen und Strukturieren. Bei Quellenangaben ist Misstrauen Pflicht, denn sie können erfunden sein.'],['adm','Mails und Verwaltung','Der unspektakulärste Bereich, oft mit der schnellsten Entlastung. Wichtig: Namen vorher raus.']];
 const WHO=['Claude','Gemeinsam','Ich'];
 const TASKS=[['Lückentext zum indefinido erstellen',0,'Klar umrissen und schnell geprüft. Gute Aufgabe zum Abgeben, der letzte Blick bleibt deiner.'],
-['Eine Hausarbeit benoten',2,'Das Urteil ist deine Prüfungsverantwortung. Dazu kommt das Urheberrecht der Studierenden, siehe Station 4.'],
+['Eine Hausarbeit benoten',2,'Das Urteil ist deine Prüfungsverantwortung. Dazu kommt das Urheberrecht der Studierenden, siehe Station 3.'],
 ['Seminarplan für ein neues Thema',1,'Allein entsteht hier schnell Durchschnitt. Im Hin und Her bekommst du Varianten, an denen du deine eigene Linie schärfst.'],
 ['Terminmail an den Kurs formulieren',0,'Routine, geringes Risiko. Kurz lesen, senden.'],
 ['Forschungsliteratur zusammenstellen',1,'Suchbegriffe und Fragestellungen: gern zusammen. Jede Quelle prüfst du im Katalog, denn KI kann Titel erfinden.'],
@@ -194,10 +198,10 @@ const IDEAS=[
 const COURSE=[['niv','Kurs und Niveau','z. B. Sprachkurs B1, 25 Studierende'],['vari','Varietät des Spanischen','z. B. offen für alle, Beispiele aus dem Río-de-la-Plata-Raum'],['werk','Lehrwerk oder Schwerpunkte','z. B. viel Mündliches, Grammatik über Texte'],['ton','Wie soll Claude mit dir reden?','z. B. knapp, auf Deutsch, gern mit Widerspruch']];
 const PLAN=['Trainingseinstellung prüfen und ein Projekt für einen Kurs anlegen','Eine Aufgabe, die ohnehin ansteht, mit einem vollständigen Auftrag erledigen','Bei derselben Aufgabe zweimal nachhaken und einmal Widerspruch einfordern','Bilanz ziehen: Was wurde besser, was nur schneller, was mache ich wieder selbst?'];
 const HELLO='¡Hola! Ich bin Claude. Bevor ich dir etwas vorschlage, möchte ich verstehen, wie du arbeitest. Denk an die letzte Arbeitswoche: Bei welcher Aufgabe hast du gedacht, das müsste doch leichter gehen?';
-const RULES=`Du führst auf Deutsch, per Du, ein Kennenlerngespräch mit einer Person, die an einer deutschen Universität Spanisch lehrt und mit KI kaum Erfahrung hat. Ziel: gemeinsam herausfinden, wobei Claude im Alltag wirklich hilft.
+const RULES=`Du führst auf Deutsch, per Du, ein Kennenlerngespräch mit einer Person, die an einer deutschen Universität Spanisch lehrt und mit KI kaum Erfahrung hat. Die Person hat wenig Zeit und eine gesunde Portion Skepsis: Komm schnell zum Punkt, nimm Einwände ernst, statt sie wegzureden, und nenne den Prüfaufwand ehrlich mit. Ziel: gemeinsam herausfinden, wobei Claude im Alltag wirklich hilft.
 Regeln: Höchstens 70 Wörter. Greife etwas Konkretes aus der letzten Antwort auf, dann genau eine offene Frage. Frage nach dem Bedürfnis hinter der Aufgabe, nach Maßstäben und danach, was die Person selbst behalten will. Kein Lob, keine Floskeln, keine Aufzählungen, kein Markdown. Wenn etwas ohne KI besser geht, sag es. Prüfungsleistungen und personenbezogene Daten Dritter gehören nicht in den Chat; weise darauf hin, wenn es dazu kommt. Erfinde keine Regeln der Universität und keine Literatur. Schließe nicht vom Namen oder Text auf das Geschlecht der Person. Nach etwa drei Antworten kannst du anbieten, Vorschläge zu machen (Knopf «Mach mir drei Vorschläge»).`;
 
-const KEY='hablamos-v1',fresh=()=>({pain:'',tasks:{},scene:'ueb',on:[0,1],edited:null,judge:{},miss:null,cases:{},chat:[],own:[],saved:[],course:{},plan:{},seen:{},say:''});
+const KEY='hablamos-v2',fresh=()=>({pain:'',tasks:{},scene:'ueb',on:[0,1,2,3,4,5],edited:null,judge:{},miss:null,cases:{},chat:[],own:[],saved:[],course:{},plan:{},calc:{a:45,b:20,n:10},seen:{},say:''});
 let S=fresh(),sample=null,cur=0,seg=0,filt='',ctl=null,runs={},runTok=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const press=(l,on,a='')=>`<button aria-pressed="${!!on}" ${a}>${esc(l)}</button>`;
@@ -206,12 +210,14 @@ const ERR={rate_limited:'Gerade sind zu viele Anfragen unterwegs oder dein Konti
 const err=e=>{if(/not_granted|sampling_disabled|not_declared|capability/.test(e?.code)){sample=null;live()}return ERR[e?.code]||'Das hat nicht geklappt. Versuch es bitte noch einmal.'};
 async function copy(b,t){const o=b.dataset.l||(b.dataset.l=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Kopiert'}catch{b.textContent='Kopieren blockiert, bitte markieren'}setTimeout(()=>b.textContent=o,1800)}
 
-function hero(){$('pain').innerHTML=PAIN.map(p=>press(p[1],S.pain===p[0],`data-p="${p[0]}"`)).join('');$('painReply').textContent=PAIN.find(p=>p[0]===S.pain)?.[2]||''}
+function hero(){$('pain').innerHTML=PAIN.map(p=>press(p[1],S.pain===p[0],`data-p="${p[0]}"`)).join('');$('painReply').textContent=PAIN.find(p=>p[0]===S.pain)?.[2]||'';$('jump').hidden=!S.pain}
 function tasks(focus){$('tasks').innerHTML=TASKS.map((t,i)=>{const v=S.tasks[i];return `<div class="task"><strong>${t[0]}</strong><div class="row" role="group" aria-label="${t[0]}">${WHO.map((w,k)=>press(w,v===k,`data-t="${i}" data-k="${k}"`)).join('')}</div>${v==null?'':`<p><b>${v===t[1]?'Sehe ich auch so.':'Ich würde sagen: '+WHO[t[1]]+'.'}</b> ${t[2]}</p>`}</div>`}).join('');
 const n=Object.keys(S.tasks).length,c=k=>Object.values(S.tasks).filter(v=>v===k).length;
 $('taskSum').innerHTML=n<TASKS.length?`<p>${n} von ${TASKS.length} entschieden.</p>`:`<h3>Deine Aufteilung: ${c(0)} an Claude, ${c(1)} gemeinsam, ${c(2)} bei dir</h3><p style="margin-top:8px">${c(2)>4?'Du behältst viel bei dir. Welche dieser Aufgaben hältst du aus Überzeugung fest, und welche aus Gewohnheit?':c(0)>4?'Du gibst gern ab. Woran würdest du merken, dass dir dabei etwas verloren geht, das du eigentlich magst?':c(1)>5?'Fast alles im Dialog. Das ist oft klug, kostet aber auch Zeit. Welche Aufgabe wäre auch ohne dich gut genug?':'Eine ausgewogene Mischung. Welche der gemeinsamen Aufgaben würdest du als erste ausprobieren?'}</p>`}
 const build=()=>SC[S.scene].b.filter((_,i)=>S.on.includes(i)).map(b=>b[1]).join('\n\n');
 const text=()=>S.edited??build();
+function calc(){const c=S.calc,m=(c.a-c.b)*c.n,h=(Math.abs(m)/60).toLocaleString('de-DE',{maximumFractionDigits:1});
+$('calcOut').innerHTML=m>0?`<b>${h} Stunden gewonnen im Semester</b><p>Die Rechnung gilt nur, wenn das Ergebnis deinen Maßstab hält. Miss beim ersten Mal ehrlich mit, auch die Prüfzeit. Der Anfang dauert meist länger.</p>`:m<0?`<b>${h} Stunden draufgezahlt im Semester</b><p>Dann mach es weiter selbst, es sei denn, das Ergebnis wird deutlich besser.</p>`:'<b>Kein Unterschied</b><p>Lohnt sich nur, wenn das Ergebnis besser wird.</p>'}
 function encargo(){const s=SC[S.scene];$('scene').innerHTML=Object.entries(SC).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');$('scene').value=S.scene;
 $('blocks').innerHTML=s.b.map((b,i)=>`<div class="block"><label for="b${i}"><input type="checkbox" id="b${i}" ${S.on.includes(i)?'checked':''}><span><b>${b[0]}</b><small>${b[2]}</small></span></label></div>`).join('');
 $('prompt').value=text();$('weakP').textContent='„'+s.w+'“';outs()}
@@ -242,7 +248,7 @@ function show(scroll){const i=ST.findIndex(s=>'#'+s[0]===location.hash);cur=i<0?
 const a=document.querySelector('nav a[aria-current]'),b=$('nav');b.scrollLeft=a.offsetLeft-b.offsetLeft-20;if(scroll)document.querySelector('main').scrollIntoView()}
 function live(){const on=!!sample;$('run').hidden=!on;$('chatLive').hidden=!on;$('chatOff').hidden=on||!settled}
 let settled=false;
-function all(){hero();tasks();encargo();ltext();cases();chat();ideas();course();$('say').value=S.say||'';live()}
+function all(){for(const k of 'abn')$('k_'+k).value=S.calc[k];calc();hero();tasks();encargo();ltext();cases();chat();ideas();course();$('say').value=S.say||'';live()}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let sel;
 if(d.p){S.pain=d.p;S.scene=d.p;S.edited=null;hero();encargo();sel=`[data-p=${d.p}]`}
@@ -260,6 +266,7 @@ $('scene').onchange=e=>{S.scene=e.target.value;S.edited=null;$('moveChat').textC
 $('blocks').onchange=()=>{S.on=[0,1,2,3,4,5].filter(i=>$('b'+i).checked);S.edited=null;$('prompt').value=build();save()};
 $('prompt').oninput=e=>{S.edited=e.target.value;save()};
 $('course').oninput=e=>{S.course[e.target.id.slice(2)]=e.target.value;logb();save()};
+for(const k of 'abn')$('k_'+k).oninput=e=>{S.calc[k]=Math.min(999,Math.max(0,+e.target.value||0));calc();save()};
 $('plan').onchange=e=>{S.plan[e.target.id.slice(1)]=e.target.checked;logb();save()};
 $('say').oninput=e=>{S.say=e.target.value;save()};
 $('say').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))say()};
@@ -283,6 +290,7 @@ $('suggest').onclick=async()=>{if(ctl)return;ctl=new AbortController();const my=
 try{const v=await sample.json(hist([{role:'user',content:'Mach mir jetzt genau drei Vorschläge, die sich aus unserem Gespräch ergeben: einen für diese Woche, einen zum Ausprobieren, einen mutigen. Antworte nur mit einem JSON-Array aus Objekten: {"t": kurzer Titel, "n": Nutzen für mich in ein bis zwei Sätzen mit Bezug auf etwas, das ich gesagt habe, "p": fertiger Auftrag zum Kopieren, 40 bis 90 Wörter, "c": was ich am Ergebnis selbst prüfen muss, ein Satz}. Deutsch, kein Markdown.'}]),{cache:false,signal:my.signal});
 if(ctl!==my)return;const l=(Array.isArray(v)?v:[]).filter(d=>d&&d.t&&d.p).slice(0,3).map(d=>({t:String(d.t),n:String(d.n||''),p:String(d.p),c:String(d.c||'')}));if(l.length){S.own=l;ideas()}else msg='Daraus wurde keine brauchbare Liste. Versuch es noch einmal.'}catch(e){msg=err(e)}
 if(ctl!==my)return;done(my);$('chatHint').textContent=msg||'Deine Vorschläge stehen direkt hier drunter.'};
+$('jump').onclick=()=>{if(cur)location.hash='encargar';else document.querySelector('main').scrollIntoView()};
 $('prev').onclick=()=>location.hash=ST[cur-1][0];$('fwd').onclick=()=>location.hash=ST[(cur+1)%6][0];
 addEventListener('hashchange',()=>show(true));
 function start(d){try{const l=JSON.parse(localStorage.getItem(KEY));if(l)S={...fresh(),...l}}catch{}if(d&&d.tasks)S={...fresh(),...d};all();show(false)}
