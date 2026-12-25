@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Hablamos? Claude kennenlernen</title>
+<meta name="claude:search" content="Interaktiver Lernpfad auf Deutsch für Lehrende im Fach Spanisch, die mit Claude arbeiten wollen. In sechs Stationen verteilt man Aufgaben, baut Prompts, prüft eine Textkorrektur, klärt Datenschutz, führt ein Gespräch mit Claude und nimmt ein Logbuch mit. Granatrot mit großen spanischen Fragezeichen. Auch: KI-Kurs, Tutorial, Workshop.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d11);--ink:light-dark(#2a0d14,#fbe9e4);--soft:light-dark(#ffe4dc,#35161d);--red:light-dark(#a8102c,#8d0f27);--link:light-dark(#a8102c,#ff9d92);--line:light-dark(#d9b3ab,#6b3a43);--mute:light-dark(#6d4650,#d3aeac);--sun:#ffc83d;--ok:light-dark(#0b6b66,#6fd6cd);--field:light-dark(#fff,#241116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Alegreya Sans",Candara,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}h3{font-size:23px;line-height:1.2}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--link)}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-radius:22px;background:var(--field);cursor:pointer;text-align:start;line-height:1.25}
+button:hover{border-color:var(--link)}button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+textarea,input[type=text],select{width:100%;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--field)}
+textarea{resize:vertical;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* Kopf */
+#hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);align-items:center;gap:16px}
+.mark{font:800 clamp(170px,31vw,440px)/.8 Alegreya,Georgia,serif;color:#ff8f80;text-align:center;user-select:none}
+.mark:first-child span{display:block;transform:translateY(-.2em)}.mark+div+.mark{color:var(--sun)}
+.mark small{display:block;font:700 17px/1.3 "Alegreya Sans",sans-serif;color:#fff;margin-top:22px}
+h1{font-size:clamp(40px,6vw,68px)}#hero p{font-size:19px;margin:14px 0 18px}
+#hero button{background:#fff;color:#2a0d14;border-color:#fff}#hero button[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
+#hero .reply{min-height:58px;margin:18px 0}
+/* Navigation */
+main{scroll-margin-top:64px}
+nav{background:var(--soft);position:sticky;top:0;z-index:5}
+nav div{display:flex;overflow-x:auto;max-width:1212px;margin:auto;padding:0 16px}
+nav a{flex:1 0 auto;padding:10px 14px;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent;line-height:1.2;font-size:15px}
+nav b{display:block;font:800 19px/1.2 Alegreya,serif}nav a[aria-current]{background:var(--red);color:#fff}
+nav a.done b::after{content:" ✓"}
+.lead{font-size:20px;margin:14px 0 26px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,48px);align-items:start}
+.note{background:var(--soft);padding:18px 20px;border-radius:12px;margin:22px 0}.note p:last-child{margin:0}
+.small{font-size:15px;color:var(--mute)}
+.next{margin-top:36px;padding-top:20px;border-top:1.5px solid var(--line);justify-content:space-between}
+/* Aufgaben */
+.task{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:8px 24px;padding:16px 0;border-top:1.5px solid var(--line);align-items:center}
+.task strong{font-size:19px}.task .row{gap:6px}.task button{padding:6px 14px}.task p{grid-column:1/-1;margin:0;color:var(--mute)}
+/* Antworten */
+.out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:18px 20px;overflow-wrap:anywhere}
+.out.big{border-start-end-radius:0;background:var(--field);border:2px solid var(--link)}
+.block{padding:12px 0;border-top:1.5px solid var(--line)}.block label{display:flex;gap:12px;cursor:pointer;min-height:32px}
+.block input{width:22px;height:22px;accent-color:#a8102c;flex:none;margin:3px 0 0}.block small{display:block;color:var(--mute);font-size:15px}
+/* Korrektur */
+.text{font:500 clamp(20px,2.4vw,25px)/1.75 Alegreya,serif}
+.text button{all:unset;cursor:pointer;border-bottom:3px solid var(--link);background:var(--soft);padding:2px 4px;border-radius:4px 4px 0 0}
+.text button[aria-pressed=true]{background:var(--red);color:#fff}.text button.d{border-bottom-style:dotted}.text button:focus-visible{outline:3px solid var(--sun)}
+/* Gespräch */
+.chat{display:grid;gap:12px;margin:18px 0}
+.msg{max-width:min(88%,64ch);padding:14px 18px;border-radius:18px;white-space:pre-wrap;background:var(--soft);justify-self:start;border-end-start-radius:2px;overflow-wrap:anywhere}
+.msg.me{background:var(--red);color:#fff;justify-self:end;border-radius:18px;border-end-end-radius:2px}
+.send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:28px 36px;margin-top:20px}
+.idea{border-top:3px solid var(--link);padding-top:14px;display:flex;flex-direction:column;align-items:start;gap:8px}.idea p{margin:0}
+.idea details{width:100%}.idea summary,.src summary{cursor:pointer;font-weight:700;color:var(--link);min-height:32px}.idea .out{font-size:16px;margin:8px 0}
+.idea button{margin-top:auto}
+.src li{margin-bottom:8px}
+#log{background:var(--soft);border-radius:12px;padding:20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
+@media(max-width:760px){.two,.task{grid-template-columns:minmax(0,1fr)}
+#hero .in{grid-template-columns:repeat(2,minmax(0,1fr))}#hero .in>div:nth-child(2){grid-column:1/-1;grid-row:2}.mark{font-size:150px}.mark small{margin-top:10px;font-size:15px}.send{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header id="hero" class="band"><div class="in">
+<div class="mark" aria-hidden="true"><span>¿</span><small>Du fängst an</small></div>
+<div><h1>¿Hablamos?</h1>
+<p>Im Spanischen kündigt sich die Frage an, bevor sie gestellt ist. So funktioniert auch gute Arbeit mit Claude. Sechs kurze Stationen, an deinen eigenen Aufgaben. Womit fangen wir an: Was frisst bei dir gerade die meiste Zeit?</p>
+<div class="row" id="pain"></div><p class="reply" id="painReply" aria-live="polite"></p>
+</div>
+<div class="mark" aria-hidden="true">?<small>Claude fragt zurück</small></div>
+</div></header>
+<nav aria-label="Stationen"><div id="nav"></div></nav>
+<main class="band"><div class="in">
+
+<section id="repartir"><h2>Repartir: Wer macht was?</h2>
+<p class="lead">Die erste Entscheidung fällt, bevor du etwas tippst: Was gibst du ab, was macht ihr zusammen, was bleibt bei dir? Entscheide nach Bauchgefühl. Danach bekommst du eine zweite Meinung.</p>
+<div id="tasks"></div><div class="note" id="taskSum" aria-live="polite"></div></section>
+
+<section id="encargar" hidden><h2>Encargar: Vom Zuruf zum Auftrag</h2>
+<p class="lead">Stell dir eine kluge neue Hilfskraft vor. Sie ist belesen und schnell, kennt aber weder dich noch deinen Kurs. Was müsste sie wissen? Schalte die Bausteine an und ab und schau, wie sich der Auftrag verändert.</p>
+<label for="scene"><b>Aufgabe</b></label><select id="scene" style="margin:6px 0 24px"></select>
+<div class="two"><div><h3>Bausteine</h3><div id="blocks" style="margin-top:12px"></div></div>
+<div><h3>Dein Auftrag</h3><textarea id="prompt" rows="15" aria-label="Dein Auftrag" style="margin:12px 0"></textarea>
+<div class="row"><button class="go live" id="run">Beides live vergleichen</button><button id="copyPrompt">Auftrag kopieren</button></div>
+<p class="small" style="margin-top:10px">Du kannst im Text frei schreiben. Schaltest du danach einen Baustein um, wird er neu zusammengesetzt.</p></div></div>
+<div class="two" style="margin-top:32px"><div><h3>Zuruf</h3><p id="weakP" style="margin-top:8px"></p><div class="out" id="weakO" aria-live="polite"></div></div>
+<div><h3>Auftrag</h3><p style="margin-top:8px">Dieselbe Aufgabe, mit deinen Bausteinen.</p><div class="out big" id="strongO" aria-live="polite"></div></div></div>
+<p class="small" id="demoNote" style="margin-top:12px"></p>
+<h3 style="margin-top:28px">Die erste Antwort ist ein Entwurf</h3><p style="margin-top:8px">Jetzt beginnt das Gespräch. Diese Nachfragen helfen fast immer:</p>
+<div class="row" id="moves"></div><div class="chat" id="moveChat" aria-live="polite"></div></section>
+
+<section id="comprobar" hidden><h2>Comprobar: Du bist die Instanz</h2>
+<p class="lead">Ein Lernendentext, Niveau B1, geschrieben nach einem Aufenthalt in Montevideo. Die KI hat acht Stellen korrigiert. Vier Korrekturen stimmen, vier nicht. Tippe sie an und urteile.</p>
+<div class="two"><div class="text" id="ltext" lang="es"></div><div><div id="judge" class="note" style="margin:0" aria-live="polite"></div></div></div>
+<div id="missed" hidden style="margin-top:28px"><h3>Und was hat die KI übersehen?</h3><p style="margin-top:8px">Ein Fehler im Text blieb unmarkiert. Welcher Satz ist es?</p><div class="row" id="missOpts"></div><p id="missRes" style="margin-top:14px" aria-live="polite"></p></div>
+<div class="note"><h3>Das Muster ist belegt</h3><p style="margin-top:8px">Text und Korrekturen sind für diese Übung erfunden. Ihre Schwächen sind es nicht: Antoni Brosa Rodríguez hat ChatGPT und Claude an echten Lernendentexten geprüft. Grundlegende Fehler fanden beide zuverlässig, korrigierten aber auch Richtiges. In der Folgestudie bevorzugten zwei Claude-Versionen weiterhin peninsulares Spanisch. Getestet wurden Claude 3.7 und 4.0, neuere Modelle können anders abschneiden.</p>
+<p><b>Was daraus folgt:</b> Nenne die Varietät im Auftrag. Und lass dir zu jeder Korrektur sagen, ob es ein Fehler ist oder nur eine Vorliebe.</p></div></section>
+
+<section id="proteger" hidden><h2>Proteger: Was darf ins Chatfenster?</h2>
+<p class="lead">Sieben Fälle aus dem Unialltag. Entscheide erst selbst, dann erscheint die Einordnung. Sie hilft beim Denken, ersetzt aber keine Rechtsauskunft.</p>
+<div id="cases"></div>
+<div class="two" style="margin-top:32px"><div><h3>UHHGPT oder Claude?</h3><p style="margin-top:8px">Die Uni bietet mit <b>UHHGPT</b> einen eigenen Zugang zu Modellen von OpenAI, mit der B-Kennung für Studierende und Mitarbeitende. Für Dienstliches ist das der naheliegende erste Weg. Nach Angaben des Rechenzentrums werden die Eingaben nicht zur Weiterentwicklung genutzt. Personenbezogene Daten gehören trotzdem nicht hinein.</p><p>Claude nutzt du mit eigenem Konto. Was du hier über Aufträge und Prüfen lernst, gilt in beiden Werkzeugen.</p></div>
+<div><h3>Drei Handgriffe in Claude</h3><p style="margin-top:8px"><b>Training abschalten.</b> In den <a href="https://claude.ai/settings/data-privacy-controls">Datenschutz-Einstellungen</a> legst du fest, ob deine Chats zum Training dienen. Ist das an, werden sie bis zu fünf Jahre gespeichert, sonst 30 Tage.</p><p><b>Inkognito-Chat.</b> Das Geistersymbol oben rechts startet ein Gespräch, das nicht im Verlauf landet und nicht zum Training genutzt wird.</p><p><b>Projekte.</b> Dort hinterlegst du einmal, wie dein Kurs aussieht. Im kostenlosen Konto sind bis zu fünf möglich.</p></div></div></section>
+
+<section id="dialogar" hidden><h2>Dialogar: Was könnte Claude für dich tun?</h2>
+<p class="lead">Hier drehen wir die Rollen um: Claude fragt, du erzählst. Nach zwei, drei Antworten kannst du dir Vorschläge machen lassen, die zu deinem Alltag passen. Bitte ohne Namen von Studierenden oder Kolleginnen und Kollegen.</p>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div id="chatLive"><div class="send"><textarea id="say" rows="3" aria-label="Deine Antwort" placeholder="Erzähl einfach drauflos"></textarea><div class="row"><button class="go" id="send">Senden</button><button id="stop" hidden>Anhalten</button></div></div>
+<div class="row" style="margin-top:14px"><button id="suggest" disabled>Mach mir drei Vorschläge</button><button id="reset">Neu beginnen</button><span class="small" id="chatHint"></span></div></div>
+<div id="chatOff" class="note" hidden><h3>Das Gespräch führst du gleich in Claude</h3><p style="margin-top:8px">In dieser Ansicht ist Claude nicht direkt erreichbar. Kopiere den Auftrag und füge ihn auf <a href="https://claude.ai/new">claude.ai</a> in einen neuen Chat ein. Dann stellt Claude dir dieselben Fragen.</p><button class="go" id="copyInterview">Interview-Auftrag kopieren</button></div>
+<div class="ideas" id="own"></div>
+<h3 style="margin-top:40px">Zehn erprobbare Anlässe</h3><p style="margin-top:8px">Falls du lieber stöberst. Was du merkst, landet in deinem Logbuch.</p>
+<div class="row" id="filter"></div><div class="ideas" id="ideas"></div></section>
+
+<section id="llevarse" hidden><h2>Llevarse: Dein Logbuch</h2>
+<p class="lead">Der Einstieg gelingt mit einer Aufgabe, die ohnehin ansteht. Beschreibe zuerst deinen Kurs. Daraus entsteht ein Text für deine Projektanweisungen in Claude, damit du nicht jedes Mal von vorn erklärst.</p>
+<div class="two"><div><div id="course"></div></div>
+<div><h3>Die nächsten zwei Wochen</h3><div id="plan" style="margin-top:12px"></div></div></div>
+<h3 style="margin-top:36px">Alles auf einen Blick</h3><div id="log"></div><button class="go" id="copyLog">Logbuch kopieren</button>
+<p class="small" style="margin-top:12px">Dein Stand liegt nur in diesem Browser. Kopiere dir das Logbuch, wenn du es behalten möchtest.</p>
+<details class="src" style="margin-top:28px"><summary>Quellen und Stand</summary><ul>
+<li><a href="https://www.slm.uni-hamburg.de/romanistik/studium/downloads/merkblatt-studierende-gki.pdf">Merkblatt generative KI, Fachbereich SLM II, Romanistik</a> (für Studierende)</li>
+<li><a href="https://www.uni-hamburg.de/lehre-navi/lehrende/orientierungsrahmen-gki">Orientierungsrahmen der Universität Hamburg</a>, mit Anhängen zu Prüfungs-, Urheber- und Datenschutzrecht</li>
+<li><a href="https://uhhgpt.uni-hamburg.de/login-faq.php">Fragen und Antworten zu UHHGPT</a> und <a href="https://www.rrz.uni-hamburg.de/en/ueber-uns/aktuell/2024/2024-04-12-hinweis-uhhgpt.html">Hinweis des Rechenzentrums</a> von 2024</li>
+<li>Brosa Rodríguez (2025): <a href="https://polipapers.upv.es/index.php/eurocall/article/view/23827">ChatGPT und Claude als Korrekturwerkzeuge</a>, The EuroCALL Review 32(2)</li>
+<li>Brosa Rodríguez (2025): <a href="https://revistas.uca.es/index.php/tavira/en/article/view/12029">Claude Sonnet 3.7 und 4.0 im Vergleich</a>, Tavira 30, 15 Texte aus CEDEL2</li>
+<li>Anthropic: <a href="https://www.anthropic.com/news/updates-to-our-consumer-terms">Nutzungsbedingungen und Training</a>, <a href="https://support.claude.com/en/articles/12260368-using-incognito-chats">Inkognito-Chats</a>, <a href="https://support.claude.com/en/articles/9517075-what-are-projects">Projekte</a></li>
+<li>Zum Weiterlernen: <a href="https://academy.claude.com/courses/ai-fluency-for-educators">AI Fluency for Educators</a>, Kurs der Claude Academy (Englisch). Die Stationen lehnen sich an dessen vier Kompetenzen an: Delegation, Description, Discernment, Diligence.</li>
+</ul><p class="small">Stand Dezember 2026. Die Hamburger Seiten und die Studien wurden über Suchauszüge ausgewertet, nicht im Volltext. Vor verbindlichen Entscheidungen bitte im Original nachlesen.</p></details></section>
+
+<div class="row next"><button id="prev">Zurück</button><button class="go" id="fwd"></button></div>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST=[['repartir','Repartir','Aufgaben verteilen'],['encargar','Encargar','Gut beauftragen'],['comprobar','Comprobar','Ergebnisse prüfen'],['proteger','Proteger','Daten schützen'],['dialogar','Dialogar','Möglichkeiten finden'],['llevarse','Llevarse','Mitnehmen']];
+const PAIN=[['ueb','Übungen und Material','Dankbarer Einstieg: Du erkennst sofort, ob eine Übung taugt. In Station 2 liegt der passende Auftrag schon bereit.'],['kor','Texte korrigieren','Verständlich, und zugleich heikel. Station 3 zeigt, wo KI danebenliegt, Station 4, warum Arbeiten von Studierenden nicht einfach hochgeladen werden.'],['sem','Seminare planen','Hier ist Claude als Gegenüber stark: Varianten durchspielen, Einwände hören. Der passende Auftrag wartet in Station 2.'],['for','Forschung und Literatur','Gut zum Schärfen und Strukturieren. Bei Quellenangaben ist Misstrauen Pflicht, denn sie können erfunden sein.'],['adm','Mails und Verwaltung','Der unspektakulärste Bereich, oft mit der schnellsten Entlastung. Wichtig: Namen vorher raus.']];
+const WHO=['Claude','Gemeinsam','Ich'];
+const TASKS=[['Lückentext zum indefinido erstellen',0,'Klar umrissen und schnell geprüft. Gute Aufgabe zum Abgeben, der letzte Blick bleibt deiner.'],
+['Eine Hausarbeit benoten',2,'Das Urteil ist deine Prüfungsverantwortung. Dazu kommt das Urheberrecht der Studierenden, siehe Station 4.'],
+['Seminarplan für ein neues Thema',1,'Allein entsteht hier schnell Durchschnitt. Im Hin und Her bekommst du Varianten, an denen du deine eigene Linie schärfst.'],
+['Terminmail an den Kurs formulieren',0,'Routine, geringes Risiko. Kurz lesen, senden.'],
+['Forschungsliteratur zusammenstellen',1,'Suchbegriffe und Fragestellungen: gern zusammen. Jede Quelle prüfst du im Katalog, denn KI kann Titel erfinden.'],
+['Einen Aufsatz auf Schwachstellen lesen',1,'Lass Claude den strengen Gutachter spielen. Welche Einwände zählen, entscheidest du.'],
+['Beratungsgespräch mit einer verunsicherten Studentin',2,'Beziehung lässt sich nicht delegieren. Bei der Vorbereitung kann Claude helfen, ohne Namen und erkennbare Details.'],
+['Zeitungstext auf Niveau A2 vereinfachen',0,'Eine Stärke von Sprachmodellen. Ob Niveau und Nuance stimmen, siehst du als Fachmensch sofort. Bei geschützten Texten vorher die Rechte klären.']];
+const SC={
+ueb:{n:'Übung zu indefinido und imperfecto',w:'Mach mir eine Übung zu den spanischen Vergangenheitszeiten.',
+b:[['Situation','Ich unterrichte Spanisch an der Universität. Mein Kurs ist auf Niveau B1, fast alle haben Deutsch als Erstsprache.','Wer bist du, wer lernt da?'],['Auftrag','Entwirf eine Übung zum Kontrast von indefinido und imperfecto.','Ein Ergebnis, klar benannt.'],['Zweck','Die Studierenden sollen die Wahl begründen können, statt Signalwörter auswendig zu lernen.','Der Baustein, der am häufigsten fehlt.'],['Form','Ein zusammenhängender Text mit 8 Lücken, dazu eine Lösung mit je einem Satz Begründung.','Umfang und Aufbau.'],['Grenzen','Verwende rioplatensisches Spanisch mit voseo. Markiere Lücken, in denen beide Formen möglich sind.','Varietät und typische Fallen.'],['Rückfrage','Stelle mir zuerst bis zu zwei Fragen, falls dir etwas Wichtiges fehlt.','Macht aus dem Auftrag ein Gespräch.']],
+wo:'Setze die Verben ein:\n1. Ayer yo ___ (ir) al cine.\n2. Cuando era niño, ___ (jugar) al fútbol.\n3. Mientras ella ___ (leer), él cocinaba.\n\nLösung: fui, jugaba, leía',
+so:'Esa noche ___ (1, llover) y no había nadie en la calle. De pronto alguien ___ (2, golpear) la puerta. «¿Vos quién sos?», ___ (3, preguntar) mi abuela.\n\nLösung\n1 llovía: Hintergrund, der Regen dauert an.\n2 golpeó: neues Ereignis, treibt die Handlung.\n3 preguntó: nächster Schritt der Handlung.\n\nHinweis: Bei 1 wäre «llovió» möglich, wenn du die Nacht als abgeschlossenes Ganzes erzählst. Lohnt sich als Diskussionsfrage.\n\n(Auszug, 3 von 8 Lücken)'},
+kor:{n:'Rückmeldung zu typischen Fehlern',w:'Korrigiere: Si tendría tiempo, iría contigo.',
+b:[['Situation','Ich unterrichte Spanisch an der Universität, Niveau B1. Den folgenden Satz habe ich selbst als typischen Fehler formuliert.','Eigener Beispielsatz statt Studierendentext.'],['Auftrag','Formuliere eine Rückmeldung zu: «Si tendría tiempo, iría contigo.»','Ein Ergebnis, klar benannt.'],['Zweck','Die lernende Person soll den Fehler selbst finden. Verrate die Lösung nicht.','Bestimmt, ob Lernen oder Abhaken entsteht.'],['Form','Drei Sätze auf einfachem Spanisch, dazu ein Beispielsatz zum Vergleichen.','Umfang und Sprache.'],['Grenzen','Unterscheide Fehler, regionale Variante und Stilfrage. Verbessere nichts, was richtig ist.','Schützt vor Überkorrektur.'],['Rückfrage','Sag mir am Ende, wobei du unsicher bist.','Lädt Zweifel ausdrücklich ein.']],
+wo:'Si tuviera tiempo, iría contigo.\n\nNach «si» steht hier das imperfecto de subjuntivo.',
+so:'La segunda parte de tu frase está muy bien: «iría contigo» expresa una consecuencia imaginaria. Mira ahora el verbo después de «si». Compáralo con esta frase: «Si supiera la respuesta, te la diría.» ¿Qué forma tiene «supiera»?\n\nEinordnung für dich: In der Standardsprache ein Fehler. Regional, etwa in Teilen Nordspaniens, ist «si tendría» mündlich verbreitet. Unsicher bin ich, ob dein Kurs den subjuntivo imperfecto schon kennt.'},
+sem:{n:'Seminarplan zu Sprachvariation',w:'Plane ein Seminar über Spanisch in Lateinamerika.',
+b:[['Situation','Ich lehre Hispanistik an der Universität. Das Seminar ist im Bachelor, 14 Sitzungen zu je 90 Minuten, etwa 25 Teilnehmende.','Rahmen, der Pläne realistisch macht.'],['Auftrag','Skizziere zwei unterschiedliche Verläufe zum Thema Sprachvariation in Lateinamerika.','Zwei Varianten laden zum Vergleichen ein.'],['Zweck','Am Ende sollen die Studierenden eigene kleine Korpusanalysen vorstellen.','Vom Ziel her geplant.'],['Form','Je Verlauf ein Leitgedanke und drei Phasen, höchstens 80 Wörter.','Kurz genug zum Entscheiden.'],['Grenzen','Nenne keine Literatur, die ich nicht selbst geprüft habe. Vermeide eine reine Länderreise.','Hält Erfundenes fern.'],['Rückfrage','Sag mir, welchen Verlauf du für riskanter hältst und warum.','Holt eine Position heraus.']],
+wo:'Sitzung 1: Einführung\nSitzung 2: Mexiko\nSitzung 3: Karibik\nSitzung 4: Kolumbien\nSitzung 5: Argentinien\n…\nSitzung 14: Abschluss',
+so:'A: Vom Ohr zur Theorie\nErst hören und staunen (1–4), dann Begriffe ordnen (5–8), dann eigene Korpusfragen bearbeiten (9–14).\n\nB: Streit um die Norm\nWer bestimmt, was richtig ist? (1–4) Normdebatten und Einstellungen (5–8), Belege im Korpus prüfen (9–14).\n\nRiskanter ist B. Die Frage trägt weit, verlangt aber früh Meinungen, für die vielen noch das Material fehlt. Eine Hörsitzung zum Einstieg würde das abfedern.'},
+for:{n:'Eine Forschungsfrage schärfen',w:'Gib mir eine Forschungsfrage zum Voseo.',
+b:[['Situation','Ich forsche in der spanischen Sprachwissenschaft und plane einen Aufsatz zum voseo in Werbetexten.','Stand der Dinge.'],['Auftrag','Prüfe meine Frage: «Wie wird voseo in der Werbung verwendet?»','Etwas Eigenes zum Reiben.'],['Zweck','Sie soll mit einem kleinen Korpus in einem Semester beantwortbar sein.','Maßstab für die Kritik.'],['Form','Nenne die größte Schwäche und zwei schärfere Fassungen.','Zwingt zum Wesentlichen.'],['Grenzen','Erfinde keine Literatur. Trenne, was du weißt, von dem, was du vermutest.','Wichtigste Regel in der Forschung.'],['Rückfrage','Widersprich mir, wenn du das Thema für zu breit hältst.','Erlaubt Reibung.']],
+wo:'Welche Rolle spielt der Voseo in der spanischen Sprache Lateinamerikas?',
+so:'Größte Schwäche: «Wie wird verwendet» lädt zur Beschreibung ohne Befund ein. Es fehlt ein Vergleich.\n\nSchärfer:\n1. Unterscheiden sich Imperative mit voseo und tuteo in der Werbung danach, ob Nähe oder Fachkompetenz verkauft wird?\n2. Wie wechselt dieselbe Marke zwischen beiden Formen, je nach Land?\n\nVermutung, kein Wissen: Fassung 2 dürfte einfacher zu belegen sein, weil die Marke konstant bleibt. Ob es dazu schon Arbeiten gibt, musst du in den Fachdatenbanken prüfen.'},
+adm:{n:'Eine heikle Mail beantworten',w:'Schreib eine Mail, dass die Abgabefrist nicht verlängert wird.',
+b:[['Situation','Ich lehre an der Universität. Eine Person aus dem Kurs bittet zum zweiten Mal um Aufschub, ohne Attest.','Lage ohne Namen.'],['Auftrag','Entwirf eine Antwort, die den Aufschub ablehnt.','Klare Botschaft.'],['Zweck','Die Person soll die Grenze verstehen und trotzdem wissen, wohin sie sich wenden kann.','Sache und Beziehung zugleich.'],['Form','Höchstens 90 Wörter, Sie-Form, freundlich und bestimmt.','Umfang und Ton.'],['Grenzen','Keine Unterstellungen, keine Rechtsauskunft, keine Floskeln.','Was nicht passieren soll.'],['Rückfrage','Sag mir, wie die Mail auf der anderen Seite ankommen könnte.','Der Blick aufs andere Ohr.']],
+wo:'Sehr geehrte Damen und Herren,\n\nleider müssen wir Ihnen mitteilen, dass eine Verlängerung der Abgabefrist nicht möglich ist. Wir bitten um Ihr Verständnis.\n\nMit freundlichen Grüßen',
+so:'Guten Tag,\n\ndanke, dass Sie sich vor Ablauf der Frist melden. Ein zweites Mal kann ich die Abgabe nicht verschieben, sonst wäre es den anderen gegenüber nicht fair.\n\nWenn etwas dahintersteht, das Ihnen das Arbeiten gerade schwer macht, sprechen Sie mit dem Studienbüro. Dort erfahren Sie, welche Wege es gibt. Gern schaue ich in der Sprechstunde mit Ihnen, was bis Freitag machbar ist.\n\nMögliche Wirkung: Der Hinweis auf Fairness kann als Vorwurf ankommen. Das Angebot danach fängt es auf.'}};
+const MOVES=[['Woran zweifelst du?','Welche Stelle deiner Antwort ist am unsichersten, und wie kann ich sie prüfen?','Du bekommst Hinweise, wo sich das Prüfen lohnt. Eine Garantie ist das nicht.'],['Widersprich mir','Übernimm die Gegenposition: Was spricht gegen diesen Vorschlag?','Hilft gegen die Neigung von KI, dir zuzustimmen.'],['Näher an meinen Kurs','Was müsstest du über meine Gruppe wissen, um das besser zu machen? Stelle mir genau eine Frage.','Holt den Kontext hervor, den du für selbstverständlich hältst.'],['Kürzer und schlichter','Kürze deine Antwort auf die Hälfte und behalte nur, was ich wirklich brauche.','Der einfachste Schritt zu brauchbarem Text.']];
+const T=['Cuando llegamos, ',[0,'hacía','hizo'],' mucho calor y tomamos un ',[1,'ómnibus','autobús'],' hasta el centro. Nuestra amiga preguntó: «¿',[2,'Vos querés','Tú quieres'],' mate?». La gente ',[3,'eran','era'],' muy amable y la rambla nos pareció ',[4,'linda','bonita'],'. En el hotel realicé que había perdido mi cámara. Compré un regalo ',[5,'por','para'],' mi madre. Si ',[6,'tendría','tuviera'],' más dinero, volvería este año. Ahora espero que ',[7,'llega','llegue'],' el verano.'];
+const J=[[0,'Hintergrund einer Situation: «hacía» ist richtig. Die KI hat etwas Korrektes verschlimmbessert.'],[0,'«Ómnibus» ist in Uruguay das übliche Wort. Hier wurde eine Varietät zum Fehler erklärt.'],[0,'Voseo ist in Montevideo Alltag, und es ist ein Zitat. Die Korrektur streicht genau das Gelernte.'],[1,'«La gente» steht im Singular. Klassische Übertragung aus dem Deutschen.'],[0,'«Linda» ist in Amerika sehr gebräuchlich. Das ist eine Vorliebe, kein Fehler.'],[1,'Die Empfängerin steht mit «para».'],[1,'Im irrealen si-Satz verlangt der Standard den subjuntivo.'],[1,'Nach «esperar que» folgt hier der subjuntivo.']];
+const MISS=[['La gente eran muy amable.',0],['En el hotel realicé que había perdido mi cámara.',1],['Compré un regalo por mi madre.',0],['Tomamos un ómnibus hasta el centro.',0]];
+const ANS=['Geht','Erst klären','Lieber nicht'];
+const CASES=[['Mein selbst geschriebenes Arbeitsblatt',0,'Eigenes Material ohne Personenbezug. Guter Startpunkt.'],['Die Hausarbeit einer Studentin, zur Bewertung',2,'Prüfungsleistungen sind urheberrechtlich geschützt. Hamburger Vorgaben raten davon ab, sie ohne Einwilligung zur Bewertung in KI einzugeben. Auch den Namen zu löschen, löst das nicht.'],['Fünf typische Fehlersätze, von mir selbst formuliert',0,'So bekommst du den Nutzen ohne das Risiko: Du beschreibst das Muster und gibst keine fremde Leistung weiter.'],['Eine Mail aus dem Kollegium, mit Namen und Konflikt',2,'Personenbezogen und vertraulich. Schildere stattdessen die Lage in zwei Sätzen, ohne dass jemand erkennbar ist.'],['Ein Kapitel aus einem Lehrwerk als PDF',1,'Verlagsrechte. Schau in die Lizenz und in den Urheberrechts-Anhang des Orientierungsrahmens. Oft genügt es, Thema und Niveau zu beschreiben.'],['Mein unveröffentlichter Aufsatz',1,'Es ist dein Text, aber denk an Mitautorinnen und Mitautoren, Vorgaben der Zeitschrift und die Trainingseinstellung.'],['Ein Gutachten, das ich für eine Zeitschrift schreibe',2,'Begutachtung ist vertraulich. Das fremde Manuskript gehört nicht ins Chatfenster, außer die Zeitschrift erlaubt es ausdrücklich.']];
+const AREA=[['','Alle'],['lehre','Lehre'],['studis','Mit Studierenden'],['forschung','Forschung'],['admin','Organisation']];
+const IDEAS=[
+['lehre','Ein Text, drei Niveaus','Derselbe Inhalt für A2, B1 und B2, damit alle mitreden können.','Schreibe einen Text von 150 Wörtern über Wochenmärkte in Mexiko-Stadt in drei Fassungen: A2, B1, B2. Gleicher Inhalt, mexikanisches Spanisch. Nenne danach je Fassung drei Wörter, die zu schwierig sein könnten.','Stimmt das Niveau wirklich, oder sind nur die Sätze kürzer?'],
+['lehre','Falsche Freunde aufspüren','Übungen zu Fehlern, die aus dem Deutschen oder Englischen kommen.','Liste zehn spanische Wörter, die Deutschsprachige auf Niveau B1 über das Deutsche oder Englische falsch verwenden. Je ein typischer Fehlersatz, die Verbesserung und eine kurze Erklärung.','Kommen diese Fehler in deinen Kursen tatsächlich vor?'],
+['lehre','Rollenspiel mit Haken','Sprechanlässe, bei denen beide Seiten etwas Unterschiedliches wollen.','Entwirf ein Rollenspiel für zwei Personen auf B1: Wohnungsbesichtigung in Buenos Aires. Jede Rolle hat ein geheimes Ziel, das dem anderen widerspricht. Zwei Rollenkarten zu je 60 Wörtern, mit voseo.','Entsteht ein echtes Gespräch oder nur ein Abfragen?'],
+['lehre','Probelauf vor der Sitzung','Claude spielt eine Studentin, die etwas falsch verstanden hat.','Spiele eine Studentin auf Niveau B1, die ser und estar über «dauerhaft» und «vorübergehend» unterscheidet. Ich erkläre es dir. Bleib in der Rolle und frag nach, sobald meine Erklärung Lücken hat.','Welche Nachfrage hat dich überrascht?'],
+['studis','KI-Korrektur korrigieren','Studierende prüfen KI-Rückmeldung und begründen ihr Urteil.','Schreibe einen B1-Text von 100 Wörtern mit fünf typischen Fehlern. Erstelle dazu eine Korrektur, die drei Fehler richtig behebt, einen übersieht und eine richtige Stelle verschlimmbessert. Gib mir die Auflösung getrennt.','Geht die Auflösung sprachlich wirklich auf?'],
+['studis','Spielregeln für den Kurs','Ein klarer Text, was mit KI erlaubt ist und wie man es angibt.','Entwirf eine halbe Seite Spielregeln zur KI-Nutzung für mein Seminar: Was ist erlaubt, was nicht, wie wird es angegeben? Frag mich zuerst nach Prüfungsform und Lernziel.','Passt es zum Merkblatt deines Fachbereichs? Regeln vor Kursbeginn mitteilen.'],
+['forschung','Der strenge Gutachter','Einwände hören, bevor andere sie schreiben.','Lies mein Abstract wie ein strenger, fairer Gutachter. Nenne die drei schwerwiegendsten Einwände, den stärksten zuerst, und zu jedem eine Frage, die ich beantworten müsste. Lobe nicht.','Welcher Einwand trifft, welcher zeigt nur fehlendes Fachwissen?'],
+['forschung','Suchbegriffe erweitern','Bessere Suchwörter auf Spanisch, Englisch und Deutsch.','Ich suche Forschung zu Anredeformen in spanischsprachiger Werbung. Nenne je acht Suchbegriffe auf Spanisch, Englisch und Deutsch und zwei Kombinationen für Fachdatenbanken. Nenne keine konkreten Titel.','Was liefert der Katalog? Titel nur von dort übernehmen.'],
+['admin','Aus Stichworten ein Protokoll','Notizen ordnen, Aufgaben sichtbar machen.','Ordne diese Stichworte zu einem Protokoll: Beschlüsse, offene Punkte, Aufgaben. Ergänze nichts. Wo etwas unklar ist, schreibe «unklar» und frage nach.','Namen vorher durch Rollen ersetzen.'],
+['admin','Förderantrag verständlich machen','Fachsprache so übersetzen, dass Fachfremde folgen.','Formuliere diesen Absatz für ein fachfremdes Gremium um, höchstens 120 Wörter. Danach: Welche zwei Begriffe musst du trotzdem noch erklären?','Ist der Gedanke noch genau genug?']];
+const COURSE=[['niv','Kurs und Niveau','z. B. Sprachkurs B1, 25 Studierende'],['vari','Varietät des Spanischen','z. B. offen für alle, Beispiele aus dem Río-de-la-Plata-Raum'],['werk','Lehrwerk oder Schwerpunkte','z. B. viel Mündliches, Grammatik über Texte'],['ton','Wie soll Claude mit dir reden?','z. B. knapp, auf Deutsch, gern mit Widerspruch']];
+const PLAN=['Trainingseinstellung prüfen und ein Projekt für einen Kurs anlegen','Eine Aufgabe, die ohnehin ansteht, mit einem vollständigen Auftrag erledigen','Bei derselben Aufgabe zweimal nachhaken und einmal Widerspruch einfordern','Bilanz ziehen: Was wurde besser, was nur schneller, was mache ich wieder selbst?'];
+const HELLO='¡Hola! Ich bin Claude. Bevor ich dir etwas vorschlage, möchte ich verstehen, wie du arbeitest. Denk an die letzte Arbeitswoche: Bei welcher Aufgabe hast du gedacht, das müsste doch leichter gehen?';
+const RULES=`Du führst auf Deutsch, per Du, ein Kennenlerngespräch mit einer Person, die an einer deutschen Universität Spanisch lehrt und mit KI kaum Erfahrung hat. Ziel: gemeinsam herausfinden, wobei Claude im Alltag wirklich hilft.
+Regeln: Höchstens 70 Wörter. Greife etwas Konkretes aus der letzten Antwort auf, dann genau eine offene Frage. Frage nach dem Bedürfnis hinter der Aufgabe, nach Maßstäben und danach, was die Person selbst behalten will. Kein Lob, keine Floskeln, keine Aufzählungen, kein Markdown. Wenn etwas ohne KI besser geht, sag es. Prüfungsleistungen und personenbezogene Daten Dritter gehören nicht in den Chat; weise darauf hin, wenn es dazu kommt. Erfinde keine Regeln der Universität und keine Literatur. Schließe nicht vom Namen oder Text auf das Geschlecht der Person. Nach etwa drei Antworten kannst du anbieten, Vorschläge zu machen (Knopf «Mach mir drei Vorschläge»).`;
+
+const KEY='hablamos-v1',fresh=()=>({pain:'',tasks:{},scene:'ueb',on:[0,1],edited:null,judge:{},miss:null,cases:{},chat:[],own:[],saved:[],course:{},plan:{},seen:{},say:''});
+let S=fresh(),sample=null,cur=0,seg=0,filt='',ctl=null,runs={},runTok=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const press=(l,on,a='')=>`<button aria-pressed="${!!on}" ${a}>${esc(l)}</button>`;
+const clean=t=>t.replace(/\*\*|^#+ /gm,'');
+const ERR={rate_limited:'Gerade sind zu viele Anfragen unterwegs oder dein Kontingent ist aufgebraucht. Versuch es später noch einmal.',session_expired:'Bitte melde dich bei Claude neu an.',refused:'Darauf wollte Claude nicht antworten. Formuliere es anders.',not_granted:'Du hast Claude hier nicht freigegeben. Alles andere funktioniert weiter.',cancelled:'Angehalten.'};
+const err=e=>{if(/not_granted|sampling_disabled|not_declared|capability/.test(e?.code)){sample=null;live()}return ERR[e?.code]||'Das hat nicht geklappt. Versuch es bitte noch einmal.'};
+async function copy(b,t){const o=b.dataset.l||(b.dataset.l=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Kopiert'}catch{b.textContent='Kopieren blockiert, bitte markieren'}setTimeout(()=>b.textContent=o,1800)}
+
+function hero(){$('pain').innerHTML=PAIN.map(p=>press(p[1],S.pain===p[0],`data-p="${p[0]}"`)).join('');$('painReply').textContent=PAIN.find(p=>p[0]===S.pain)?.[2]||''}
+function tasks(focus){$('tasks').innerHTML=TASKS.map((t,i)=>{const v=S.tasks[i];return `<div class="task"><strong>${t[0]}</strong><div class="row" role="group" aria-label="${t[0]}">${WHO.map((w,k)=>press(w,v===k,`data-t="${i}" data-k="${k}"`)).join('')}</div>${v==null?'':`<p><b>${v===t[1]?'Sehe ich auch so.':'Ich würde sagen: '+WHO[t[1]]+'.'}</b> ${t[2]}</p>`}</div>`}).join('');
+const n=Object.keys(S.tasks).length,c=k=>Object.values(S.tasks).filter(v=>v===k).length;
+$('taskSum').innerHTML=n<TASKS.length?`<p>${n} von ${TASKS.length} entschieden.</p>`:`<h3>Deine Aufteilung: ${c(0)} an Claude, ${c(1)} gemeinsam, ${c(2)} bei dir</h3><p style="margin-top:8px">${c(2)>4?'Du behältst viel bei dir. Welche dieser Aufgaben hältst du aus Überzeugung fest, und welche aus Gewohnheit?':c(0)>4?'Du gibst gern ab. Woran würdest du merken, dass dir dabei etwas verloren geht, das du eigentlich magst?':c(1)>5?'Fast alles im Dialog. Das ist oft klug, kostet aber auch Zeit. Welche Aufgabe wäre auch ohne dich gut genug?':'Eine ausgewogene Mischung. Welche der gemeinsamen Aufgaben würdest du als erste ausprobieren?'}</p>`}
+const build=()=>SC[S.scene].b.filter((_,i)=>S.on.includes(i)).map(b=>b[1]).join('\n\n');
+const text=()=>S.edited??build();
+function encargo(){const s=SC[S.scene];$('scene').innerHTML=Object.entries(SC).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');$('scene').value=S.scene;
+$('blocks').innerHTML=s.b.map((b,i)=>`<div class="block"><label for="b${i}"><input type="checkbox" id="b${i}" ${S.on.includes(i)?'checked':''}><span><b>${b[0]}</b><small>${b[2]}</small></span></label></div>`).join('');
+$('prompt').value=text();$('weakP').textContent='„'+s.w+'“';outs()}
+function outs(){const s=SC[S.scene],r=runs[S.scene];$('weakO').textContent=r?r.w:s.wo;$('strongO').textContent=r?r.s:s.so;
+$('demoNote').textContent=r?'Live-Antworten von Claude auf den Zuruf und deinen Auftrag.':'Vorbereitete Beispiele. Rechts siehst du, was mit allen sechs Bausteinen möglich wird.';
+$('moves').innerHTML=MOVES.map((m,i)=>press(m[0],false,`data-m="${i}"`)).join('')}
+function ltext(){$('ltext').innerHTML=T.map(p=>typeof p==='string'?p:`<button aria-pressed="${seg===p[0]}" class="${S.judge[p[0]]==null?'':'d'}" data-s="${p[0]}">${p[1]}</button>`).join('');
+const p=T.find(x=>x[0]===seg&&Array.isArray(x)),v=S.judge[seg],n=Object.keys(S.judge).length,good=Object.entries(S.judge).filter(([i,x])=>x===J[i][0]).length;
+$('judge').innerHTML=`<h3><span lang="es"><s>${p[1]}</s> → ${p[2]}</span></h3><p style="margin:8px 0 14px">Vorschlag der KI. Nimmst du ihn an?</p><div class="row">${press('Stimmt',v===1,'data-j="1"')}${press('Lehne ich ab',v===0,'data-j="0"')}</div>${v==null?'':`<p style="margin-top:16px"><b>${v===J[seg][0]?'Einverstanden.':'Ich sehe es anders.'}</b> ${J[seg][1]}</p>`}<div class="row" style="margin-top:14px">${n<8?`<button id="nextSeg">Nächste offene Stelle</button><span class="small">${n} von 8 beurteilt</span>`:`<b>${good} von 8 Urteilen passen zur Auflösung.</b>`}</div>`;
+$('missed').hidden=n<8;$('missOpts').innerHTML=MISS.map((m,i)=>press(m[0],S.miss===i,`data-x="${i}" lang="es"`)).join('');
+$('missRes').textContent=S.miss==null?'':MISS[S.miss][1]?'Genau. «Realizar» heißt durchführen. Gemeint ist «me di cuenta de que», der Umweg führt über das englische «realise». Lücken wie diese findest du nur, wenn du den ganzen Text liest und nicht bloß die Markierungen.':'Der Satz ist es nicht. Er wurde schon beurteilt. Such nach einem Verb, das aus dem Englischen herüberwinkt.'}
+function cases(){$('cases').innerHTML=CASES.map((t,i)=>{const v=S.cases[i];return `<div class="task"><strong>${t[0]}</strong><div class="row" role="group" aria-label="${t[0]}">${ANS.map((w,k)=>press(w,v===k,`data-c="${i}" data-k="${k}"`)).join('')}</div>${v==null?'':`<p><b>${v===t[1]?'Ja, ':'Eher: '}${ANS[t[1]].toLowerCase()}.</b> ${t[2]}</p>`}</div>`}).join('')}
+const bub=(c,t,me)=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;c.append(d);return d};
+function chat(){$('chat').textContent='';bub($('chat'),HELLO);S.chat.forEach(m=>bub($('chat'),m.content,m.role==='user'));const n=S.chat.filter(m=>m.role==='user').length;$('suggest').disabled=n<2||!!ctl;$('chatHint').textContent=n<2?'Vorschläge gibt es ab zwei Antworten.':''}
+const card=(d,own)=>{const sv=S.saved.some(x=>x.t===d.t);return `<article class="idea"><h3>${esc(d.t)}</h3><p>${esc(d.n)}</p><p class="small"><b>Prüfen:</b> ${esc(d.c)}</p><details ${own?'open':''}><summary>Auftrag ansehen</summary><div class="out">${esc(d.p)}</div></details><button aria-pressed="${sv}" data-save="${esc(d.t)}">${sv?'Im Logbuch':'Merken'}</button></article>`};
+const LIB=IDEAS.map(i=>({a:i[0],t:i[1],n:i[2],p:i[3],c:i[4]}));
+function ideas(){$('own').innerHTML=S.own.map(d=>card(d,1)).join('');$('filter').innerHTML=AREA.map(a=>press(a[1],filt===a[0],`data-f="${a[0]}"`)).join('');$('ideas').innerHTML=LIB.filter(d=>!filt||d.a===filt).map(d=>card(d)).join('')}
+const instr=()=>{const c=S.course,o=['Ich lehre Spanisch an der Universität.'];if(c.niv)o.push('Kurs: '+c.niv);if(c.vari)o.push('Varietät: '+c.vari);if(c.werk)o.push('Schwerpunkte: '+c.werk);if(c.ton)o.push('So redest du mit mir: '+c.ton);o.push('Unterscheide bei Korrekturen zwischen Fehler, regionaler Variante und Stilfrage.','Erfinde keine Literatur. Sag, wenn du unsicher bist.','Wenn dir Wichtiges fehlt, frag zuerst nach.');return o.join('\n')};
+const logText=()=>{const g=k=>TASKS.filter((_,i)=>S.tasks[i]===k).map(t=>t[0]);let o=['PROJEKTANWEISUNG FÜR CLAUDE',instr()];
+if(Object.keys(S.tasks).length)o.push('\nMEINE AUFTEILUNG',...WHO.map((w,k)=>g(k).length?w+': '+g(k).join('; '):'').filter(Boolean));
+if(S.seen.encargar)o.push('\nMEIN AUFTRAG ('+SC[S.scene].n+')',text());
+if(S.saved.length)o.push('\nMEINE VORHABEN',S.saved.map(d=>d.t+'\n'+d.p+'\nPrüfen: '+d.c).join('\n\n'));
+o.push('\nDIE NÄCHSTEN ZWEI WOCHEN',...PLAN.map((p,i)=>(S.plan[i]?'[x] ':'[ ] ')+p));return o.join('\n')};
+const logb=()=>{$('log').textContent=logText()};
+function course(){$('course').innerHTML=COURSE.map(c=>`<p><label for="c_${c[0]}"><b>${c[1]}</b></label><input type="text" id="c_${c[0]}" placeholder="${c[2]}" value="${esc(S.course[c[0]])}"></p>`).join('');$('plan').innerHTML=PLAN.map((p,i)=>`<div class="block"><label for="p${i}"><input type="checkbox" id="p${i}" ${S.plan[i]?'checked':''}><span>${p}</span></label></div>`).join('');logb()}
+function nav(){$('nav').innerHTML=ST.map((s,i)=>`<a href="#${s[0]}" ${i===cur?'aria-current="step"':''} class="${S.seen[s[0]]&&i!==cur?'done':''}"><b lang="es">${s[1]}</b>${s[2]}</a>`).join('')}
+function show(scroll){const i=ST.findIndex(s=>'#'+s[0]===location.hash);cur=i<0?0:i;S.seen[ST[cur][0]]=1;ST.forEach((s,k)=>$(s[0]).hidden=k!==cur);$('prev').disabled=!cur;$('fwd').textContent=cur<5?'Weiter: '+ST[cur+1][2]:'Von vorn ansehen';nav();if(cur===5)logb();save();
+const a=document.querySelector('nav a[aria-current]'),b=$('nav');b.scrollLeft=a.offsetLeft-b.offsetLeft-20;if(scroll)document.querySelector('main').scrollIntoView()}
+function live(){const on=!!sample;$('run').hidden=!on;$('chatLive').hidden=!on;$('chatOff').hidden=on||!settled}
+let settled=false;
+function all(){hero();tasks();encargo();ltext();cases();chat();ideas();course();$('say').value=S.say||'';live()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let sel;
+if(d.p){S.pain=d.p;S.scene=d.p;S.edited=null;hero();encargo();sel=`[data-p=${d.p}]`}
+else if(d.t!=null){S.tasks[d.t]=+d.k;tasks();sel=`[data-t="${d.t}"][data-k="${d.k}"]`}
+else if(d.c!=null){S.cases[d.c]=+d.k;cases();sel=`[data-c="${d.c}"][data-k="${d.k}"]`}
+else if(d.s!=null){seg=+d.s;ltext();sel=`[data-s="${d.s}"]`}
+else if(d.j!=null){S.judge[seg]=+d.j;ltext();sel=`[data-j="${d.j}"]`}
+else if(b.id==='nextSeg'){for(let k=1;k<9;k++){const n=(seg+k)%8;if(S.judge[n]==null){seg=n;break}}ltext();sel='[data-j="1"]'}
+else if(d.x!=null){S.miss=+d.x;ltext();sel=`[data-x="${d.x}"]`}
+else if(d.f!=null){filt=d.f;ideas();sel=`[data-f="${d.f}"]`}
+else if(d.save!=null){const k=S.saved.findIndex(x=>x.t===d.save);if(k>=0)S.saved.splice(k,1);else{const i=[...S.own,...LIB].find(x=>x.t===d.save);if(i)S.saved.push(i)}const on=k<0;b.setAttribute('aria-pressed',on);b.textContent=on?'Im Logbuch':'Merken'}
+else if(d.m!=null)move(+d.m);
+save();if(sel)document.querySelector(sel)?.focus({preventScroll:true})});
+$('scene').onchange=e=>{S.scene=e.target.value;S.edited=null;$('moveChat').textContent='';encargo();save()};
+$('blocks').onchange=()=>{S.on=[0,1,2,3,4,5].filter(i=>$('b'+i).checked);S.edited=null;$('prompt').value=build();save()};
+$('prompt').oninput=e=>{S.edited=e.target.value;save()};
+$('course').oninput=e=>{S.course[e.target.id.slice(2)]=e.target.value;logb();save()};
+$('plan').onchange=e=>{S.plan[e.target.id.slice(1)]=e.target.checked;logb();save()};
+$('say').oninput=e=>{S.say=e.target.value;save()};
+$('say').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))say()};
+$('copyPrompt').onclick=e=>copy(e.target,text());$('copyLog').onclick=e=>copy(e.target,logText());
+$('copyInterview').onclick=e=>copy(e.target,'Ich lehre Spanisch an einer Universität und möchte herausfinden, wobei du mir im Alltag helfen kannst. Interviewe mich: immer nur eine Frage, höchstens fünf insgesamt. Frag auch, was ich bewusst selbst behalten will. Mach mir danach drei konkrete Vorschläge, jeweils mit einem fertigen Auftrag und dem, was ich prüfen muss. Wenn etwas ohne KI besser geht, sag es mir.');
+const PLAIN='\n\n(Antworte ohne Markdown, höchstens 170 Wörter. Kürze lange Ergebnisse auf einen Auszug.)';
+$('run').onclick=async()=>{if(!text().trim())return;const k=S.scene,tok=++runTok,w=SC[k].w,s=text(),b=$('run');b.disabled=true;$('moveChat').textContent='';const r={w:'Claude denkt nach …',s:'Claude denkt nach …',p:s};runs[k]=r;outs();
+const one=async(p,f)=>{try{const x=await sample(p+PLAIN,{onText:({text})=>{r[f]=clean(text);if(S.scene===k)outs()}});r[f]=clean(x.text)}catch(e){r[f]=err(e)}if(S.scene===k)outs()};
+await Promise.all([one(w,'w'),one(s,'s')]);b.disabled=false};
+let moving=false;
+async function move(i){if(moving)return;const m=MOVES[i],c=$('moveChat'),r=runs[S.scene];if(sample&&$('run').disabled)return;bub(c,m[1],true);const o=bub(c,sample?'Claude denkt nach …':m[2]);if(!sample)return;moving=true;
+try{const x=await sample([{role:'user',content:(r?r.p:SC[S.scene].b.map(b=>b[1]).join('\n'))+PLAIN},{role:'assistant',content:r?r.s:SC[S.scene].so},{role:'user',content:m[1]+' Höchstens 90 Wörter, ohne Markdown.'}],{onText:({text})=>o.textContent=clean(text)});o.textContent=clean(x.text)}catch(e){o.textContent=err(e)}moving=false}
+const hist=x=>[{role:'user',content:RULES},{role:'assistant',content:HELLO},...S.chat.slice(-24),...x];
+async function say(){const t=$('say').value.trim();if(!t||ctl||!sample)return;S.chat.push({role:'user',content:t});S.say=$('say').value='';ctl=new AbortController();const my=ctl;chat();save();const o=bub($('chat'),'Claude denkt nach …');$('send').disabled=true;$('stop').hidden=false;
+try{const x=await sample(hist([]),{cache:false,signal:my.signal,onText:({text})=>o.textContent=clean(text)});if(ctl===my)S.chat.push({role:'assistant',content:clean(x.text)});done(my)}
+catch(e){if(ctl!==my)return;S.chat.pop();S.say=$('say').value=t;done(my);$('chatHint').textContent=err(e)+' Deine Antwort steht noch im Feld.'}}
+function done(my){if(ctl!==my)return;ctl=null;$('send').disabled=false;$('stop').hidden=true;chat();save()}
+$('send').onclick=say;$('stop').onclick=()=>ctl?.abort();
+$('reset').onclick=()=>{ctl?.abort();const c=ctl;S.chat=[];S.own=[];done(c);chat();ideas();save()};
+$('suggest').onclick=async()=>{if(ctl)return;ctl=new AbortController();const my=ctl;$('suggest').disabled=$('send').disabled=true;$('stop').hidden=false;$('chatHint').textContent='Claude überlegt, das kann eine Minute dauern …';let msg='';
+try{const v=await sample.json(hist([{role:'user',content:'Mach mir jetzt genau drei Vorschläge, die sich aus unserem Gespräch ergeben: einen für diese Woche, einen zum Ausprobieren, einen mutigen. Antworte nur mit einem JSON-Array aus Objekten: {"t": kurzer Titel, "n": Nutzen für mich in ein bis zwei Sätzen mit Bezug auf etwas, das ich gesagt habe, "p": fertiger Auftrag zum Kopieren, 40 bis 90 Wörter, "c": was ich am Ergebnis selbst prüfen muss, ein Satz}. Deutsch, kein Markdown.'}]),{cache:false,signal:my.signal});
+if(ctl!==my)return;const l=(Array.isArray(v)?v:[]).filter(d=>d&&d.t&&d.p).slice(0,3).map(d=>({t:String(d.t),n:String(d.n||''),p:String(d.p),c:String(d.c||'')}));if(l.length){S.own=l;ideas()}else msg='Daraus wurde keine brauchbare Liste. Versuch es noch einmal.'}catch(e){msg=err(e)}
+if(ctl!==my)return;done(my);$('chatHint').textContent=msg||'Deine Vorschläge stehen direkt hier drunter.'};
+$('prev').onclick=()=>location.hash=ST[cur-1][0];$('fwd').onclick=()=>location.hash=ST[(cur+1)%6][0];
+addEventListener('hashchange',()=>show(true));
+function start(d){try{const l=JSON.parse(localStorage.getItem(KEY));if(l)S={...fresh(),...l}}catch{}if(d&&d.tasks)S={...fresh(),...d};all();show(false)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+(async()=>{try{sample=await window.claude?.use?.('sample')||null}catch{}settled=true;live()})();
+}
+</script></body></html>
