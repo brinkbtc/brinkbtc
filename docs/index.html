@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>90 Tage dranbleiben</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<title>90 Tage dranbleiben · br!nk fokusMensch</title>
+<meta name="description" content="Nach dem Workshop dranbleiben: Vereinbarungen 90 Tage im Alltag ausprobieren, jede Woche kurz zurückschauen und rechtzeitig nachsteuern. Eine Begleit-App von Sascha Brink.">
+<meta name="theme-color" content="#f4f1e9">
+<meta property="og:title" content="90 Tage dranbleiben">
+<meta property="og:description" content="Vereinbarungen aus dem Workshop 90 Tage im Alltag leben. Wochenrückblick, Verlauf, Nachsteuern.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="90 Tage">
+<link rel="preload" href="fonts/playfair-display-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Schriften wie auf brinkmensch.de: selbst gehostet, kein Google. Das &-Zeichen kommt dort aus Arial. */
+@font-face{font-family:"Playfair Display";src:local(Arial),local(ArialMT),local("Helvetica Neue"),local("Liberation Sans"),local(Roboto);font-style:normal;font-weight:500 600;unicode-range:U+26}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-500-latin.woff2) format("woff2");font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0-25,U+27-10FFFF}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-600-latin.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0-25,U+27-10FFFF}
 /* 90 Tage dranbleiben. Eine ruhige Spalte, zuerst fürs Handy, feste Leiste unten. Design 1:1 nach brinkmensch.de (Stand November 2026), nur hell. */
 :root{
   /* Werte 1:1 aus brinkmensch.de (site-paper, site-paper-raised, site-line, site-red, input) */
@@ -176,7 +188,8 @@ addEventListener("pagehide",flush);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush()});
 
 var UI={view:"start",week:null,draft:null,steer:null,confirm:null,openCode:false};
-var EMBED=false;
+var EMBED=false, FLASH="";
+var SHOWCOACH=DB.coach||/^#begleiter$/.test(location.hash);
 var FRAMED=(function(){try{return window.self!==window.top}catch(e){return true}})();
 
 /* ---------- Helfer ---------- */
@@ -205,7 +218,7 @@ function vorname(n){return String(n||"").split(" ")[0]}
 
 /* ---------- Codes ---------- */
 function pack(o){var b=new TextEncoder().encode(JSON.stringify(o)),s="";b.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)}
-function unpack(b64){var bin=atob(b64),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);var p=JSON.parse(new TextDecoder().decode(a));if(!p||typeof p!=="object")throw new Error("x");return p}
+function unpack(b64){b64=String(b64).replace(/-/g,"+").replace(/_/g,"/");while(b64.length%4)b64+="=";var bin=atob(b64),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);var p=JSON.parse(new TextDecoder().decode(a));if(!p||typeof p!=="object")throw new Error("x");return p}
 function cleanCfg(c){
   c=c||{};var k=c.kontakt||{};
   return {id:str(c.id,20)||uid(),team:str(c.team,120),org:str(c.org,120),start:/^\d{4}-\d{2}-\d{2}$/.test(c.start)?c.start:iso(today()),
@@ -214,6 +227,7 @@ function cleanCfg(c){
     vereinbarungen:(Array.isArray(c.vereinbarungen)?c.vereinbarungen:[]).slice(0,8).map(function(x){return {id:str(x&&x.id,20)||uid(),text:str(x&&x.text,300),woran:str(x&&x.woran,400),wer:str(x&&x.wer,120)}}).filter(function(x){return x.text})};
 }
 function startCode(cfg){return "N90S."+pack(cfg)}
+function startLink(cfg){return DB.appLink.replace(/#.*$/,"")+"#start="+("N90S."+pack(cfg)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function backupCode(t){return "N90B."+pack(t)}
 function applyCfg(cfg,demo){
   var t=DB.teams[cfg.id];
@@ -273,8 +287,8 @@ function einladung(cfg){
   L.push("Hallo "+(cfg.team||"zusammen")+",","");
   L.push("für unsere 90 Tage nach dem Workshop habt ihr eine kleine App: „90 Tage dranbleiben“. Darin stehen eure Vereinbarungen, und einmal pro Woche haltet ihr in etwa zehn Minuten fest, was geklappt hat und was nicht.","");
   L.push("So geht’s:");
-  if(DB.appLink)L.push("1. App öffnen: "+DB.appLink);else L.push("1. Die angehängte Datei öffnen (am besten im Browser, nicht in der Vorschau).");
-  L.push("2. Auf „Startcode einlesen“ tippen und diesen Code einfügen:","",startCode(cfg),"");
+  if(DB.appLink){L.push("Diesen Link öffnen, am besten auf dem Gerät, mit dem ihr den Rückblick macht. Die App richtet sich dann von selbst für euch ein:","",startLink(cfg),"","Tipp: Danach über „Teilen“ und „Zum Home-Bildschirm“ als App ablegen.","")}
+  else{L.push("1. Die angehängte Datei öffnen (am besten im Browser, nicht in der Vorschau).");L.push("2. Auf „Startcode einlesen“ tippen und diesen Code einfügen:","",startCode(cfg),"")}
   if(cfg.hueter)L.push("Hüter des Rückblicks, wie im Workshop vereinbart: "+cfg.hueter+(cfg.wann?". Zurückgeschaut wird "+cfg.wann:"")+". Hüten heißt: daran erinnern, Raum dafür schaffen und festhalten. Bewerten und nachsteuern tut ihr gemeinsam.","");
   else L.push("Legt fest, wer den Rückblick hütet: eine Person oder ein kleines Hüter-Team, das daran erinnert und festhält. Bewerten und nachsteuern tut ihr gemeinsam.","");
   L.push("Eure Einträge bleiben auf eurem Gerät. Mir schickt ihr nur, was ihr teilen möchtet. Füllt den Rückblick am besten auf dem Gerät eurer Hüter aus, damit alles an einem Ort bleibt.","");
@@ -330,21 +344,21 @@ function timeline(t){
 function vWelcome(){
   var ts=Object.keys(DB.teams).map(function(k){return DB.teams[k]});
   return head("br!nk fokusMensch","90 Tage <em>dranbleiben</em>","Nach dem Workshop beginnt die eigentliche Arbeit. Diese App hilft eurem Team, Vereinbarungen im Alltag auszuprobieren, jede Woche kurz zurückzuschauen und rechtzeitig nachzusteuern.")+
-  storeNote()+
+  (FLASH?'<p class="note" role="status">'+esc(FLASH)+'</p>':'')+storeNote()+
   '<section class="sec"><h2>Ihr habt einen Startcode bekommen?</h2><div class="card">'+
    fld("code","Startcode einfügen","",'data-in="code"',true,"N90S. …")+
    '<div class="row"><button class="btn" data-act="import">Einlesen</button></div><p class="msg" id="m-code" role="status"></p></div></section>'+
   '<section class="sec"><h2>Erst einmal reinschauen</h2>'+
    '<button class="tile" data-act="demo"><div><b>Beispielteam ansehen</b><span>Ein fiktives Führungsteam an Tag 45 mit sechs Wochenrückblicken</span></div><span class="tag run">Demo</span></button></section>'+
   (ts.length?'<section class="sec"><h2>Auf diesem Gerät</h2>'+ts.map(teamTile).join("")+'</section>':'')+
-  '<section class="sec"><h2>Für Begleiterinnen und Begleiter</h2><button class="tile" data-act="coach"><div><b>Neues Team einrichten</b><span>Vereinbarungen, Start und Termine eintragen und Startcode erzeugen</span></div><span class="tag">Begleiter</span></button></section>'+
+  (SHOWCOACH?'<section class="sec"><h2>Für Begleiterinnen und Begleiter</h2><button class="tile" data-act="coach"><div><b>Neues Team einrichten</b><span>Vereinbarungen, Start und Termine eintragen und Startcode erzeugen</span></div><span class="tag">Begleiter</span></button></section>':'')+
   foot();
 }
 function teamTile(t){
   var day=dayOf(t),st=day<1?"startet "+fmtS(parse(t.cfg.start)):day>DAYS?"abgeschlossen":"Tag "+day;
   return '<button class="tile" data-act="open" data-id="'+esc(t.cfg.id)+'"><div><b>'+esc(t.cfg.team||"Ohne Namen")+'</b><span>'+esc(t.cfg.org||"")+'</span></div><span class="tag '+(day>DAYS?"done":"run")+'">'+st+'</span></button>';
 }
-function foot(){return '<p class="foot">Alle Einträge bleiben auf diesem Gerät. Nichts wird automatisch verschickt.<br>br!nk fokusMensch · Sascha Brink · <a href="https://www.brinkmensch.de" target="_blank" rel="noopener">brinkmensch.de</a></p>'}
+function foot(){return '<p class="foot">Alle Einträge bleiben auf diesem Gerät. Keine Cookies, kein Tracking, nichts wird automatisch verschickt.<br>br!nk fokusMensch · Sascha Brink · <a href="https://www.brinkmensch.de" target="_blank" rel="noopener">brinkmensch.de</a> · <a href="https://www.brinkmensch.de/impressum" target="_blank" rel="noopener">Impressum</a> · <a href="https://www.brinkmensch.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>'}
 
 function vStart(t){
   var day=dayOf(t),d=Math.max(0,Math.min(DAYS,day)),ph=phaseOf(Math.max(1,d)),wk=weekOf(day),k=kontakt(t);
@@ -360,7 +374,8 @@ function vStart(t){
     var r=avg(t,v.id,Math.max(1,wk-2),wk);
     var tag=v.status!=="aktiv"?'<span class="tag '+(v.status==="fertig"?"done":"pause")+'">'+statusName(v.status)+'</span>':r==null?'<span class="tag">noch offen</span>':'<span class="tag '+(r>=2?"done":r>=1?"pause":"run")+'">'+(r>=2.5?"sitzt":r>=1.5?"wird":r>=.75?"wackelt":"hakt")+'</span>';
     return '<div class="li'+(v.status!=="aktiv"?" off":"")+'"><div class="t"><b>'+esc(v.text)+'</b>'+(v.woran?'<span>Woran wir es merken: '+esc(v.woran)+'</span>':'')+(v.wer?'<span>Kümmert sich: '+esc(v.wer)+'</span>':'')+'</div>'+tag+'</div>'}).join("");
-  return head(t.cfg.org||"90 Tage dranbleiben",esc(t.cfg.team||"Euer Team"),t.cfg.gruss)+demoNote(t)+storeNote()+
+  var fl=FLASH?'<p class="note" role="status">'+esc(FLASH)+'</p>':'';FLASH="";
+  return head(t.cfg.org||"90 Tage dranbleiben",esc(t.cfg.team||"Euer Team"),t.cfg.gruss)+fl+demoNote(t)+storeNote()+
    '<section class="sec"><div class="card">'+big+timeline(t)+
    '<div class="phase">'+PHASEN.map(function(p,i){return '<div class="'+(i===ph&&day>=1&&day<=DAYS?"on":"")+'"><b>'+p[2]+'</b>Tag '+p[0]+' bis '+p[1]+'. '+p[3]+'</div>'}).join("")+'</div></div>'+cta+hueterCard(t)+'</section>'+
    '<section class="sec"><h2>Unsere Vereinbarungen</h2><div class="card"><div class="list">'+(agr||'<p class="hint">Noch keine Vereinbarungen eingetragen.</p>')+'</div><p class="hint">Die Einschätzung rechts bezieht sich auf die letzten drei Wochen.</p></div></section>'+
@@ -464,7 +479,7 @@ function vCoach(){
      (ts.length?'<section class="sec"><h2>Teams auf diesem Gerät</h2><p class="hint">Mit dem Sicherungscode eines Teams siehst du hier dessen aktuellen Verlauf.</p>'+ts.map(function(t){
        return '<div class="card"><div class="row" style="justify-content:space-between"><h3>'+esc(t.cfg.team||"Ohne Namen")+'</h3>'+teamTag(t)+'</div><p class="hint">'+esc(t.cfg.org||"")+' · Start '+fmt(parse(t.cfg.start))+'</p><div class="row"><button class="btn small" data-act="open" data-id="'+esc(t.cfg.id)+'">Öffnen</button><button class="btn two small" data-act="edit" data-id="'+esc(t.cfg.id)+'">Bearbeiten und Einladung</button></div></div>'}).join("")+'</section>':'')+
      '<section class="sec"><div class="card"><h3>Stand eines Teams einlesen</h3>'+fld("code3","Sicherungscode des Teams","",'data-in="code"',true,"N90B. …")+'<div class="row"><button class="btn two" data-act="import3">Einlesen und öffnen</button></div><p class="msg" id="m-code3" role="status"></p></div></section>'+
-     '<section class="sec"><div class="card"><h3>Link zur App</h3><p class="hint">Wo liegt die App für deine Kunden, zum Beispiel auf deiner Website? Der Link kommt in jede Einladung. Ohne Link verschickst du die Datei als Anhang.</p>'+fld("applink","Link",DB.appLink,'data-app="1"',false,"https://…","url")+'</div></section>';
+     '<section class="sec"><div class="card"><h3>Link zur App</h3><p class="hint">Wo liegt die App für deine Kunden? Mit Link enthält jede Einladung einen Ein-Klick-Link, über den sich die App beim Team von selbst einrichtet. Ohne Link verschickst du die Datei mit Startcode.</p>'+fld("applink","Link",DB.appLink,'data-app="1"',false,"https://…","url")+'</div></section>';
   }
   var V=d.vereinbarungen.map(function(a,i){return '<div class="ed"><div class="row"><b>Vereinbarung '+(i+1)+'</b>'+(d.vereinbarungen.length>1?'<button class="link" data-act="v-del" data-i="'+i+'">Entfernen</button>':'')+'</div>'+
     fld("v"+i+"t","Was vereinbart das Team?",a.text,'data-cv="'+i+':text"',true,"z. B. Jedes Meeting endet mit: Wer macht was bis wann?")+
@@ -602,6 +617,10 @@ document.addEventListener("input",function(e){
 Object.keys(DB.teams).forEach(function(k){try{heal(DB.teams[k])}catch(e){delete DB.teams[k]}});
 try{var emb=document.getElementById("startdaten").textContent.trim();if(emb){var cfg=cleanCfg(JSON.parse(emb));EMBED=true;if(!DB.teams[cfg.id]||!DB.cur)applyCfg(cfg);else if(!DB.teams[DB.cur])DB.cur=cfg.id;save()}}catch(e){}
 if(DB.cur&&!DB.teams[DB.cur])DB.cur=null;
+if(!DB.appLink&&/^https?:$/.test(location.protocol)&&!FRAMED)DB.appLink=location.origin+location.pathname.replace(/index\.html$/,"");
+if(/^#start=/.test(location.hash)){try{FLASH=importCode(decodeURIComponent(location.hash.slice(7)))+" Tipp: Legt die App über „Teilen“ und „Zum Home-Bildschirm“ ab, dann ist sie immer griffbereit.";UI.view="start";save()}catch(e){FLASH="Der Link war unvollständig. Bitte kopiert ihn noch einmal ganz oder fragt eure Begleitung nach dem Startcode."}
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&!FRAMED){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 applyTheme();render();
 })();
 </script>
